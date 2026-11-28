@@ -162,14 +162,13 @@ The **Load a preset** list under the startup command holds ready-made commands: 
 
 ### Console time in your own time zone
 
-The console shows times in UTC by default, so in the Philippines it is 8 hours behind. On a Minecraft Java server you can change this with a Java flag in the startup command:
+The console and your schedules use UTC unless you set a time zone for your server, so in the Philippines times look 8 hours behind. To use your own time:
 
-1. Stop the server and open **Startup**.
-2. In the startup command, add `-Duser.timezone=Asia/Manila` right after `java` or `-Xms128M`, and before `-jar`. Use your own time zone name if you are elsewhere, such as `Asia/Singapore`.
-3. Keep a space on each side of the flag, and leave `-jar {{SERVER_JARFILE}}` exactly as it was, with its space. If the console says the jar cannot be found after the change, a space or character went missing.
-4. Start the server. New console lines and logs use the new time zone.
+1. Open **Settings** and find **Timezone**.
+2. Search for your time zone, for example `Asia/Manila` (or `Asia/Singapore` if you are elsewhere), and save.
+3. Restart the server. New console lines and logs use the new time zone, and [schedules](/using_the_panel/schedules) run on it too.
 
-Type the flag in by hand rather than copying it from a photo, since text scanned from a picture can add stray characters like `|`.
+If a Minecraft Java server still prints UTC after the restart, add the time zone as a Java flag as well: stop the server, open **Startup** and add `-Duser.timezone=Asia/Manila` right after `java` or `-Xms128M` and before `-jar`. Keep a space on each side of the flag and leave `-jar {{SERVER_JARFILE}}` exactly as it was. Type the flag in by hand rather than copying it from a photo, since text scanned from a picture can add stray characters like `|`. If the console then says the jar cannot be found, a space or character went missing.
 
 ## Settings
 
@@ -179,6 +178,7 @@ Type the flag in by hand rather than copying it from a photo, since text scanned
 This is a general settings area for your server instance. It might include:
 
 *   Changing the server name displayed in the panel.
+*   **Timezone**: the time zone your console, logs and schedules use (UTC if you leave it unset).
 *   Reinstalling the server software (a clean slate).
 *   Deleting the server.
 *   Other general configuration options not covered by other specific sections.
@@ -235,6 +235,8 @@ Together, these sections cover everything you need to manage a Minecraft server 
 - What are the panel keyboard shortcuts?
 - How do I change or turn off keyboard shortcuts?
 - How do I copy or clear the console?
+- Why is the console time wrong or 8 hours behind?
+- How do I change my server's time zone?
 - How do I send an earlier command again?
 - What do the yellow, orange and grey status dots mean?
 - My server is yellow, is it online?

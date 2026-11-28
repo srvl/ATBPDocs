@@ -11,7 +11,7 @@ Schedules run tasks for you at set times: restart the server, send a command, ma
 ![The Schedules page with Presets, Import and Create schedule buttons](/screenshots/panel-schedules.webp)
 
 1. Press **Create Schedule** and give it a name.
-2. Pick when it runs. Choose a common time from the picker (for example every day at 4 AM) or type the cron fields yourself. Times use the panel's time zone.
+2. Pick when it runs. Choose a common time from the picker (for example every day at 4 AM) or type the cron fields yourself. Times use your server's time zone, which is UTC unless you set one in **Settings** > **Timezone** (see [Console time in your own time zone](/using_the_panel/basic-controls#console-time-in-your-own-time-zone)). In UTC, 4 AM is noon in the Philippines; set the time zone to `Asia/Manila` and 4 AM is 4 AM Philippine time.
 3. Save, then open the schedule from the list and press **Add step** to add what it should do.
 4. Make sure the schedule is turned on.
 
@@ -91,6 +91,8 @@ Under the list of schedules, **Run history** shows the runs of all your schedule
 - Can I warn players before a restart?
 - Is the schedule delay in seconds or minutes?
 - How do I restart at several times a day?
+- Why does my schedule run at the wrong time?
+- Bakit iba ang oras ng restart?
 - Does a schedule run when the server is offline?
 - How do I post to Discord from a schedule?
 - How do I run a step only on weekends or at night?
