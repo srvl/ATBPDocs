@@ -71,6 +71,7 @@ Press **Start** and read the **Console**. When it logs in, your bot shows as onl
 | `EADDRINUSE` or a dashboard that shows Error 522 | The app is on the wrong port. Use the port from **Network** and listen on `0.0.0.0`. |
 | Killed, or exit code 137 | Out of memory. Lower usage or upgrade your plan. |
 | `queryTxt ESERVFAIL` | See the MongoDB note on [Discord bot hosting](/plans/discord-bot-hosting). |
+| `429`, `Too Many Requests` or `Cloudflare Error 1015` | Discord is limiting your bot or the address it connects from. Stop restarting it and see [Discord rate limited](/running_a_server/troubleshooting/discord-rate-limited). |
 
 Errors inside your own code are yours to fix, or ask in that library's Discord.
 
