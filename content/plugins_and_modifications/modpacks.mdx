@@ -1,6 +1,6 @@
 ---
 title: "Installing Modpacks from CurseForge"
-description: "This guide will help you setup a server pack from CurseForge"
+description: "Install a modpack with the one-click installer or a CurseForge server pack, and how players join a modpack server."
 ---
 
 import { Callout } from 'nextra/components'
@@ -35,6 +35,17 @@ If you install a modpack over an earlier pack (or reinstall a modpack) without t
 ### If a modpack install fails
 
 If the install stops partway, the server's **Activity** page shows a `server:modpack.install-failed` entry, with the reason in its details, and your server stays usable. You can pick the modpack again and press **Install** straight away, or choose another version. You don't need to open a ticket unless it keeps failing.
+
+### The `mods` folder is empty after the install
+
+Some server packs only set up the mod loader during the install and download their mods the first time the server starts. Start the server from the **Console** and let it run until the download finishes and the server says it is done starting; the `mods` folder fills up then. If `mods` is still empty after a full start, pick the modpack again on the **Modpacks** page and press **Install**.
+
+### How players join a modpack server
+
+- **Every player installs the same modpack, in the same version, in their own launcher** (for example the CurseForge app), then joins with your server's address in **Multiplayer**. Minecraft Java does not download mods for players when they join.
+- **Ignore the CurseForge app's server code or "create server" option.** It only works with hosts that partner with CurseForge, and you do not need it to play on your ATBP server.
+- **If the pack is not in their launcher**, or the server has extra mods, players can copy the server's mods: in the **Files** tab open the menu on the `mods` folder, choose **Archive**, download the `.zip` and extract it into the `mods` folder of their own game. Mods in `client-only-mods` belong on the player's game only. See [Do players need the mods too?](/plugins_and_modifications/mods-install#do-players-need-the-mods-too).
+- **"Failed to verify username"** means a player is not signed in to a Minecraft account the server can check, often because they use a non-premium launcher. Signing out and back in to the launcher fixes an expired login. To let non-premium players join, see [Offline mode](/running_a_server/offline-mode).
 
 <Callout type="warning">
 
