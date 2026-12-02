@@ -83,6 +83,13 @@ When sharing your bot server under **Users**, three Git permissions control what
 - **Deploy (`git.deploy`):** press **Deploy now** (not available to sub-users who have hidden files configured on the server).
 - **Manage (`git.manage`):** connect or disconnect a repository, change the address, branch, folder or **Pull on every start**, and save changes.
 
+## Discord rate limits (Cloudflare error 1015, HTTP 429)
+
+Bots on a machine share its outgoing IP address. When one bot sends Discord far more requests than its limits allow (for example about 1,000 a minute), Discord's Cloudflare blocks that address, and every bot on it gets error 1015 or HTTP 429 until the block runs out. There is no setting on our side or yours that lifts it early.
+
+- **Your bot got the error:** wait for the block to pass, then keep the bot within Discord's rate limits: use your library's built-in rate limit handling, don't loop on API calls, and don't restart it over and over while it is blocked.
+- **A bot that floods the Discord API is suspended**, because it takes down every other bot on the machine. Suspended for this, it is not turned back on; the owner may offer a refund instead.
+
 ## Older bot plans
 
 Basic Bot, Starter Bot, Intermediate Bot and Advanced Bot are no longer sold. A bot on one of them keeps its plan and its price and renews as before; nothing changes unless you change plan yourself.
@@ -102,6 +109,8 @@ Bigger sizes, up to Bot 8 GB, are under Upgrade. A downgrade applies straight aw
 <summary>Questions this page answers</summary>
 
 - Do you host Discord bots?
+- My bot gets Cloudflare error 1015 or 429 Too Many Requests from Discord
+- Is the Discord rate limit caused by the hosting?
 - Bot hosting magkano?
 - Discord bot hosting price?
 - Pwede mag host ng discord bot?

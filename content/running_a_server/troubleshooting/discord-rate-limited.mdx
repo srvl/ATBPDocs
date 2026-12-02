@@ -1,0 +1,54 @@
+---
+title: "Discord Rate Limited (429 or Error 1015)"
+description: "Why a Discord bot, DiscordSRV or another Discord plugin gets HTTP 429 or Cloudflare error 1015, how to tell your bot's limit from a block on the address, and what to do."
+---
+
+Discord only accepts so many requests at a time. When a bot asks for too much, Discord answers with **HTTP 429 (Too Many Requests)**. There are two kinds of 429, and they need different fixes.
+
+## Which one do you have?
+
+| What you see | What it means |
+| --- | --- |
+| A 429 with a short `retry_after` (a few seconds), often on one command or one channel | Your bot hit the limit for one kind of request. Libraries such as discord.js, discord.py and JDA wait and retry by themselves, so this is normal unless it never stops. |
+| `Cloudflare Error 1015`, `You are being rate limited`, an HTML page inside the error, or a `Retry-After` of thousands of seconds | The address your server connects from is blocked by Discord for a while. Every bot and plugin using that address gets it, even with a correct token, a new token or right after a restart. |
+
+The `Retry-After` value is the number of seconds left. `3600` is one hour, `65000` is about 18 hours.
+
+## When the address is blocked
+
+Servers on the same machine reach the internet from the same address, so a block caused by one bot can stop other bots too. The rest of your server keeps running; only the connection to Discord fails.
+
+1. **Stop restarting over and over.** Every failed login while the block lasts counts as another request, and can make it last longer. Stop the bot, or take the Discord plugin out for now.
+2. **Check whether it is your own bot.** If your bot sends, edits or fetches in a loop, fix that first (see below). Otherwise the block came from somewhere else on the address.
+3. **Open a Hosting Support ticket** on our [Discord](https://discord.atbphosting.com) with your panel link and the error from the **Console**. Staff can look at what caused it. While the block lasts they may be able to give you a temporary server on another address: copy your files to it, run your bot there, and move back once the block has ended.
+4. **Wait it out.** A Cloudflare block on Discord's side cannot be lifted early by us or by you; it ends by itself when `Retry-After` runs out.
+
+**Minecraft with DiscordSRV or a chat mod:** the plugin cannot connect while the address is blocked, and some Discord plugins make the server hang on **Stopping**. Press stop again while it says stopping to kill it, then move the plugin or mod out of `plugins` or `mods` until the block ends. Put it back afterwards and start the server.
+
+## Keep your bot from causing a block
+
+Discord blocks an address when too many requests fail or get limited in a short time. The usual causes:
+
+- **A restart loop with a wrong token.** A bot that crashes on an invalid token and starts again every few seconds fails its login each time. Fix the token before you start the bot again, see [Discord bot from zero](/plans/discord-bot-from-zero).
+- **Loops that hit Discord.** Sending messages, editing, reacting, or fetching users and members many times a second. Use your library's cache instead of fetching the same user or member again and again.
+- **Ignoring 429 answers.** If you call Discord's API yourself, read `retry_after` and wait that long before trying again. Retrying straight away is what turns a short limit into a block.
+- **Two copies of the same bot.** Running the same token on two servers, or starting it twice, doubles every request.
+
+If your bot runs fine for a while and then gets 429 on its own requests, add logging around the commands it runs so you can see which one floods Discord.
+
+<details>
+<summary>Questions this page answers</summary>
+
+- Why does my Discord bot get HTTP 429 Too Many Requests?
+- What is Cloudflare Error 1015 on Discord?
+- My bot stopped working and says I am being rate limited, but I changed nothing
+- Is the server's IP rate limited by Discord?
+- Bakit na-rate limit yung Discord bot ko?
+- Why can't DiscordSRV connect to Discord?
+- Is DiscordSRV's rate limit related to the hosting?
+- How long does a Discord rate limit last?
+- Will changing my bot token fix the rate limit?
+- Can staff remove the Discord rate limit?
+- How do I stop my bot from getting rate limited?
+
+</details>
