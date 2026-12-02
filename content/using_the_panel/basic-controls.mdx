@@ -8,7 +8,7 @@ description: "Start, stop and restart your server, use the console and read its 
 
 ![The ATBP panel sign-in page with the ATBP Hosting - Billing sign-in button](/screenshots/panel-login.webp)
 
-You can access your server's main control panel [here](https://panel.atbphosting.com/). If you have multiple servers, you can choose which you want to modify from the panel page. Or, simply choose the server you want to control from the drop-down box of each page within the panel.
+You can access your server's main control panel [here](https://panel.atbphosting.com/). If you have multiple servers, choose one on the home page, or type its name in **Search servers** at the top of any page.
 
 ## Home
 
@@ -21,22 +21,28 @@ The dot next to each server shows its status:
 
 | Dot | Status |
 |---|---|
-| **Yellow** | Running and ready to join. Yellow is the ATBP theme colour, so yellow means all is well |
-| **Orange** | Starting or stopping |
+| **Green** | Running and ready to join |
+| **Yellow** | Starting, stopping, installing, restoring a backup or being moved |
 | **Grey** | Offline |
+| **Red** | Suspended |
 
-A server that stays orange for a long time is stuck starting; see [Server stuck starting, stopping or installing](/using_the_panel/stuck-server).
+A server that stays yellow for a long time is stuck starting; see [Server stuck starting, stopping or installing](/using_the_panel/stuck-server).
 
-To put your servers in your own order, drag a server card and drop it where you want it. The order is saved to your account, so it is the same on every device.
+To put your servers in your own order, drag a server card and drop it where you want it. The order is saved to your account, so it is the same on every device. The two buttons above the list switch between **Rows** and **Tiles**.
 
 ### Page sections
 
-When a page has its own sections (such as a server's sections, Network's Allocations, Firewall and Connections, Backups, or Account's Profile, Security and Preferences), where you switch between them depends on your screen size:
+When you open a server, the sidebar on the left shows that server's sections instead of the main menu. Press the logo to go back to your servers.
 
-*   **Wide screens (1200 px and wider):** the sections appear in a grouped list beside the page. You can fold any group to keep it out of the way, and it stays folded.
-*   **Narrower windows and phones:** one button shows the section you are in. Press it to open the section list (a bottom sheet on phones), with a search box when there are more than 12 sections.
+*   **Essentials:** Overview, Console, Files, Startup and Settings.
+*   **MC Utilities**, **FiveM Utilities** or **Game Utilities:** the tools for your game, such as Plugins, Mods, Modpacks, Players and Software. You only see the ones that fit your server.
+*   **Management:** Databases, Schedules, Subusers, Backups, Network, Activity, Change game, Importer, Splitter, Subdomain and more.
 
-The main sidebar stays on the side for top-level navigation.
+On a phone, the sections are a strip across the top of the page that you swipe sideways. The menu button at the top left opens the full sidebar.
+
+Pages with parts of their own, such as your account's **Profile**, **Security** and **Preferences**, show them as tabs at the top of the page.
+
+Cannot find something? Press **Quick actions** in the sidebar (or **Ctrl+Space**) and type what you are looking for.
 
 ### Keyboard shortcuts
 
@@ -44,6 +50,7 @@ The main sidebar stays on the side for top-level navigation.
 |---|---|
 | **Ctrl+/** or **Alt+/** | Show the keyboard shortcuts list |
 | **Ctrl+Space**, **Alt+F** or **Ctrl+K** | Open quick actions and search |
+| **Ctrl+Esc** | Go to your servers |
 | **Ctrl+.** | Go to your account page |
 | **Ctrl+1** to **Ctrl+0** | Open the first to tenth server section (Console, Files, Databases, Schedules, Users, Backups, Network, Startup, Settings, Activity) |
 | **Ctrl+1** to **Ctrl+4** | On account pages, open Account, API keys, SSH keys or Activity |
@@ -51,11 +58,14 @@ The main sidebar stays on the side for top-level navigation.
 | **Alt+M** | Open Startup (inside a server) |
 | **Alt+L** | Open Settings (inside a server) |
 | **Alt+-** | Open Activity (inside a server) |
-| **Alt+Z** | Start the server (on the console) |
+| **Alt+A** | Copy the server's address (on the console) or open SFTP (on Settings) |
+| **Alt+[** | Press the page's create button (Databases, Schedules, Subusers, Backups, Network, Files) |
+| **Alt+]** | Upload files (on Files) |
+| **Alt+Z** | Start the server (on the console), or switch between list and tree (on Files) |
 | **Alt+X** | Stop the server (on the console) |
 | **Alt+C** | Restart the server (on the console) |
 
-You can change or turn off most shortcuts under **Account > Keyboard shortcuts** (`Ctrl+1` to `Ctrl+0`, `Ctrl+1` to `Ctrl+4`, and `Alt+Z`, `Alt+X` and `Alt+C` are fixed). Shortcuts are ignored while you type in a field, the console or the file editor.
+The full list, with the file manager and console keys, is on the **Keyboard Shortcuts** page (under **Tools** in the sidebar, outside a server). You can change or turn off most shortcuts there (`Ctrl+1` to `Ctrl+0`, `Ctrl+1` to `Ctrl+4`, and `Alt+Z`, `Alt+X` and `Alt+C` are fixed). Shortcuts are ignored while you type in a field, the console or the file editor.
 
 ## When a status page shows instead
 
@@ -73,6 +83,10 @@ You do not need to refresh. The page checks by itself and your normal sections c
 
 If the install fails, the page says so. See [Stuck on installing](/using_the_panel/stuck-server#stuck-on-installing).
 
+## Overview
+
+The **Overview** page shows your server at a glance: live CPU, memory, disk and network, the server's address, node and ID, and its **billing**: your plan, its price, when it is due and a link to manage it. When a payment is due soon or late, a notice appears there too.
+
 ## Console
 
 
@@ -84,7 +98,7 @@ This is a crucial feature for server management. The terminal provides a command
 *   Execute server commands (e.g., `/op <player>`, `/gamemode <player> creative`, `/save-all`, `/stop`).
 *   Monitor server activity in real-time.
 
-The small buttons above the console:
+The **All**, **Warnings** and **Errors** buttons above the console show only those lines. The small buttons next to them:
 
 *   **Command history** (clock): the commands you sent on this server, newest first, each one listed once. The history is saved to your panel account, so it is there on any device you sign in from. Only you see it: a subuser has their own list. The last 200 commands are kept for 90 days. Click the arrow next to one to send it again, the copy button to copy it, or **Clear history** to empty the list. The Up and Down arrow keys in the command box go through the same list.
 *   **Copy console**: copies everything the console is showing, up to its last 1,000 lines, as plain text. This is handy for pasting logs into a ticket.
@@ -92,7 +106,7 @@ The small buttons above the console:
 
 ### Resource history
 
-**Resource History** (on the console page) shows how your server has been doing over the last hour, 6 hours, day, week, month or year: how long it was running, starting, stopping or off, its CPU and memory (average and peak, against your plan's limit), network traffic in and out, and disk use. Drag across a graph to zoom into that stretch of time. History starts on 21 November 2026, when the panel began recording it.
+**Resource History** (press the clock button on the CPU, memory, disk or network card beside the console) shows how your server has been doing over the last hour, 6 hours, day, week, month or year: how long it was running, starting, stopping or off, its CPU and memory (average and peak, against your plan's limit), network traffic in and out, and disk use. Drag across a graph to zoom into that stretch of time. History starts on 21 November 2026, when the panel began recording it.
 
 When your server crashes, the panel notes it in the **Activity** section as a detected crash, so you can see when crashes happened even after a restart.
 
@@ -183,9 +197,9 @@ This is a general settings area for your server instance. It might include:
 *   Deleting the server.
 *   Other general configuration options not covered by other specific sections.
 
-## More
+## Extra tools
 
-The **More** menu holds ATBP's extra tools. Which ones you see depends on your game and server type.
+ATBP's extra tools are in the server's sidebar, under the **Utilities** and **Management** groups. Which ones you see depends on your game and server type.
 
 *   **Subdomain**: a free address for your server, or a **Web App** subdomain with https for a web map or website. See [Custom domains and free subdomains](/general/custom-domains-and-subdomains) and [Web addresses (HTTPS)](/using_the_panel/ports-and-proxies).
 *   **Software**: change Minecraft software (Paper, Fabric, Forge and others) or version. See [Updating or Changing Versions](/running_a_server/updating).
@@ -231,6 +245,8 @@ Together, these sections cover everything you need to manage a Minecraft server 
 - How many times can I switch games? Does it cost anything?
 - Where is the Console, Files, Startup or Network tab?
 - Where did the server tabs go?
+- Where did the More menu go?
+- Where do I see my plan and due date in the panel?
 - How do I switch sections on a phone?
 - What are the panel keyboard shortcuts?
 - How do I change or turn off keyboard shortcuts?
@@ -238,9 +254,9 @@ Together, these sections cover everything you need to manage a Minecraft server 
 - Why is the console time wrong or 8 hours behind?
 - How do I change my server's time zone?
 - How do I send an earlier command again?
-- What do the yellow, orange and grey status dots mean?
+- What do the green, yellow, grey and red status dots mean?
 - My server is yellow, is it online?
-- What is in the More menu?
+- My server is red, what does it mean?
 - How do I see who did what on my server?
 
 </details>
