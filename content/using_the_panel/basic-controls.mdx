@@ -67,21 +67,17 @@ Cannot find something? Press **Quick actions** in the sidebar (or **Ctrl+Space**
 
 The full list, with the file manager and console keys, is on the **Keyboard Shortcuts** page (under **Tools** in the sidebar, outside a server). You can change or turn off most shortcuts there (`Ctrl+1` to `Ctrl+0`, `Ctrl+1` to `Ctrl+4`, and `Alt+Z`, `Alt+X` and `Alt+C` are fixed). Shortcuts are ignored while you type in a field, the console or the file editor.
 
-## When a status page shows instead
+## When your server is busy or suspended
 
-While your server is busy or closed, every section shows one status page instead of its usual content, so nothing can fail halfway. This happens while the server is:
+A notice at the top of your server's pages says what is going on, with a progress bar where there is one:
 
-*   **Installing or reinstalling**: you see the current step, how long it has been running and the live install log.
-*   **Importing** with the [Server Importer](/using_the_panel/server-importer): you see the percent copied, about how long is left and the current step.
-*   **Moving to another node**: you see the percent copied, how much of your files have reached the new node, and how long it has been running. When the copy is done it shows the files being unpacked on the new node.
-*   **Restoring a backup**, or on a node under **maintenance**.
-*   **Suspended**: you see why and a button to pay. See [Suspensions and Terminations](/billing/suspensions_and_terminations).
+*   **Installing or reinstalling**, **restoring a backup**, or on a node under **maintenance**.
+*   **Moving to another node**: how much of your files have reached the new node and about how long is left.
+*   **Suspended**: a **Pay invoice** link under the server's name. See [Suspensions and Terminations](/billing/suspensions_and_terminations).
 
-You do not need to refresh. The page checks by itself and your normal sections come back when it finishes. You can also close it and come back later, as the work keeps going.
+You can close the page and come back later, as the work keeps going. File copies, archives and uploads show their progress on the **Files** page, and an import shows its own on the [Server Importer](/using_the_panel/server-importer) page.
 
-![The status page while a server installs, with the live install log](/screenshots/panel-status-installing.webp)
-
-If the install fails, the page says so. See [Stuck on installing](/using_the_panel/stuck-server#stuck-on-installing).
+If an install fails, see [Stuck on installing](/using_the_panel/stuck-server#stuck-on-installing).
 
 ## Server address
 
@@ -107,7 +103,7 @@ This is a crucial feature for server management. The terminal provides a command
 
 The **All**, **Warnings** and **Errors** buttons above the console show only those lines. The small buttons next to them:
 
-*   **Command history** (clock): the commands you sent on this server, newest first, each one listed once. The history is saved to your panel account, so it is there on any device you sign in from. Only you see it: a subuser has their own list. The last 200 commands are kept for 90 days. Click the arrow next to one to send it again, the copy button to copy it, or **Clear history** to empty the list. The Up and Down arrow keys in the command box go through the same list.
+*   **Command history** (clock): the commands sent on this server and who sent them, newest first. Click one to copy it or send it again. The Up and Down arrow keys in the command box go through the last commands from this browser.
 *   **Copy console**: copies everything the console is showing, up to its last 1,000 lines, as plain text. This is handy for pasting logs into a ticket.
 *   **Clear console**: clears the console on your screen only. Your server and its log files are not touched, and the recent log comes back when you reload the page.
 
