@@ -1,52 +1,52 @@
 ---
 title: "File Manager Controls"
-description: "The Files tab in the ATBP panel: simple and advanced views, the editor, the trash bin, share links, Git and other file tools."
+description: "The Files tab in the ATBP panel: list, tree and grid views, the editor, the trash bin, share links, Git and other file tools."
 ---
 
 The **Files** tab of the [panel](https://panel.atbphosting.com) lets you browse, edit, upload and organise your server's files. For big uploads such as worlds or modpacks, [SFTP](/using_the_panel/sftp) is faster.
 
-## Simple and advanced view
+## List, tree and grid
 
-![The advanced file manager with the folder tree and file list](/screenshots/panel-files.webp)
+![The Files tab with the file list, the view buttons, and the Connect and New buttons](/screenshots/panel-files.webp)
 
-The file manager has two views. Phones open the simple view and computers open the advanced view, until you pick one yourself. Your choice is saved in your browser, so another device or browser starts on its own default again.
+The buttons above the file list change how files are shown. Your choice is saved in your browser.
 
-- **Advanced** (the default on a computer): the full file manager with the code editor, search, the trash bin and the other tools on this page.
-- **Simple** (the default on a phone): a plain list of files with a search row. It is lighter and easier on a small screen.
+- **List** (the folder button): one folder at a time.
+- **Tree** (the `</>` button): the folder tree on one side and the files you open in tabs next to it.
+- **Grid** (the four squares): tiles instead of rows. Press it again to go back.
 
-To switch to simple, open **File Manager Settings** (the gear button in the file list), go to **File manager** and pick **Simple**. To go back, press **Switch to advanced** in the bar at the top of the simple view.
+The gear next to the title opens the file settings: open files with one click, show the physical size, and always overwrite existing files without asking.
 
-In the simple view the search row can look in **This folder only** or **All folders**. Searching inside files (**File contents**) shows as greyed out when it is not available.
+The magnifying glass at the top of the list searches for files by name, size or content.
 
-### Moving files in the simple view
+### Moving files to another folder
 
-Tick the files or folders, then press the move button on the bar that appears at the bottom, or choose **Move** in a file's menu (right-click or the `...` button). A folder picker opens: tap the arrow next to a folder to open it, tap a folder to pick it, then press **Move Here**. If the destination already has an item with the same name, the move fails and nothing is replaced.
+1. Tick the files or folders and press **Move** on the bar that appears at the bottom, or right-click one and choose **Move**.
+2. Open the folder you want them in.
+3. Press the first button on the bar at the bottom to move them here. The other button cancels.
 
-![The Move window with a folder picked as the destination](/screenshots/panel-files-simple-move.webp)
+![A folder open after choosing Move, with the button that moves the files here marked](/screenshots/panel-files-simple-move.webp)
 
 ## Browsing and selecting
 
 - Click a folder to open it. Your current path is shown at the top; click any part of it to go back up.
-- The `..` row at the top of a folder stands for the folder you are in. Deleting it deletes that whole folder and everything in it, and the list may keep showing the old files until you go back up or refresh. If you then upload into it, the folder is made again with only the new files. If a whole folder went missing, check the **Activity** tab for the delete and restore it from the **Trash Bin** (below) if it is there, or from a [backup](/using_the_panel/backups/guide).
-- In File Manager Settings you can switch between the **Browse** view and a **Tree** view, choose whether folders open on a double click, and turn file checkboxes on or off.
-- The grid button next to **Git** above the file list shows the files as a grid of tiles instead of a list. Your choice is saved in your browser; press the button again to go back to the list.
-- Tick the checkboxes to select several files, or use the box at the top to select everything on the page. **Clear selection** unticks them.
+- The `..` row at the top of a folder stands for the folder you are in. Deleting it deletes that whole folder and everything in it, and the list may keep showing the old files until you go back up or refresh. If you then upload into it, the folder is made again with only the new files. If a whole folder went missing, check the **Activity** tab for the delete and restore it from the **Trash** (below) if it is there, or from a [backup](/using_the_panel/backups/guide).
+- Tick the checkboxes to select several files, or use the box at the top to select everything on the page.
 - The list shows 50 files per page. Use the page numbers at the bottom to move on. Files you ticked stay ticked when you change page, so you can select across pages.
-- Drag and drop files to move them, and drop files from your computer to upload them. You can ask to confirm before files are moved.
-- Right-click a file, or use its menu, for **Rename**, **Duplicate**, **Move**, **Download**, **Archive**, **Extract** (`.zip`, `.tar.gz` and `.rar`; a file that was only renamed, or an archive damaged by an interrupted upload, fails with an extraction error, so upload it again or create a fresh archive at the source), **Properties** and **Edit chmod values** (file permissions).
+- Drag and drop files to move them, and drop files from your computer to upload them.
+- Right-click a file, or press the three dots on its row, for **Open**, **Rename**, **Copy**, **Move**, **Archive**, **Download**, **Share link**, **Move to Trash** and, on an archive, **Extract** (`.zip`, `.tar.gz` and `.rar`; a file that was only renamed, or an archive damaged by an interrupted upload, fails with an extraction error, so upload it again or create a fresh archive at the source). **More** holds **Details**, **Fingerprint** and **Permissions** (chmod).
 
   ![The file menu in the Files tab after a right-click, with Rename, Archive and Download marked](/screenshots/panel-files-right-click-menu.webp)
 
-- Use **New File**, **New Directory** (a new folder), **Upload Files** or **Upload Directory** to add things. To use an SFTP program instead, press **Open in SFTP client**.
-- **Upload Directory** (or dropping a folder) takes up to 500 files and 100 folders. For anything bigger, such as a modpack or a world, zip the folder on your computer, upload the single `.zip`, then right-click it and choose **Extract**. It is much faster and keeps every folder in place.
+- Press **New** to add things: **File from Editor**, **Directory** (a new folder), **File from Pull** (from a link), **File from Upload** or **Directory from Upload**. To use an SFTP program or VS Code instead, press **Connect**.
+- **Directory from Upload** (or dropping a folder) takes up to 500 files and 100 folders. For anything bigger, such as a modpack or a world, zip the folder on your computer, upload the single `.zip`, then right-click it and choose **Extract**. It is much faster and keeps every folder in place.
 
 ## Editing files
 
-Open a text file to edit it in the built-in code editor. It has syntax colours, tabs for several open files, find and replace, and a **Show changes** view so you can check your edits before you save. Other things it can do:
+Open a text file to edit it in the built-in code editor. It has syntax colours, find and replace, and tabs for several open files in the **Tree** view. Other things it can do:
 
 - **Beautify** a config or script file (JSON, YAML, XML, HTML, CSS, SQL or JavaScript) to tidy its layout. JavaScript needs the Monaco editor, which you pick in the editor settings.
 - **Preview** a Markdown (`.md`) file beside the editor; it follows your typing.
-- **Find in Open Files**, and a **Recent and Modified** list of files you touched.
 - **Pop out** opens the file in its own window.
 - Open Minecraft `.dat` files (player data, level data) in an **NBT editor**.
 - Open small SQLite databases (up to 32 MB) to view and edit rows. Changes are only saved while the server is stopped.
@@ -65,9 +65,9 @@ To change the size of the text, press the gear next to the file's name and set t
 
 Stop the server before editing a plugin or game config, or the server may overwrite your changes when it saves.
 
-## Trash bin
+## Trash
 
-You can find the **Trash Bin** button at the top right of the **Files** tab, right next to the **New** button. Deleted files can go to the **Trash Bin** instead of being removed for good. Open it to find your deleted files and restore the ones you want.
+You can find the **Trash** button at the top of the **Files** tab, above the file list. Deleted files can go to the **Trash** instead of being removed for good. Open it to find your deleted files and restore the ones you want.
 
 - **Restore all** puts everything in the trash back where it was, after you confirm. Nothing is overwritten: if a file or folder with the same name is there now, the restored one is placed next to it with "(restored)" in its name, and the panel tells you which ones were renamed. A very large trash is restored up to 2,000 items at a time, so press it again if some are left. It needs the permission to delete files.
 - Deleted files in the trash still use your server's disk until the trash is emptied.
@@ -75,15 +75,15 @@ You can find the **Trash Bin** button at the top right of the **Files** tab, rig
 
 ## Share download links
 
-Choose **Share download link** on a file to get a link anyone can download it from, without a panel account.
+Right-click a file and choose **Share link** to get a link anyone can download it from, without a panel account.
 
-- Pick when it expires (1 hour, 1 day, 7 days, 30 days, a custom time, or never) and whether it allows any number of downloads or a set number.
-- **Your active shares** lists your links; press **Revoke** to stop one.
-- A link stops working if you lose access to the server's files or the server is suspended. The server owner can see and revoke every link on the server.
+- Pick when it expires (1 hour, 1 day, 7 days, 30 days or never) and, if you want, a download limit. The link is shown once, so copy it.
+- **Live links to this file** lists the links you made for it; revoke one there to stop it.
+- A link stops working if you lose access to the server's files or the server is suspended.
 
 ## Pull a file from a URL
 
-**Pull from URL** downloads a file straight to your server, for example a plugin `.jar` or a modpack. Paste a direct link to the file, optionally give it a name and folder, and press **Pull File**. Very large files may be refused; use SFTP for those.
+**New > File from Pull** downloads a file straight to your server, for example a plugin `.jar` or a modpack. Paste a direct link to the file and optionally give it a name. Very large files may be refused; use SFTP for those.
 
 ## Git
 
@@ -108,7 +108,7 @@ Where your server's node supports it, a file's history lists earlier saved versi
 
 ## Long tasks
 
-Archiving, extracting, uploads, downloads, backups, restores and reinstalls show in a small task box on the screen with their progress, on every page of the server. You can keep working while they run, and the box still shows them after you reload the page. Press **Cancel task** to stop an archive, an extraction, a download, an upload or a reinstall. A backup or a restore runs to the end once started.
+Archiving, extracting, uploads, downloads, backups, restores and reinstalls show in a small task box on the screen with their progress, on every page of the server. You can keep working while they run, and the box still shows them after you reload the page. You can cancel there to stop an archive, an extraction, a download, an upload or a reinstall. A backup or a restore runs to the end once started.
 
 ## Uploading a world or server zip
 
@@ -119,7 +119,7 @@ To move a whole Minecraft server folder:
 1. On your computer, open the server folder and zip everything **inside** it (the `plugins` or `mods` folder, the world folders, `server.properties` and the rest), not the folder itself.
 2. In the panel, stop the server. In **Startup**, set the same software and Minecraft version your server used, and a **Docker Image** that suits it. See [Changing Java Version](/running_a_server/java-version).
 3. In **Files**, select everything and delete it. The new server's default files are not needed, and leaving them can mix two setups.
-4. Upload your zip, right-click it and choose **Extract**. Check that `server.properties` and your folders sit directly in the main folder, not inside an extra folder. If they are inside one, the server cannot find its jar and will not start: open that folder, select everything in it, choose **Move**, pick the main folder (`/`), then delete the empty folder.
+4. Upload your zip, right-click it and choose **Extract**. Check that `server.properties` and your folders sit directly in the main folder, not inside an extra folder. If they are inside one, the server cannot find its jar and will not start: open that folder, select everything in it, press **Move**, go back to the main folder, press the button that moves them here, then delete the empty folder.
 5. Delete the zip, start the server and read the **Console**. Players join with the address shown in the panel, not your old one.
 
 - One upload through the panel can be up to 1 GB on Budget and Budget+, and 100 GB on Premium+. Use [SFTP](/using_the_panel/sftp) for anything bigger.
@@ -134,10 +134,10 @@ To move a whole Minecraft server folder:
 - Paano mag edit ng file?
 - I deleted a file, can I get it back?
 - Na-delete ko file, paano ibalik?
-- How do I switch to the simple file manager?
+- How do I switch between the list, tree and grid view?
 - How do I select all text in a file on my phone?
 - Paano i-select all ang text sa file?
-- How do I move files to another folder in the simple view?
+- How do I move files to another folder?
 - Paano mag move ng files sa ibang folder?
 - Where did the file editor go?
 - How do I share a file download link?

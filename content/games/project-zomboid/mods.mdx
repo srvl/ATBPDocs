@@ -3,28 +3,28 @@ title: "Install mods on Project Zomboid"
 description: "Add Steam Workshop mods from the panel's Mods page, pick which mod IDs load and set the load order."
 ---
 
-Project Zomboid servers have a **Mods** page in the [panel](https://panel.atbphosting.com). It writes the server's mod list for you, so you never have to edit the `.ini` file by hand.
+Project Zomboid servers have a **Zomboid mods** page in the [panel](https://panel.atbphosting.com). It writes the server's mod list for you, so you never have to edit the `.ini` file by hand.
 
 ## First start
 
-Project Zomboid creates its settings file the first time the server starts. On a brand new server, start it once and let it finish loading, then open **Mods**.
+Project Zomboid creates its settings file the first time the server starts. On a brand new server, start it once and let it finish loading, then open **Zomboid mods**.
 
 ![The Mods page on a new server, asking you to start it once](/screenshots/pz-mods-first-start.webp)
 
 ## Add mods
 
-1. Open **Mods**, then **Find mods**.
+1. Open **Zomboid mods** and scroll to **Find mods**.
 2. Paste the mod's Steam Workshop link under **Add by link** and click **Add to list**. You can paste several links at once, bare Workshop IDs, or a Workshop collection link to add every mod in it.
-3. Go back to **On this server** and click **Save** in the bar at the bottom.
+3. The mod shows up under **Installed mods**. Click **Save** in the bar at the bottom.
 4. Restart the server. It downloads the new Workshop items while it starts.
 
-![Add by link on the Find mods tab](/screenshots/pz-mods-find.webp)
+![Add by link under Find mods](/screenshots/pz-mods-find.webp)
 
 If your panel shows a search box under **Find mods**, you can also search the Workshop there and click **Add** on a result.
 
 ## Choose mods and set the load order
 
-**On this server** lists every Workshop item on the server and the mod IDs inside it.
+**Installed mods** lists every Workshop item on the server and the mod IDs inside it.
 
 - Click a mod ID to turn it on or off. Many Workshop items ship several mods (optional add-ons or versions for different builds). The card is outlined in yellow until you pick at least one.
 - Before the server has downloaded an item, its mod IDs come from the mod's Workshop page. After the next start, the page reads them from the downloaded files. If a mod ID is missing, type it into the box on that card.
