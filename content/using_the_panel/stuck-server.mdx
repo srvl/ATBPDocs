@@ -45,8 +45,8 @@ A reinstall puts the game files back. It does not bring back a deleted world, so
 A new server or a reinstall usually finishes in a few minutes; big games can take longer the first time.
 
 - Leave it alone. Pressing Start or Reinstall again while it installs only makes it take longer.
-- Every tab shows a status page with the current step, how long it has been running and the live install log, and your tabs come back by themselves when it finishes. You do not need to refresh.
-- If a reinstall fails, the page offers **Continue to my server** so you can check your files or reinstall again from **Settings**.
+- A notice at the top of your server's pages shows that it is installing, and the **Console** shows the install log. You do not need to refresh.
+- If a reinstall fails, press **Acknowledge Failure** on the page to open your server again, then check your files or reinstall from **Settings**.
 - If a new server's install fails, or it still says installing after 30 minutes, open a ticket with your panel link. Staff can clear a stuck install.
 
 ## Game update broke the server
@@ -93,13 +93,13 @@ To start from nothing (a new modpack, a broken world, or just a fresh start), yo
 
 1. Make a backup of anything you want to keep, or download it.
 2. Stop the server.
-3. Go to **More > Software**, pick your software (for example Paper or Purpur) and an **exact version**, turn on **Wipe Server Files** (scroll down in that window if you do not see the switch), and install. This deletes every file and installs a clean server in one step. The **Change Server Type** box in **Settings** does the same if you prefer it.
+3. Go to **Software**, pick your software (for example Paper or Purpur) and an **exact version**, turn on **Wipe Server Files** (scroll down in that window if you do not see the switch), and install. This deletes every file and installs a clean server in one step. The **Change Server Type** box in **Settings** does the same if you prefer it.
 
 Or do it by hand: in **Files**, tick the box at the top to select everything and delete it, then open **Settings** and press **Reinstall Server**.
 
 Wiping keeps your server's address. The IP cannot change, but you can get a new port: add one in the **Network** tab and click **Make Primary** on it. See [Moving an existing port](/using_the_panel/adding-ports#moving-an-existing-port).
 
-A fresh install uses the version set in **Startup** or picked in **More > Software**. If that is "latest", you get the newest Minecraft version, which your plugins may not support yet. Set the version you want before you start the server, and before you upload an old world. A world that was opened on a newer version will not load on an older one; the server crashes or nobody can join. In that case restore a backup made before the change, or start with a new world. See [Updating or Changing Versions](/running_a_server/updating).
+A fresh install uses the version set in **Startup** or picked in **Software**. If that is "latest", you get the newest Minecraft version, which your plugins may not support yet. Set the version you want before you start the server, and before you upload an old world. A world that was opened on a newer version will not load on an older one; the server crashes or nobody can join. In that case restore a backup made before the change, or start with a new world. See [Updating or Changing Versions](/running_a_server/updating).
 
 Deleted files that went to the trash can be restored from the **Trash Bin** until it is emptied. **Delete Permanently** cannot be undone.
 

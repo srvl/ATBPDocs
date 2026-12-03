@@ -18,7 +18,7 @@ Whitelisting stops unwanted guests from joining your server, but it does not sto
 ## Whitelisting On Java
 
 ### From the panel
-On a Java server, open **More > Players** in the [panel](https://panel.atbphosting.com) and go to the **Whitelisted** tab. Add or remove players there; the panel keeps `whitelist.json` up to date for you. You still need whitelist turned on (`/whitelist on`, or `white-list=true` in `server.properties`) for it to keep others out. See [Make Yourself an Operator](/running_a_server/op-yourself) for a picture of the page.
+On a Java server, open **Players** in the [panel](https://panel.atbphosting.com) and go to the **Whitelisted** tab. Add or remove players there; the panel keeps `whitelist.json` up to date for you. You still need whitelist turned on (`/whitelist on`, or `white-list=true` in `server.properties`) for it to keep others out. See [Make Yourself an Operator](/running_a_server/op-yourself) for a picture of the page.
 
 ### Offline (cracked) servers
 On a server with `online-mode=false`, players are matched by their exact name, **including capital letters**. `Steve` and `steve` are two different players. Use the console instead of the Players page:
@@ -184,4 +184,4 @@ Vanilla Bedrock has no `ban` command, so `ban PlayerName` does not work there. T
 1. While they are online, run `kick PlayerName` in the **Console** to remove them now.
 2. Turn the allowlist on with `allowlist on` and add only the players you want (see above). Anyone not on the list cannot join again.
 
-If you would rather ban players one by one, switch the server to **Endstone** in **More > Software**. Endstone runs the same Bedrock server with a `ban` command and plugins. Make a backup of your world before you switch. See [Endstone vs Vanilla](/games/minecraft-bedrock/endstone-vs-vanilla).
+If you would rather ban players one by one, switch the server to **Endstone** in **Software**. Endstone runs the same Bedrock server with a `ban` command and plugins. Make a backup of your world before you switch. See [Endstone vs Vanilla](/games/minecraft-bedrock/endstone-vs-vanilla).
