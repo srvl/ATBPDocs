@@ -25,13 +25,13 @@ The panel refuses any pack that contains a file named `content.zipe`, whether yo
 
 ## Upload your own pack
 
-1. Press **Upload Custom Pack** at the top of the page.
+1. Press **Upload a pack** at the top of the page.
 
-   ![The Bedrock Addons page with the Upload Custom Pack button marked](/screenshots/bedrock-addons-browse.webp)
+   ![The Bedrock Addons page with the Upload a pack button marked](/screenshots/bedrock-addons-browse.webp)
 
-2. Click the gray box or drag your file onto it. You can use `.zip`, `.mcpack`, `.mcaddon`, `.mctemplate` or `.mcworld`.
+2. Click **Choose a file** or drag your file onto the box. You can use `.zip`, `.mcpack`, `.mcaddon`, `.mctemplate` or `.mcworld`.
 
-   ![The Upload Custom Pack window with the file box and Pack type menu](/screenshots/bedrock-upload-pack.webp)
+   ![The Upload your own pack window with the file box and Pack type menu](/screenshots/bedrock-upload-pack.webp)
 
 3. Leave **Pack type** on **Auto-detect (recommended)**. It reads the pack's manifest to tell behavior and resource packs apart. If a pack ends up in the wrong place, upload it again and choose **Addon**, **Map / World**, **Texture Pack**, **Script** or **Skin Pack**.
 4. Press **Upload & Install**. The pack is queued and installs in the background. Only one install can run at a time, so wait for it to finish before adding the next.
@@ -41,7 +41,7 @@ A `.mcworld` or `.mctemplate` file installs as a new world. It does not replace 
 
 ## Installed packs
 
-Press **Installed** to see what is on your server. Packs are split into **Behavior Packs** and **Resource Packs** tabs. Each pack has these buttons:
+Open the menu that shows **Browse** and choose **Installed** to see what is on your server. A second menu switches between **Behavior Packs**, **Resource Packs** and **Worlds**. Each pack has these buttons:
 
 ![Installed packs, with the settings button and the priority arrows marked](/screenshots/bedrock-installed-packs.webp)
 
@@ -65,7 +65,7 @@ When two packs change the same thing, the one with the higher priority wins.
 1. Press the gear on the pack.
 2. Change what you want. The options come from the pack itself, for example a slider or a dropdown.
 
-   ![A pack's settings window with a slider and two dropdowns](/screenshots/bedrock-pack-settings.webp)
+   ![A pack's settings window with a slider, a dropdown and a switch](/screenshots/bedrock-pack-settings.webp)
 
 3. Press **Save**, then restart your server. **Reset to defaults** undoes your changes.
 
@@ -73,7 +73,7 @@ Behavior pack settings apply to your current world. Resource pack settings apply
 
 ## Worlds
 
-The **Worlds** tab in **Installed** lists every world on your server. The one your server runs is marked **Default**, and the others are marked **Available**.
+**Worlds**, in the second menu of **Installed**, lists every world on your server. The one your server runs is marked **Default**, and the others are marked **Available**.
 
 - The check mark makes a world the default. Restart your server to load it.
 - The trash icon deletes a world right away, with no second question. You can't delete the default world, so pick another default first.
@@ -82,7 +82,7 @@ The **Worlds** tab in **Installed** lists every world on your server. The one yo
 
 Some addons only work with experiments turned on.
 
-1. On the Bedrock Addons page, press **World Experiments**.
+1. On the Bedrock Addons page, press **World experiments**.
 2. If the server is running, press **Stop** in that window. A running server rewrites the world when it shuts down, which would undo your change.
 3. Turn on what you need. Packs you have installed are checked for you, so an experiment may show **Needed** or **Likely needed** with the pack's name.
 4. Keep **Back up the server first** on. It uses one of your backup slots.
@@ -94,7 +94,7 @@ Treat turning on an experiment as permanent for that world. Keep the backup in c
 
 </Callout>
 
-You can also change the same experiments in **Configs**. Stop your server first, open the menu that shows **Server Properties**, and choose **Experiments**.
+You can also change the same experiments in **Configs**. Stop your server first, open the menu that shows **Server properties**, and choose **Experiments**.
 
 ![The Experiments list in Configs, with Beta APIs turned on](/screenshots/bedrock-experiments.webp)
 
@@ -103,7 +103,7 @@ You can also change the same experiments in **Configs**. Stop your server first,
 **World Settings** holds the options you would see when creating a world in the game, such as game mode, difficulty, cheats and starting with a map.
 
 1. Stop your server.
-2. Go to **Configs**, open the menu that shows **Server Properties**, and choose **World Settings**.
+2. Go to **Configs**, open the menu that shows **Server properties**, and choose **World settings**.
 3. If you have more than one world, pick the right one in the world menu next to it.
 4. Change what you want, then start your server.
 
