@@ -50,11 +50,15 @@ Open a text file to edit it in the built-in code editor. It has syntax colours, 
 - Open Minecraft `.dat` files (player data, level data) in an **NBT editor**.
 - Open small SQLite databases (up to 32 MB) to view and edit rows. Changes are only saved while the server is stopped.
 - Preview images, audio (with the song's title, artist, cover and a waveform you can click to jump), video and PDFs. Videos and PDFs over 200 MB play in a window that streams them, so they start right away.
-- Look inside archives and extract only what you need. `.zip` and `.7z` files open like folders: tick files or folders inside and press the extract button on the bar at the bottom. `.tar`, `.tar.gz` and other tar archives open in an archive viewer (double-click, or **Browse archive** in the file's menu) where you tick files or folders and press **Extract**. Either way the files keep their folders from inside the archive, under the folder you pick.
+- Look inside archives and extract only what you need. A `.mcworld` file is a zip too: right-click it and choose **Extract**. `.zip` and `.7z` files open like folders: tick files or folders inside and press the extract button on the bar at the bottom. `.tar`, `.tar.gz` and other tar archives open in an archive viewer (double-click, or **Browse archive** in the file's menu) where you tick files or folders and press **Extract**. Either way the files keep their folders from inside the archive, under the folder you pick.
 
 A row of icon buttons above the text works on it: at the right of the file's path on a computer, under the path on a phone. The editor beside the **Tree** view does not have them. From left to right they are **Select all**, **Copy**, **Cut**, **Paste**, **Delete** (removes the selected text), **Undo** and **Redo**; hold or hover a button to see its name. They are handy on a phone, where selecting a long file by touch is hard. If your browser blocks clipboard access, **Paste** still inserts text you copied with these buttons in the same tab.
 
 ![The file editor with the Select all, Copy, Cut, Paste, Delete, Undo and Redo icon buttons above the text](/screenshots/panel-files-editor-buttons.webp)
+
+Opening `server.properties` in the main folder takes you to its settings page instead: **Properties** on Java servers, **Configs** on Bedrock servers. Press **Raw file** there to edit the file as text.
+
+To change the size of the text, press the gear next to the file's name and set the font size.
 
 Stop the server before editing a plugin or game config, or the server may overwrite your changes when it saves.
 
