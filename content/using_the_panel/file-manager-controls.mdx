@@ -30,7 +30,8 @@ Tick the files or folders, then press the move button on the bar that appears at
 - The `..` row at the top of a folder stands for the folder you are in. Deleting it deletes that whole folder and everything in it, and the list may keep showing the old files until you go back up or refresh. If you then upload into it, the folder is made again with only the new files. If a whole folder went missing, check the **Activity** tab for the delete and restore it from the **Trash Bin** (below) if it is there, or from a [backup](/using_the_panel/backups/guide).
 - In File Manager Settings you can switch between the **Browse** view and a **Tree** view, choose whether folders open on a double click, and turn file checkboxes on or off.
 - The grid button next to **Git** above the file list shows the files as a grid of tiles instead of a list. Your choice is saved in your browser; press the button again to go back to the list.
-- Tick the checkboxes to select several files, or use the box at the top to select everything in the folder. **Clear selection** unticks them.
+- Tick the checkboxes to select several files, or use the box at the top to select everything on the page. **Clear selection** unticks them.
+- The list shows 50 files per page. Use the page numbers at the bottom to move on. Files you ticked stay ticked when you change page, so you can select across pages.
 - Drag and drop files to move them, and drop files from your computer to upload them. You can ask to confirm before files are moved.
 - Right-click a file, or use its menu, for **Rename**, **Duplicate**, **Move**, **Download**, **Archive**, **Extract** (`.zip`, `.tar.gz` and `.rar`; a file that was only renamed, or an archive damaged by an interrupted upload, fails with an extraction error, so upload it again or create a fresh archive at the source), **Properties** and **Edit chmod values** (file permissions).
 
@@ -52,11 +53,13 @@ Open a text file to edit it in the built-in code editor. It has syntax colours, 
 - Preview images, audio (with the song's title, artist, cover and a waveform you can click to jump), video and PDFs. Videos and PDFs over 200 MB play in a window that streams them, so they start right away.
 - Look inside archives and extract only what you need. A `.mcworld` file is a zip too: right-click it and choose **Extract**. `.zip` and `.7z` files open like folders: tick files or folders inside and press the extract button on the bar at the bottom. `.tar`, `.tar.gz` and other tar archives open in an archive viewer (double-click, or **Browse archive** in the file's menu) where you tick files or folders and press **Extract**. Either way the files keep their folders from inside the archive, under the folder you pick.
 
-A row of icon buttons above the text works on it: at the right of the file's path on a computer, under the path on a phone. The editor beside the **Tree** view does not have them. From left to right they are **Select all**, **Copy**, **Cut**, **Paste**, **Delete** (removes the selected text), **Undo** and **Redo**; hold or hover a button to see its name. They are handy on a phone, where selecting a long file by touch is hard. If your browser blocks clipboard access, **Paste** still inserts text you copied with these buttons in the same tab.
+A row of icon buttons above the text works on it: at the right of the file's path on a computer, under the path on a phone. In the **Tree** view they are in the header of each open file. From left to right they are **Select all**, **Copy**, **Cut**, **Paste**, **Delete** (removes the selected text), **Undo** and **Redo**; hold or hover a button to see its name. They are handy on a phone, where selecting a long file by touch is hard. If your browser blocks clipboard access, **Paste** still inserts text you copied with these buttons in the same tab.
 
 ![The file editor with the Select all, Copy, Cut, Paste, Delete, Undo and Redo icon buttons above the text](/screenshots/panel-files-editor-buttons.webp)
 
-Opening `server.properties` in the main folder takes you to its settings page instead: **Properties** on Java servers, **Configs** on Bedrock servers. Press **Raw file** there to edit the file as text.
+Opening `server.properties` in the main folder takes you to its settings page instead: **Properties** on Java servers, **Configs** on Bedrock servers. Pick **Raw file** in the dropdown there to edit the file as text.
+
+On a phone, the editor fills most of the screen: the server card and the section strip are hidden while a file is open. Use the menu button at the top left to go to another page.
 
 To change the size of the text, press the gear next to the file's name and set the font size.
 
