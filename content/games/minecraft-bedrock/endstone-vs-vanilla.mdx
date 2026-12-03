@@ -49,7 +49,18 @@ Make a [backup](/using_the_panel/backups/guide) first. Endstone installs the Bed
 2. Choose **Bedrock**, then **Endstone** or **Vanilla Bedrock**, and pick the version.
 3. Install it and wait for the server to finish installing, then start it.
 
-Your world stays in the `worlds` folder. Ports are sorted out for you: Endstone uses your main port only, and Vanilla Bedrock gets its block of player ports. See [NetherNet](/games/minecraft-bedrock/connecting#nethernet) and [Server Software Overview](/running_a_server/server-software-overview). If Endstone will not install on your server, open a ticket.
+Your world stays in the `worlds` folder, and you do not need to turn on wiping server files. Ports are sorted out for you: Endstone uses your main port only, and Vanilla Bedrock gets its block of player ports. See [NetherNet](/games/minecraft-bedrock/connecting#nethernet) and [Server Software Overview](/running_a_server/server-software-overview). If Endstone will not install on your server, open a ticket.
+
+### Players spawn in a new world after switching
+
+Your old world is still there. The server opened the world named in `level-name`, and after a switch that can be the default `Bedrock level` instead of your world, so it made a fresh one.
+
+1. Stop the server.
+2. Open **Files** > `worlds` and note the exact name of your world's folder.
+3. Open `server.properties` in the main folder (not a copy inside another folder) and set `level-name` to that name. Save.
+4. Start the server and join again.
+
+Leave the new empty world folder alone until you have checked your own world is back; then you can delete it. See [Delete or reset your Bedrock world](/games/minecraft-bedrock/delete-world).
 
 <details>
 <summary>Questions this page answers</summary>
@@ -60,6 +71,8 @@ Your world stays in the `worlds` folder. Ports are sorted out for you: Endstone 
 - Why does my Endstone server say outdated after a Minecraft update?
 - Does Endstone need player ports?
 - How do I switch from Vanilla Bedrock to Endstone?
+- I switched to Endstone and my world is gone, players lost their items
+- Nawala yung world namin pagkalipat sa Endstone
 - Alin ang mas maganda, Endstone o Vanilla Bedrock?
 
 </details>
