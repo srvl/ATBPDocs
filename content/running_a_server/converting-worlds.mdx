@@ -1,35 +1,46 @@
 ---
 title: "Converting Bukkit Worlds to Vanilla"
-description: "How to convert a Bukkit/Spigot/Paper world to a vanilla one"
+description: "Move a Paper, Purpur, Leaf or Spigot world to Vanilla, Fabric, Forge or NeoForge, or back."
 ---
 
-If you upload or generate a world on a Bukkit/Spigot/Paper server, you will notice that when the server loads it splits the world into three folders: `world`, `world_nether` and `world_the_end`, or one for each dimension. This is fine until you want to download the world and run it in singleplayer or switch to a vanilla/Fabric/Forge server. This guide shows you how to convert Bukkit/Spigot/Paper worlds back to ones that can be used on vanilla or other server types. The method works on all platforms.
+import { Callout } from 'nextra/components'
 
-## Part 1: Download the world
-This step is not strictly necessary, since you can work on the files over SFTP or in the file manager, but downloading them makes them much easier to work with.
+Paper and the servers based on it (Purpur, Leaf, Spigot) store a world a little differently from Vanilla, Fabric, Forge and NeoForge. Before you switch a Paper world to a mod loader, or download it to play in singleplayer, move a few folders so the other software finds everything. What to move depends on the Minecraft version, which the **Software** page shows at the top.
 
-This is most easily done by archiving the files using the panel's file manager and downloading them using SFTP. For instructions on using the file manager and SFTP, please see [File Manager Controls](/using_the_panel/file-manager-controls) and [How to use SFTP](/using_the_panel/sftp), respectively.
+<Callout type="info">
 
-## Part 2: Converting the world
+Make a [backup](/using_the_panel/backups/guide) first, and stop the server before you move anything. You can do every step in the panel's **Files** tab: tick the files or folders, press **Move**, open the folder they should go to, and press the move button at the bottom. Downloading the world is only needed if you want to play it in singleplayer. See [File Manager Controls](/using_the_panel/file-manager-controls) and [How to use SFTP](/using_the_panel/sftp).
 
-Once you have downloaded and extracted your archive from the server, you should have three folders: `world`, `world_nether` and `world_the_end`.
+</Callout>
 
-In this guide, we will be referring to the folder where these folders are located as the "root" folder.
+## Paper 26.1 or newer
 
-First, go into `world_nether` and copy the `DIM-1` folder. You can safely ignore everything else.
+Paper already keeps the Nether and the End inside `world`, in `world/dimensions/minecraft/the_nether` and `world/dimensions/minecraft/the_end`, the same place the other software uses. Leave those alone. Only one folder needs moving:
 
-Now, return to the root folder, open the `world` folder and paste the `DIM-1` folder.
+1. Open `world/dimensions/minecraft/overworld/data/minecraft`.
+2. Select every file in it.
+3. Move them to `world/data/minecraft`. That folder already exists; you do not need to create it.
 
-Return to the root folder once again and go into `world_the_end`. From here, copy the `DIM1` folder and paste it in the `world` folder, as we did with the `DIM-1` folder previously.
+That is all. Start the server on the new software and check the world. If your world folder has another name, use the name in `level-name` in `server.properties` instead of `world`.
 
-By copying the DIM-1 and DIM1 folders into `world`, you have made a copy of all the data of the Nether and End dimensions available in the `world` folder, which means that it now contains all the required data to run all three dimensions successfully (it already has its own copies of `level.dat`, `session.lock` and `uid.dat`) and can be run without issue on vanilla, Fabric, Forge and other servers. 
+## Paper 1.21.11 or older
+
+Paper keeps each dimension in its own folder: `world`, `world_nether` and `world_the_end`. The other software expects all three inside `world`.
+
+1. Open `world_nether` and move the `DIM-1` folder into `world`, so you have `world/DIM-1`.
+2. Open `world_the_end` and move the `DIM1` folder into `world`, so you have `world/DIM1`.
+3. Everything else in `world_nether` and `world_the_end` can be ignored. `world` already has its own `level.dat`, `session.lock` and `uid.dat`.
+
+The `world` folder now holds all three dimensions and runs on Vanilla, Fabric, Forge, NeoForge and in singleplayer.
 
 ## Going back to Paper, Purpur or Spigot
 
-Moved a vanilla, Fabric or Forge world back to Paper on 1.21.11 or older and your Nether and End builds are missing? Paper is looking for them in their own folders. Make a [backup](/using_the_panel/backups/guide), stop the server, then:
+**26.1 or newer:** Paper reads the dimensions from inside `world`, so nothing needs moving.
+
+**1.21.11 or older:** moved a Vanilla, Fabric or Forge world back to Paper and your Nether and End builds are missing? Paper is looking for them in their own folders. Stop the server, then:
 
 1. Move `world/DIM-1` into the `world_nether` folder, so you have `world_nether/DIM-1`.
 2. Move `world/DIM1` into the `world_the_end` folder, so you have `world_the_end/DIM1`.
 3. Start the server and check both dimensions.
 
-If you already deleted those folders, restore them from a backup with the server stopped, then put them back as above. Paper 26.1 and newer keeps every dimension inside `world`; see [World reset](/running_a_server/world-reset) for its layout.
+If you already deleted those folders, restore them from a backup with the server stopped, then put them back as above. See [World Reset](/running_a_server/world-reset) for which folders each software and version uses.
