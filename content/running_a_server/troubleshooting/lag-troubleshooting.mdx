@@ -15,6 +15,8 @@ The Spark steps below are for Java servers. On Vanilla Bedrock or Endstone, go t
 
 ## Step 1: Check server speed
 
+One `Can't keep up! Is the server overloaded?` line on its own is a spike: something on the server did heavy work for a moment, and any plugin or mod can cause one. There is nothing to fix unless the line keeps coming back or players feel lag.
+
 1. Install Spark if it is not there (Paper and Leaf include it). See [Spark](/running_a_server/spark).
 2. While players are online and the lag is happening, run `spark tps`.
 3. TPS of 20 with tick times (MSPT) under 50 ms means the server is healthy, so the lag is network or device.
