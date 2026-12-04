@@ -10,11 +10,11 @@ description: "How to register a new domain with ATBP Hosting, transfer one you a
 
 1. Search for a name at [billing.atbphosting.com/domains](https://billing.atbphosting.com/domains). Budget-friendly extensions (₱250 or less for the first year) are checked first, starting with the ones customers buy most, with their first-year price. Tap **Show more extensions** to check the rest. Domain prices are set by each extension's registry (popular extensions like `.com` cost more than budget extensions). If you don't want to buy a custom domain, every game server includes a **free `.atbphosting.com` or `.atbp.fun` subdomain** under **Subdomain** in the panel.
 2. Tap the cart button (**Buy now**) on the one you want. The name is filled in for you at checkout.
-3. Checkout asks for the **domain owner's contact details** (name, email, phone, address, country). They are filled in from your account profile, so check them before paying.
+3. Pay the invoice. The domain is registered within a few minutes and shows up under [My domains](https://billing.atbphosting.com/domains/mine).
 
-The domain is registered **in your name**: you are the legal owner, not ATBP. Use real details, because the registry may email the owner address to verify it, and a domain with fake owner details can be suspended. **WHOIS privacy** is turned on, so your details are not shown publicly.
+Checkout doesn't ask for owner details. **ATBP Hosting registers the domain and holds it for you** as its registrant of record, and you use and control it from your account. That means there is no registry verification email for you to answer, so a new domain is never put on hold waiting for one. **WHOIS privacy** is on.
 
-For a Philippine mobile number, type it as you normally would (for example `09171234567`) with country code `63`.
+The domain is still yours to take elsewhere: if you want to move it to another registrar, open a ticket and staff will unlock it and send you its EPP code (see [Managing your domains](#managing-your-domains)).
 
 ## Transferring a domain you already own
 
@@ -32,24 +32,20 @@ A transfer usually takes **5 to 7 days**. Your current registrar may email you t
 
 [My domains](https://billing.atbphosting.com/domains/mine) lists everything you own with us, with the date each one runs out. A domain that runs out within 30 days is shown on its own card at the top. Tap a domain to open it. The tabs under its name are **Overview**, **DNS records** and **Nameservers**. Invoices and cancellation are under **Billing and cancellation** at the top of the page.
 
-**Overview** starts with the date the domain is paid until and the days left. Below that is **Protection**, where you can:
+**Overview** starts with the date the domain is paid until and the days left. Below that is **Protection**, which shows the **transfer lock** and **WHOIS privacy** (both on, and looked after by us). There you can also:
 
-- Turn the **transfer lock** on or off. Keep it on unless you are moving it to another registrar. If you turn it off, it turns back on automatically after 14 days.
-- **Turn WHOIS privacy on or off.** Leave it on unless you need your details shown publicly.
 - Turn **expiry reminder emails** on or off.
 - Use **Refresh** to read the domain's details again from the registry.
 
-**Moving it to another registrar** in the same card walks you through it: turn the transfer lock off, tap **Show code** to get the EPP/auth code, then start the transfer at the new registrar.
+**Moving it to another registrar**: because we hold the domain for you, staff unlock it and send you the EPP/auth code after checking the request. Tap **Ask support** in that card or open a ticket, then start the transfer at the new registrar with the code. The same goes for turning the lock or WHOIS privacy off.
 
-Lock, privacy and the EPP code are only self-service for domains registered in your name. For an older domain registered by ATBP, open a ticket and staff will do it for you.
+A few domains bought earlier are registered in the customer's own name. For those, the lock, WHOIS privacy and **Show code** for the EPP code are switches on the same card, and the lock turns itself back on 14 days after you turn it off.
 
 **DNS records** lists your records, with a filter by type and a search; **Add record** and the edit button open a form. **Point a Minecraft server here** at the top sets up a Minecraft address in one step. **Nameservers** lets you choose between our DNS and your own nameservers (up to five), and switch back. To point a domain at your game server, see [Using a domain](/running_a_server/domain), or open a ticket with your server address and staff will set it up.
 
 ## If your domain stops working
 
-A new domain needs its owner email confirmed. After you buy it, the registry sends a verification email to the owner address from checkout. If nobody confirms it, the domain is put on hold and its DNS records stop working, even though the domain still shows as active and nobody changed anything. Check your inbox and spam folder and open the link. If you can't find the email, open a ticket and staff can send it again. Once it is confirmed, give it some time, up to a few days, for the domain to work again.
-
-Some registries also ask for additional information about a domain, and that can block the domain for a while too. We have to fix this by hand, so open a ticket and staff will take care of it.
+A registry can put a domain on hold until its owner details are confirmed, or ask for extra information about it. While it is on hold its DNS records stop working, even though the domain still shows as active and nobody changed anything. You don't need to answer any verification email for a domain we hold: we handle these checks. Open a ticket and staff will sort it out. After it is cleared, give it some time, up to a few days, for the domain to work again.
 
 ## Renewals
 
@@ -81,6 +77,7 @@ Domains are **not refundable** once registered or transferred, because the regis
 - Paano i-renew ang domain?
 - My domain stopped working and I did not change anything
 - Bakit biglang hindi gumagana ang domain ko?
+- Do I need to verify my domain email?
 - I never got the domain verification email
 - My DNS records disappeared from my domain
 - Why is my domain blocked?
