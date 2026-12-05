@@ -87,7 +87,9 @@ for (const p of pages) {
 const lines = [
   '# ATBP Hosting Docs',
   '',
-  '> Help for ATBP Hosting customers: game servers (Minecraft Java and Bedrock, Hytale, Palworld, FiveM, Terraria, Valheim, Project Zomboid and more) hosted in Singapore for players in the Philippines and Southeast Asia, Discord bot hosting, billing in Philippine pesos, and the game panel.',
+  '> ATBP Hosting runs Minecraft, Hytale, Palworld, FiveM and other game servers in Singapore for players in the Philippines and Southeast Asia, priced in pesos and paid with GCash or Maya.',
+  '',
+  'Help for ATBP Hosting customers: game servers (Minecraft Java and Bedrock, Hytale, Palworld, FiveM, Terraria, Valheim, Project Zomboid and more), Discord bot hosting, billing in Philippine pesos, and the game panel.',
   '',
   'Live prices and stock come from the store at https://billing.atbphosting.com (machine-readable: https://billing.atbphosting.com/atbp/stock.json). Company site: https://atbphosting.com/llms.txt. Every page below also has a Markdown copy at the same address ending in .md instead of /.',
   ''
