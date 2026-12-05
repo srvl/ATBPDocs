@@ -97,6 +97,16 @@ You can find our full guide on resetting your world [here](/running_a_server/wor
 ## Inspecting regions and chunks in the panel
 On Minecraft Java servers, the **World Viewer** tab includes a **Chunks** view that lists every region file (`r.x.z.mca`) in each dimension, renders a 2D top-down terrain preview behind the 32×32 chunk grid, and lets you inspect any generated chunk's raw NBT tree (double-click, right-click, or press **Inspect NBT**). While the server is stopped, you can also select chunks to delete so the game regenerates them the next time a player visits.
 
+## Changing level.dat in the panel
+The same **World Viewer** tab has a **level.dat** view that shows the chosen world's `level.dat` as a tree. If you can edit files on the server, you can change its values there:
+
+1. Stop the server. While it runs, the game keeps these settings in memory and writes them over the file.
+2. Open the **World Viewer** tab, pick the world, and choose **level.dat**.
+3. Click a number or text to change it, or click a **true**/**false** value to switch it. Changed values are underlined.
+4. Press **Save**.
+
+Only existing values can be changed, and each keeps its type, so a whole number stays a whole number. Values that record which game version saved the world (`DataVersion`, `Version` and `version`) can't be changed. The file before your change is kept as `level.dat_old` until the game saves the world again, and the game loads `level.dat_old` by itself if `level.dat` can't be read. A few values, like `LevelName`, are set again from `server.properties` every time the server starts, so change those on the **Properties** page instead.
+
 <details>
 <summary>Questions this page answers</summary>
 
@@ -107,5 +117,6 @@ On Minecraft Java servers, the **World Viewer** tab includes a **Chunks** view t
 - I can't extract my world ZIP
 - Ayaw ma-extract ng world
 - Do I need to unzip the world after uploading?
+- How do I edit level.dat?
 
 </details>
