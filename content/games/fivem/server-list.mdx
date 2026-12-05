@@ -5,9 +5,9 @@ description: "Make your FiveM server look good in the server list, and what to c
 
 Most of what players see in the FiveM server list comes from `server.cfg`. Edit it in txAdmin's **CFG Editor** (see [Open txAdmin](/games/fivem/txadmin)) or in **Files** in the [panel](https://panel.atbphosting.com), then restart the server.
 
-## Name
+## How do I change my FiveM server name?
 
-Set the name in the `SERVER_HOSTNAME` field on the **Startup** tab. The panel writes it into `server.cfg` every time the server starts, so a name typed only into `server.cfg` goes back to the Startup value on the next start. The same goes for **Max Players** (see [Player slots](/games/fivem/how-fivem-works#player-slots)). Colour codes such as `^1` work. Keep it readable; very long names or unusual symbols can stop the server from listing.
+Set the name in the `SERVER_HOSTNAME` field on the **Startup** tab, then restart. The panel writes it into `server.cfg` every time the server starts, so a name typed only into `server.cfg` goes back to the Startup value on the next start. The same goes for **Max Players** (see [Player slots](/games/fivem/how-fivem-works#player-slots)). Colour codes such as `^1` work. Keep it readable; very long names or unusual symbols can stop the server from listing.
 
 The short description under the name uses:
 
@@ -15,6 +15,10 @@ The short description under the name uses:
 sets sv_projectName "My Roleplay City"
 sets sv_projectDesc "Serious RP, whitelisted jobs, Filipino community"
 ```
+
+## Picking a FiveM server name
+
+Players scan the list fast, so put the city or server name first, then one or two words on the style, for example `Manila City RP | Serious RP | Whitelisted Jobs`. Long names get cut off in the list, so keep the important part at the start. Use the same name on Discord and your socials so players can find you, and save the details for `sv_projectDesc` and the tags below.
 
 ## Tags and language
 
