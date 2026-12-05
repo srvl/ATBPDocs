@@ -1,6 +1,6 @@
 ---
 title: "Running a website on a NodeJS Bot server"
-description: "Run a small website or web app on an ATBP NodeJS Bot server: serve it with Node.js on your Network port, give it an https address with a free Web App subdomain, and add a database."
+description: "Run a small website or web app on an ATBP NodeJS Bot server: serve it with Node.js on your server's port, give it an https address with a free Web App subdomain, and add a database."
 ---
 
 A small website, a bot dashboard or a web app can run on a **NodeJS Bot** server from [Discord bot hosting](/plans/discord-bot-hosting), in the same game panel as your game servers. The site is served by Node.js, so a plain HTML site needs a few lines of Node.js (for example Express) to serve its files.
@@ -8,8 +8,8 @@ A small website, a bot dashboard or a web app can run on a **NodeJS Bot** server
 ## Set up the server
 
 1. Order a bot plan at https://billing.atbphosting.com under **Bots** and pick the **NodeJS Bot** type at checkout.
-2. In the [panel](https://panel.atbphosting.com), open the **Network** tab and add a port from **Bots and websites**. See [Adding Ports](/using_the_panel/adding-ports).
-3. Upload your files on the **Files** page or over SFTP. Your app must listen on that port: other ports are not reachable.
+2. Upload your files on the **Files** page or over SFTP.
+3. Your app must listen on the port shown on the [panel](https://panel.atbphosting.com)'s **Network** tab (`SERVER_PORT`): other ports are not reachable. If your plan has extra ports and the main port is already used by a bot, add a port from **Bots and websites** for the site instead. See [Adding Ports](/using_the_panel/adding-ports).
 4. Set your start file on the **Startup** tab and start the server.
 5. Check it works by opening `http://<your server IP>:<port>` in a browser.
 
@@ -24,7 +24,7 @@ app.use(express.static('public'))
 app.listen(process.env.SERVER_PORT)
 ```
 
-Add `express` to the dependencies in your `package.json`. Replace `process.env.SERVER_PORT` with the port from the **Network** tab if you added a second port for the site.
+Add `express` to the dependencies in your `package.json`. If you added an extra port for the site, put that port number in place of `process.env.SERVER_PORT`.
 
 ## Give it an https address
 
