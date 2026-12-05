@@ -14,13 +14,13 @@ Most basic server options live in `server.properties`. To edit it:
 
    ![server.properties open in the panel editor with the difficulty and gamemode lines marked and the Save button circled](/screenshots/panel-editor-server-properties.webp)
 
-On Minecraft Java servers you can also open **Properties** in the server's sidebar. It shows the common settings below as switches and lists, and it only saves values the game accepts: a number outside its range, such as a view distance of 999, is refused with a message saying the allowed range. Settings it doesn't show, such as `level-seed`, are still edited in `server.properties` as above.
+On Minecraft Java servers you can also open **Properties** in the server's sidebar. It shows the common settings below as switches and lists, and it only saves values the game accepts: a number outside its range, such as a view distance of 999, is refused with a message saying the allowed range. Settings it doesn't show, such as `level-seed`, are still edited in `server.properties` as above. Saving **Difficulty** there also changes the world's own difficulty, see below.
 
 ## Popular settings
 
 | Setting | What it does | Example |
 |---|---|---|
-| `difficulty` | `peaceful`, `easy`, `normal` or `hard` | `difficulty=hard` |
+| `difficulty` | `peaceful`, `easy`, `normal` or `hard`. On Minecraft 26 and newer it only sets a new world, see [Difficulty of an existing world](#difficulty-of-an-existing-world) | `difficulty=hard` |
 | `hardcore` | Permadeath for a new world, see [Turn on hardcore](#turn-on-hardcore) | `hardcore=true` |
 | `gamemode` | Default mode for new players: `survival`, `creative`, `adventure`, `spectator` | `gamemode=survival` |
 | `force-gamemode` | If `true`, players are set to the default gamemode on every join | `force-gamemode=true` |
@@ -42,7 +42,14 @@ Lowering `view-distance` and `simulation-distance` is the easiest way to cut lag
 
 Difficulty and gamemode can also be changed in-game with `/difficulty` and `/gamemode`. Changes to `server.properties` itself need a restart.
 
-The server sets the difficulty from `difficulty=` in `server.properties` every time it starts, so a `/difficulty` change goes back to that line after a restart. If your server keeps going back to easy, stop the server, set `difficulty=normal` (or `hard`) in `server.properties`, save, and start it again.
+### Difficulty of an existing world
+
+On Minecraft 26 and newer, a world keeps its own difficulty in its files, and the server does not take `difficulty=` from `server.properties` when it starts. That line only sets the difficulty of a new world. Paper and its forks even keep a separate difficulty for each dimension (Overworld, Nether, End). To change the difficulty of the world you have:
+
+- Use **Difficulty** on the **Properties** page. While the server runs, the panel sets it in every dimension through the console, so the game uses it at once and keeps it. While the server is stopped, the panel changes the world's files instead (the old `level.dat` is kept as `level.dat_old`).
+- Or run `/difficulty normal` (or `hard`) in the console. On Paper this only changes one dimension; to set the Nether too, run `/execute in minecraft:the_nether run difficulty normal`, and the same with `minecraft:the_end` for the End.
+
+On older Minecraft versions, the server sets the difficulty from `difficulty=` in `server.properties` every time it starts, so a `/difficulty` change goes back to that line after a restart. If your server keeps going back to easy there, set the difficulty on the **Properties** page, or stop the server, set `difficulty=normal` (or `hard`) in `server.properties`, save, and start it again.
 
 Allow-flight only matters in survival. It does not let players fly: it only stops the server from kicking players who float or fly through a plugin, a mod or a glitch. To let players fly in survival, use a plugin or permission that grants flight, such as a `/fly` command. There is no setting that allows flight for only a few seconds. Anti-cheats usually need to be told separately that flying is allowed for certain ranks. Restart the server after changing it.
 
@@ -90,6 +97,9 @@ Hardcore works on both, but it has to be set when the world is created, so you m
 - Should `sync-chunk-writes` be true or false?
 - Why is `sync-chunk-writes` set to false?
 - Dapat ba naka off o false ang `sync-chunk-writes`?
+- I changed `difficulty=` in server.properties but the game didn't change
+- Why does my difficulty keep going back to easy?
+- Paano palitan ang difficulty ng world?
 - Why is my server not hardcore after I set `hardcore=true`?
 - Can I turn an existing world into hardcore?
 - Bakit nakaka respawn pa rin kahit naka hardcore?

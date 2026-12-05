@@ -105,7 +105,7 @@ The same **World Viewer** tab has a **level.dat** view that shows the chosen wor
 3. Click a number or text to change it, or click a **true**/**false** value to switch it. Changed values are underlined.
 4. Press **Save**.
 
-Only existing values can be changed, and each keeps its type, so a whole number stays a whole number. Values that record which game version saved the world (`DataVersion`, `Version` and `version`) can't be changed. The file before your change is kept as `level.dat_old` until the game saves the world again, and the game loads `level.dat_old` by itself if `level.dat` can't be read. A few values, like `LevelName`, are set again from `server.properties` every time the server starts, so change those on the **Properties** page instead.
+Only existing values can be changed, and each keeps its type, so a whole number stays a whole number. Values that record which game version saved the world (`DataVersion`, `Version` and `version`) can't be changed. The file before your change is kept as `level.dat_old` until the game saves the world again, and the game loads `level.dat_old` by itself if `level.dat` can't be read. A few values, like `LevelName`, are set again from `server.properties` every time the server starts, so change those on the **Properties** page instead. On Paper 26 and newer, each dimension also keeps its own difficulty, spawn and game time in `dimensions/minecraft/<dimension>/data/paper/level_overrides.dat`, which win over `level.dat`; change the difficulty with **Difficulty** on the **Properties** page.
 
 <details>
 <summary>Questions this page answers</summary>
