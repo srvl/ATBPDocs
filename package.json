@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "postbuild": "pagefind --site out --output-subdir _pagefind"
+    "postbuild": "node scripts/llms.mjs && pagefind --site out --output-subdir _pagefind"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.10",

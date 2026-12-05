@@ -24,9 +24,12 @@ This guide will show you how to change the version of Java if it does not work f
 | 1.17.x | Java 16 or 17 |
 | 1.12.2 and older (most old modpacks) | Java 8 |
 
+## How do I fix "Unrecognized VM option 'UseCompactObjectHeaders'"?
+
+The startup flag `-XX:+UseCompactObjectHeaders` needs Java 25, so an older Java stops the server with this error and "Could not create the Java Virtual Machine". Pick Java 25 in the Docker Image box on the **Startup** tab, or remove that flag if your Minecraft version must stay on Java 21 or older. Full steps: [Unrecognized VM option 'UseCompactObjectHeaders'](/running_a_server/troubleshooting/unrecognized-vm-option).
+
 ## Errors that mean the wrong Java
 
-- `Unrecognized VM option 'UseCompactObjectHeaders'` or "Could not create the Java Virtual Machine": the selected Java is too old for a startup flag. See [the fix for this error](/running_a_server/troubleshooting/unrecognized-vm-option).
 - `UnsupportedClassVersionError` or "compiled by a more recent version of the Java Runtime": the server jar or a plugin needs a newer Java than the one selected.
 - Old modpacks crashing on start with Java 17 or 21: try Java 8.
 
