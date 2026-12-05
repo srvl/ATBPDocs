@@ -5,9 +5,11 @@ description: "Run a small website or web app on an ATBP NodeJS Bot server: serve
 
 A small website, a bot dashboard or a web app can run on a **NodeJS Bot** server from [Discord bot hosting](/plans/discord-bot-hosting), in the same game panel as your game servers. The site is served by Node.js, so a plain HTML site needs a few lines of Node.js (for example Express) to serve its files.
 
+Already have a game server? You can run the site on a [split](/plans/server-splits) of it instead of ordering a bot plan: create a split in the Server Splitter, give it the **NodeJS Bot** type, and follow the same steps from step 2. The split gets its own public ports.
+
 ## Set up the server
 
-1. Order a bot plan at https://billing.atbphosting.com under **Bots** and pick the **NodeJS Bot** type at checkout.
+1. Order a bot plan at https://billing.atbphosting.com under **Bots** and pick the **NodeJS Bot** type at checkout (or use a split, above).
 2. Upload your files on the **Files** page or over SFTP.
 3. Your app must listen on the port shown on the [panel](https://panel.atbphosting.com)'s **Network** tab (`SERVER_PORT`): other ports are not reachable. If your plan has extra ports and the main port is already used by a bot, add a port from **Bots and websites** for the site instead. See [Adding Ports](/using_the_panel/adding-ports).
 4. Set your start file on the **Startup** tab and start the server.
@@ -43,6 +45,7 @@ Create a free MySQL database on the **Databases** tab and put its details in you
 - Do you have website hosting? Can I host HTML?
 - Paano mag host ng website sa ATBP?
 - How do I run a Node.js website on a bot server?
+- Can a split server host a website?
 - Do I still need Express for an HTML site?
 - Which port does my website use?
 - How do I get https for my website?
