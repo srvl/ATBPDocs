@@ -1,6 +1,6 @@
 ---
 title: "Server location and hardware"
-description: "Where ATBP game servers run (Singapore), the CPUs behind Budget+ and Premium+, web hosting, and the ping to expect from the Philippines."
+description: "Where ATBP game servers run (Singapore), the CPUs behind Budget+ and Premium+, and the ping to expect from the Philippines."
 ---
 
 - **All servers are in Singapore.**
@@ -11,8 +11,7 @@ description: "Where ATBP game servers run (Singapore), the CPUs behind Budget+ a
 - **Premium+:** AMD Ryzen 9 9950X (up to 5.7 GHz), DDR5 RAM at 3600 MHz (each machine holds four 64 GB sticks, so they run below their rated 5600 MHz), storage in RAID 1.
 - **Budget+:** AMD EPYC 7B13, DDR4 2666 MHz RAM.
 - **No VPS or VDS plans:** we do not sell VPS or VDS plans. Your server runs on hardware ATBP owns, split up with Proxmox, so strictly speaking it sits in a virtual dedicated space (VDS) on our machines. You manage it in your browser with the game panel (files, console, databases, SFTP). There is no remote desktop or root login, and you do not need one.
-- **Web hosting:** in Singapore, with the HestiaCP panel. See [web hosting](/plans/web-hosting).
-- **Bandwidth:** unmetered (no bandwidth limit, subject to fair use) on all game server and web hosting plans.
+- **Bandwidth:** unmetered (no bandwidth limit, subject to fair use) on all game server and bot plans.
 - **DDoS protection and firewall:** Budget+ and Premium+ servers are protected by TCPShield, which uses GSL. Our network blend in the data centre is also GSL, which adds basic GSL protection. Network firewalling and DDoS filtering are handled automatically — you do not need to configure a firewall yourself, and every port assigned in your **Network** tab is already open. We do not give out an address that skips TCPShield.
 - **Dedicated IPv4:** every server already gets a public IP and its own port at no extra cost. A dedicated IPv4 address of your own, with the same DDoS protection, costs an extra **US$20 (₱1,200) a month**, which is what our DDoS protection provider charges us for it. With one, a Bedrock server can use the default port `19132`. Ask for it in a ticket. We do not sell an unprotected dedicated IP, because an attack on it would hit every server on that machine.
 - **About ATBP Hosting:** operating since May 2025 and registered as a corporation in Canada, running our own bare-metal hardware in Singapore.
@@ -63,7 +62,6 @@ description: "Where ATBP game servers run (Singapore), the CPUs behind Budget+ a
 - Can I use port 19132 for Bedrock?
 - Can I get an IP without TCPShield?
 - Is Budget+ in Singapore?
-- Where is the web hosting server?
 - Why is my CPU limit lower than I bought?
 - Bakit bumaba CPU ng server ko?
 - Why is my CPU throttled to half?
