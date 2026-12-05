@@ -1,54 +1,36 @@
 ---
 title: "Using Plugins"
-description: "Learn how you can install and use plugins on your Rust server!"
+description: "Turn on Oxide or Carbon and install, update, turn off and remove Rust plugins from uMod on the panel's Rust Plugins page."
 ---
 
-## Introduction
+Rust plugins run on a modding framework, [Oxide/uMod](https://umod.org) or Carbon. Your server can run either one.
 
-It's possible to modify certain aspects of your server by utilizing plugins.
+## Turn on a framework
 
-In order to modify the game, the server must use [Oxide/uMod](https://umod.org).
+1. Open your server in the [panel](https://panel.atbphosting.com) and go to the **Startup** tab.
+2. Set **Modding Framework** to **Oxide** or **Carbon**. **Vanilla** runs no plugins.
+3. Restart the server once so the framework installs and makes its folders: `oxide/plugins` and `oxide/config` for Oxide, `carbon/plugins` and `carbon/configs` for Carbon.
 
----
+## The Rust Plugins page
 
-## Enabling Oxide/uMod
+Open **Rust Plugins** in your server's menu. It lists the plugins in your framework's plugins folder with their version, and marks the ones that have an update on uMod. [Subusers](/using_the_panel/users) see it when they may read files; installing, turning off and deleting need the matching file permissions, and reloading needs permission to send console commands.
 
-Before installing any plugins, we have to enable Oxide/uMod on the server.
+- **Install from uMod:** search uMod's Rust plugins, sorted by downloads, newest or recently updated, and install one with a click. Installing a plugin you already have updates it.
+- **Turn off and on:** a plugin that is turned off stays in the folder as `<Name>.cs.disabled`, which the framework skips. Turn it on again to load it.
+- **Reload:** loads a plugin again after you change its config, without restarting the server.
+- **Edit config:** opens the plugin's config file from the config folder in the file editor.
+- **Delete:** removes the plugin file. Its config and data stay, in case you install it again.
 
-To do this, open your server in the [ATBP panel](https://panel.atbphosting.com) and navigate to the 'Startup' tab.
+Plugins load by themselves a few seconds after they are added, while the server is running. The **Console** shows a line when each one loads, or why it failed.
 
-Here, ensure the 'Oxidemod' slider is enabled.
+## Adding a plugin by hand
 
----
+Plugins from other trusted sites can be uploaded with the [File Manager](/using_the_panel/file-manager-controls): put the `.cs` file into `oxide/plugins` (or `carbon/plugins`). Only use plugins from sources you trust; a plugin can do anything on your server.
 
-## Installing Plugins
+## Configuring plugins
 
-First, we should find some plugins to install. Please ensure to only download plugins from trusted sources, such
-as [the official plugin list](https://umod.org/plugins?page=1&sort=downloads&sortdir=desc&categories=rust).
+Most plugins create a config file the first time they load, in `oxide/config` (or `carbon/configs`). Change it, save, then **Reload** the plugin on the Rust Plugins page.
 
-In this example, we will install [Welcomer](https://umod.org/plugins/welcomer) by [Dana](https://umod.org/user/Dana).
+## The companion plugin
 
-Once downloaded, head over to the [File Manager](/using_the_panel/file-manager-controls) tab and open the `plugins`
-directory within the `oxide` one.
-
-If you have not restarted the server after installing Oxide/uMod, feel free to create these folders manually.
-
-Drag & drop the plugin file into the directory.
-
-Lastly, head back to the 'Console' tab and restart the server. It may take a little while for the server to load for the
-first time after installing new plugins, but you will see the status show as 'Running' when it's ready.
-
-Lastly, you can verify that the plugin is installed by using the `plugins` command in-game as
-an [administrator](/games/rust/admin) or in the console.
-
----
-
-## Configuring Plugins
-
-Almost all plugins have configurations to modify certain aspects of their behaviours.
-
-You can find these configs in the `config` directory within the `oxide` one:
-
-Every config is different, but they usually use easy to understand formats, such as JSON or YAML.
-
-Make sure to restart the server to apply the changes.
+`RustPlayerBridge.cs` is the panel's own companion plugin for the [Rust Players page](/games/rust/players). Keep it in the plugins folder if you use that page.

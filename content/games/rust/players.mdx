@@ -1,0 +1,52 @@
+---
+title: "Rust Players page: players, live map, bans and server tools"
+description: "Manage Rust players from the panel: inventories, blueprints, bans, a live map, gather rates, convars, demos and god tools, with the companion plugin."
+---
+
+Every Rust server has a **Rust Players** page in the [panel](https://panel.atbphosting.com). Pick what you want to manage from the **Section** dropdown at the top of the page: Players, Live map, Bans, Rates, Convars, Demos, God tools and Auto-mod.
+
+## The companion plugin
+
+Most of the page works through a small companion plugin, `RustPlayerBridge.cs`. It runs on your server, answers the panel's commands and saves what the panel shows (players, inventories, the map) into your server's files. It makes no connections of its own.
+
+1. On the **Startup** tab, set **Modding Framework** to **Oxide** or **Carbon** and restart the server once. Vanilla Rust loads no plugins.
+2. Open **Rust Players** while the server is running. The panel puts the plugin in place by itself the first time someone who can add files opens the page. You can also press **Install plugin** on the page; once the plugin is there, the same button says **Reinstall plugin**.
+
+Without the plugin you still see players from the server's admin and ban lists, and the commands Rust has built in still work (bans, time, weather, airdrops). Actions that need the plugin say so when you use them.
+
+## Players
+
+The list shows everyone the server knows: online players, sleepers, staff and banned players. Filter it with the dropdown or search by name or SteamID64. Open a player to see:
+
+| Section | What you can do |
+| --- | --- |
+| Inventory | See their main inventory, belt and clothing. Give items, replace or remove a slot, or clear everything |
+| Sleeping bags, Tool cupboards | Where they can respawn and which bases they are authorized on |
+| Blueprints | Unlock one blueprint or all of them, or reset them. Rust can't take back a single blueprint, so taking back means resetting all |
+| Notes | Private notes for your staff, kept by the panel |
+
+The player's toolbar heals, feeds, freezes, kicks, bans or kills them, and turns god mode on or off.
+
+## Live map
+
+A top-down map of your world with online players, sleepers, monuments and the grid, refreshed every few seconds. The first time, press **Render the map image** while the server is running; the game draws the map in a minute or two.
+
+Click the map to act on that spot: teleport the selected player there, call an airdrop or the patrol helicopter, send a Bradley or a Chinook, spawn a vehicle or a locked crate, and more. Click a player to message, freeze, respawn or fling them.
+
+## Bans
+
+Ban by SteamID64 with a reason and a length, or for good. A ban is written to the server's ban list (`bans.cfg`) and applied in the running game at once, so it holds after restarts. **History** keeps past bans, including ones that expired or were lifted in game. See [Find your Steam ID](/extras/steam-id).
+
+## Rates, convars and demos
+
+- **Rates** sets gather, pickup, quarry, loot, crafting, smelting and recycler multipliers and stack sizes. They apply right away and are kept when the plugin restarts.
+- **Convars** changes common server settings (PVE, decay, team size, events) and saves them with `server.writecfg`.
+- **Demos** records a gameplay demo of one online player at a time, and lets you download or delete the recordings.
+
+## God tools and Auto-mod
+
+**God tools** runs server-wide actions: heal, feed or god mode for everyone, airdrops, the patrol helicopter, the cargo ship, time of day, weather and killing sleepers. **Auto-mod** warns, kicks or bans players who use words you list in chat.
+
+## Who can use what
+
+[Subusers](/using_the_panel/users) see the page when they may read file contents. Actions that change the game need permission to send console commands. Installing the plugin needs permission to create files, and deleting a demo needs permission to delete files. Changes are recorded on the **Activity** tab.
