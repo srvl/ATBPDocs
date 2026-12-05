@@ -97,6 +97,8 @@ You can find our full guide on resetting your world [here](/running_a_server/wor
 ## Inspecting regions and chunks in the panel
 On Minecraft Java servers, the **World Viewer** tab includes a **Chunks** view that lists every region file (`r.x.z.mca`) in each dimension, renders a 2D top-down terrain preview behind the 32×32 chunk grid, and lets you inspect any generated chunk's raw NBT tree (double-click, right-click, or press **Inspect NBT**). While the server is stopped, you can also select chunks to delete so the game regenerates them the next time a player visits.
 
+The **Chunks** map also marks players where the game last saved them, as their head on a small frame (green while they are online). Pick a name under **Go to player** to jump to their region, or open a player on the **Players** page and press **Show on map**. Positions come from the players' saved files, so an online player's spot is up to a few minutes old: the game writes it at its next autosave. Only the 40 players seen most recently are shown.
+
 ## Changing level.dat in the panel
 The same **World Viewer** tab has a **level.dat** view that shows the chosen world's `level.dat` as a tree. If you can edit files on the server, you can change its values there:
 
@@ -118,5 +120,7 @@ Only existing values can be changed, and each keeps its type, so a whole number 
 - Ayaw ma-extract ng world
 - Do I need to unzip the world after uploading?
 - How do I edit level.dat?
+- Where is a player on my server's map?
+- Paano makita kung nasaan ang player sa map?
 
 </details>
