@@ -14,7 +14,7 @@ Most basic server options live in `server.properties`. To edit it:
 
    ![server.properties open in the panel editor with the difficulty and gamemode lines marked and the Save button circled](/screenshots/panel-editor-server-properties.webp)
 
-On Minecraft Java servers you can also open **Properties** in the server's sidebar. It shows the common settings below as switches and lists, and it only saves values the game accepts: a number outside its range, such as a view distance of 999, is refused with a message saying the allowed range. Settings it doesn't show, such as `level-seed`, are still edited in `server.properties` as above. Saving **Difficulty** there also changes the world's own difficulty, see below.
+On Minecraft Java servers you can also open **Properties** in the server's sidebar. It shows every setting in your `server.properties` as switches, lists and fields, grouped by topic (world, players, server list, resource pack, console and RCON, and more), and it only saves values the game accepts: a number outside its range, such as a view distance of 999, is refused with a message saying the allowed range. Settings it does not know, for example ones a plugin or mod added, are listed under **Other settings** as text fields. The address and ports (`server-ip`, `server-port`, `query.port`, `rcon.port`) are set by ATBP and cannot be changed there, and the world folder (`level-name`) is picked on the **Worlds** page. Saving **Difficulty** there also changes the world's own difficulty, see below.
 
 ## Popular settings
 

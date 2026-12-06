@@ -19,6 +19,8 @@ Your server comes with one main port, and you can add more. Some plugins, mods a
 
 If you see **Create Allocation** instead of **Add port**, click it to get a free port.
 
+On a Vanilla Bedrock server that already has its player ports in a row, the top **Add port** button is not shown: players need ports in that block, not single ones. Click **Add ports** on the block's line instead; see [Ports in a row](#ports-in-a-row).
+
 **No Add port button?** If you are a sub-user on someone else's server, the owner has to give you the network (allocation) permissions in **Users**, or add the port for you. See [Adding Sub-Users](/using_the_panel/users).
 
 ## Which one to choose
@@ -58,7 +60,7 @@ A Vanilla Bedrock server needs several ports that follow on from each other: its
 
 - If your server already has ports in a row in that range, new ones join onto that block, so it stays one block. The dialog shows which ports they go next to.
 - If the ports next to your block are taken by another server, your whole block moves to a free spot with room, and the dialog tells you so. Stop your server first: a running server keeps the ports it started with. It uses the new ports when it starts, with nothing to change in your config.
-- On the Network tab, 3 or more ports in a row show as one line, such as **19300-19349, 50 ports in a row**. Click **Add ports** on that line to make the block bigger, or **Show ports** to see every port in the block as its own row, each with a **Notes** field and a delete button. The delete button on the line itself removes the whole block. A server of another type that already has ports in a row keeps them until you delete them. **Select All** counts only the rows visible on screen (folded blocks are left out), and the remove dialog lists the ports that will be removed while keeping your primary port.
+- On the Network tab, 3 or more ports in a row show as one line, such as **19300-19349, 50 ports in a row**. Click **Add ports** on that line to make the block bigger, or **Show ports** to see every port in the block as its own row, each with a **Notes** field and a delete button. The table below the block lists only your other ports, and its count ("Showing 1 to 1 of 1") counts only those. The delete button on the line itself removes the whole block. A server of another type that already has ports in a row keeps them until you delete them. **Select All** counts only the rows visible on screen (folded blocks are left out), and the remove dialog lists the ports that will be removed while keeping your primary port.
 
 ## Moving an existing port
 
@@ -99,6 +101,8 @@ Game servers come with 5 ports: your main port plus 4 you can add. Each split ad
 - How many ports do I need for Geyser?
 - Can I get several ports in a row?
 - Why do some of my ports show as one line?
+- Why does the port list say 1 of 1 when I have a block of ports?
+- My Bedrock server has no Add port button
 - How do I delete one port, or all ports, of a Bedrock port block?
 - Why does removing a port say to stop the server first?
 - Why can't I delete my primary port?
