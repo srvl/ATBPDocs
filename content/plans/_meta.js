@@ -3,6 +3,7 @@ export default {
   "premium-plus-plans-and-prices": "Premium+ plans and prices (Ryzen 9 9950X)",
   "terraria-plans-and-prices": "Terraria plans and prices",
   "stock": "Stock right now",
+  "reserving-a-sold-out-plan": "Reserving a sold-out plan",
   "server-splits": "Server splits (one plan, several servers)",
   "backups": "Backups",
   "dedicated-plans": "Dedicated plans",
