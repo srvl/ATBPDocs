@@ -1,6 +1,6 @@
 ---
 title: "LuckPerms"
-description: "An essential plugin/mod designed to handle Minecraft server permissions."
+description: "Install LuckPerms, give permissions to every player through the default group, make ranks, and show rank prefixes in chat and the tab list."
 ---
 
 ## Introduction
@@ -34,6 +34,33 @@ Refer to the [LuckPerms wiki](https://luckperms.net/wiki/Installation) for infor
 To begin, simply run `/lp editor`. Once you have made your edits in the GUI, click save and run the command it gives you. If you need more help, consult the [LuckPerms wiki](https://luckperms.net/wiki/Home).  
 
 There are many commands that can be used to manage the permissions on your server(s). See the [LuckPerms wiki](https://luckperms.net/wiki/Home) for more info.
+
+Run these in the **Console** without the `/`, or in-game as an operator with it.
+
+### Only operators can use a command or get a reward
+
+Operators have every permission, so a command or reward that works for you but not for other players is missing a permission for everyone else. Every player is in the `default` group, so give it there:
+
+1. Find the permission node on the plugin's own page or wiki, for example `essentials.home`.
+2. Run `lp group default permission set essentials.home true`.
+3. Ask a normal (non-operator) player to try again. No restart is needed.
+
+Not sure which node a command checks? Run `lp verbose on`, have the player try the command, then `lp verbose off`. LuckPerms lists every permission that was checked and whether it was allowed. To take a permission away again: `lp group default permission unset essentials.home`.
+
+### Ranks
+
+1. Create the rank: `lp creategroup vip`.
+2. Let it inherit everything players already have: `lp group vip parent add default`.
+3. Give it its own permissions: `lp group vip permission set NODE true`.
+4. Put a player in it: `lp user NAME parent add vip`.
+
+### Show a rank in chat or the tab list
+
+1. Give the rank a prefix: `lp group vip meta setprefix 100 "&6[VIP] "` (the number is the priority: the highest one shows when a player has several ranks; `&6` is the colour).
+2. LuckPerms only stores the prefix. A chat plugin shows it in chat (EssentialsX Chat needs Vault, see [Vault](/plugins_and_modifications/plugins/vault)), and a tab plugin shows it in the tab list. With the TAB plugin, set the tab prefix in its config to `%luckperms-prefix%` and the suffix to `%luckperms-suffix%`, then run `tab reload`.
+3. A prefix that does not show is almost always the chat or tab plugin's config, not LuckPerms. Check that the player really has it with `lp user NAME info`.
+
+Setting up your own ranks, permissions and tab layout is up to you. If a plugin errors or crashes your server, ask Mari or open a ticket and we will check it.
 
 ## Info
 

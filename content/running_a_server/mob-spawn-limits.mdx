@@ -1,6 +1,6 @@
 ---
 title: "Change Mob Spawn Limits"
-description: "Raise or lower how many mobs can spawn near players."
+description: "Raise or lower how many mobs can spawn near players, and what to check when mobs or monsters do not spawn at all."
 ---
 
 Mob spawn limits control how many mobs of each type can exist around players at once. Lowering them can reduce lag, and raising them gives busier worlds or bigger farms. This works on Paper and its forks.
@@ -24,3 +24,16 @@ spawn-limits:
 You can also raise the `ticks-per` values in the same file so spawn attempts happen less often, which helps performance. Paper also has per-world spawn settings in `config/paper-world-defaults.yml`.
 
 If your server is laggy, see [Optimization](/running_a_server/optimization) and [Spark](/running_a_server/spark) to find the real cause before changing limits.
+
+## Mobs or monsters do not spawn at all
+
+Check these in order. Game rule names are given for Java 1.21.11 and newer, with older names in brackets; see [Game rules](/running_a_server/basic-server-commands#game-rules).
+
+1. **Difficulty**: on `peaceful` no monsters spawn. Run `difficulty` in the **Console** to see it, and set it with **Difficulty** on the **Properties** page or `difficulty normal`. See [Difficulty of an existing world](/running_a_server/common-server-properties#difficulty-of-an-existing-world).
+2. **Mob spawning game rule**: run `gamerule spawn_mobs` (older: `doMobSpawning`). If it says `false`, run `gamerule spawn_mobs true`.
+3. **Monster spawning**: on 1.21.11 and newer run `gamerule spawn_monsters` (1.21.9 and 1.21.10: `spawnMonsters`). On older versions check `spawn-monsters=true` in `server.properties`.
+4. **Spawn limits set to 0**: check `spawn-limits` in `bukkit.yml` (above) and the spawn settings in `config/paper-world-defaults.yml` and each world's `paper-world.yml`.
+5. **A plugin blocks them**: plugins that limit or clear entities, or protection plugins (for example a WorldGuard region with the `mob-spawning` flag denied), stop spawns. Check their configs, or take them out one at a time to find the one.
+6. **Where you are looking**: monsters only spawn in the dark and at least 24 blocks from a player, and only in loaded chunks near players. A well-lit or busy area has few monsters even when everything is set right.
+
+Edit files with the server stopped, then start it again.
