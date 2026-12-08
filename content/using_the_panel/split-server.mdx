@@ -48,12 +48,17 @@ To free some, stop the main server, open its **Network** tab and delete the port
 
 A Java server with Geyser and an Endstone server each need only one Bedrock port. Only a Vanilla Bedrock server needs a block of ports, one per player online at once. See [Adding Ports](/using_the_panel/adding-ports).
 
-## The split has no port left, or you deleted its Java port
+## Nobody can join a new split, or its Java port is missing
 
-A split can only have as many ports as you gave it, so when its **Network** tab says it has reached its maximum, **Add** is greyed out or only offers the wrong kind of port. This often happens after deleting the split's Java port by mistake, leaving only the Geyser port.
+A Minecraft Java split needs a main port in the **Minecraft Java** range (25600 and up). Open the split's **Network** tab and check the port marked as primary:
+
+- **The port is 41000 or higher** (the **Other games** range, UDP only): Java players cannot reach it and usually get a `getsockopt` or "Connection refused" error, even though the console shows the server started fine. Give the split a Java port with the steps below, then delete the 41000+ port.
+- **Only a Bedrock port is left**, for example after deleting the Java port by mistake: add a Java port with the steps below and keep the Bedrock port for Geyser.
+
+A split can only have as many ports as you gave it, so when its **Network** tab says it has reached its maximum, **Add** is greyed out or only offers the wrong kind of port. To add the Java port:
 
 1. On the main server, open **Splitter** and click the split.
 2. Raise its ports (allocations) by 1 and save. If the box turns red, free a port on the main server first (see the section above).
-3. Open the split, go to its **Network** tab and add a Minecraft Java port.
-4. Click **Make Primary** on the new Java port, so it becomes the split's address. Keep the Bedrock port as an extra port for Geyser.
-5. Restart the split. Players join with its address and the new port, which show at the top of the **Network** tab.
+3. Open the split, go to its **Network** tab and add a **Minecraft Java** port.
+4. Click **Make Primary** on the new Java port, so it becomes the split's address. Delete a port from the wrong range now if the split had one; keep a Bedrock port only if you use Geyser.
+5. Restart the split. Players join with its address and the new port, which show at the top of the **Network** tab. See [Adding Ports](/using_the_panel/adding-ports) for which range fits what.
