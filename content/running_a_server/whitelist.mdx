@@ -31,6 +31,7 @@ Entries added on the Players page may not let cracked players in, because an off
 
 ### Whitelisted but still cannot join
 - Check the kick message. "You are not whitelisted on this server" or "You are not authorized to join this server!" means the whitelist is on and the name on the list does not match the name the player joined with. Compare the spelling and capitals with `whitelist list`. Switching online mode does not change this; only the whitelist does.
+- Offline (cracked) server, names added from the console with the right capitals, and players are still turned away: the whitelist is not reliable in offline mode. Run `whitelist off` and keep strangers out with a login plugin or mod instead, see [Offline Mode](/running_a_server/offline-mode#secure-it-with-a-login-plugin-or-mod).
 - Did not mean to have a whitelist at all? Run `whitelist off` in the **Console**. Check `white-list` in `server.properties` too, since a world or config you uploaded can switch it on.
 - A player who switches accounts in their launcher joins with a different name. Whitelist the name they are using now.
 - After editing `whitelist.json` by hand, run `whitelist reload`.
