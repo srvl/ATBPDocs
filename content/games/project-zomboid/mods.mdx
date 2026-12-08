@@ -41,6 +41,7 @@ Nothing changes on the server until you click **Save**. You can save while the s
 ## Troubleshooting
 
 - **Players get a mod mismatch:** players need the same mods. Joining through the in-game server browser downloads them automatically on Steam.
+- **"File doesn't exist on the server" or "on the client" while the files are really there:** stop the server, delete `steamapps/workshop/appworkshop_108600.acf` in **Files** and start it again so every Workshop mod updates. If players still get the error, stop the server, open `.cache/Server/` and your server's `.ini` (usually `Pterodactyl.ini`), set `DoLuaChecksum=false`, save and start the server.
 - **Players get stuck repeating an action** (equipping, dropping items, getting out of a vehicle): some mods ship animation files with capital letters in their folder names, and the server, which runs on Linux, looks for them in lowercase. Your server fixes this by itself every time it starts, including for mods it downloads while starting. If the loop starts right after you add or update a mod, restart the server once more.
 - **The server stops while loading after you add a mod:** turn off the mods you added last, save and restart, then add them back one at a time. A mod made for a different game build is the usual cause.
 - **"The server settings file changed since you opened this page":** someone edited the `.ini` while you had the page open. Reload the page and make your changes again.
