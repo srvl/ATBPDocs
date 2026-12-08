@@ -60,8 +60,8 @@ Run `gamerule NAME` without a value to see what a rule is set to now. If the con
 
 ### The night does not skip when we sleep
 
-- Set how many players must sleep: `gamerule players_sleeping_percentage 1` (older Java: `playersSleepingPercentage`) lets one sleeping player skip the night. The default `100` means everyone online must be in bed, including players who are AFK or far away.
-- The day and night cycle must be on. If `advance_time` (older Java: `doDaylightCycle`) is `false`, the time never moves, so sleeping cannot skip the night.
+- Set how many players must sleep. One sleeping player is enough with `gamerule players_sleeping_percentage 1` on Java 1.21.11 and newer, `gamerule playersSleepingPercentage 1` on older Java, or `gamerule playerssleepingpercentage 1` on Bedrock. The default `100` means everyone online must be in bed, including players who are AFK or far away.
+- The day and night cycle must be on, or the time never moves and sleeping cannot skip the night. Turn it on with `gamerule advance_time true` (older Java: `gamerule doDaylightCycle true`, Bedrock: `gamerule dodaylightcycle true`).
 - A player can only sleep at night or in a thunderstorm, and not with monsters close by.
 - Players in spectator mode, and players hidden by a vanish plugin, do not count.
 - A sleep plugin (for example one that sets "one player sleep") overrides the game rule. Check its config in **Files**, under `plugins`.
