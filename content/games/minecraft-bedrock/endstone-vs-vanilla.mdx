@@ -51,6 +51,16 @@ Make a [backup](/using_the_panel/backups/guide) first. Endstone installs the Bed
 
 Your world stays in the `worlds` folder, and you do not need to turn on wiping server files. Ports are sorted out for you: Endstone uses your main port only, and Vanilla Bedrock gets its block of player ports. See [NetherNet](/games/minecraft-bedrock/connecting#nethernet) and [Server Software Overview](/running_a_server/server-software-overview). If Endstone will not install on your server, open a ticket.
 
+### "Outdated server" on Endstone after a Minecraft update
+
+When Mojang releases a new Bedrock version, players' devices update right away, but Endstone needs its own new version for it. Until that is out, players on the new Minecraft see "Outdated server", even after you install the latest Endstone.
+
+1. Open **Software**, choose **Bedrock** > **Endstone** and check the version list. If a newer Endstone version is there, make a backup, install it and start the server.
+2. If the newest Endstone is the one you already run, there is no update to install yet. It comes from the Endstone developers, not from us, and usually follows within days, sometimes about a week. You can wait for it, or switch to **Vanilla Bedrock** now with the steps above, after making a backup.
+3. Once the matching Endstone version is out, you can switch back to Endstone. Pick that version or newer, never an older one, so your world still loads.
+
+On Vanilla Bedrock your Endstone plugins do not run, and some add-ons may need an update for the new Minecraft version too. If the server lags after switching, check your add-ons first.
+
 ### Players spawn in a new world after switching
 
 Your old world is still there. The server opened the world named in `level-name`, and after a switch that can be the default `Bedrock level` instead of your world, so it made a fresh one.
@@ -69,6 +79,9 @@ Leave the new empty world folder alone until you have checked your own world is 
 - What is the difference between Endstone and Vanilla Bedrock?
 - Can I use plugins on a Bedrock server?
 - Why does my Endstone server say outdated after a Minecraft update?
+- I installed the latest Endstone and it still says outdated server
+- How long until Endstone supports the new Minecraft version?
+- Ayaw pa rin, outdated server pa rin kahit latest Endstone na
 - Does Endstone need player ports?
 - How do I switch from Vanilla Bedrock to Endstone?
 - I switched to Endstone and my world is gone, players lost their items
