@@ -26,4 +26,4 @@ Then press **Start** and check the console.
 
 Any flag your Java version does not know gives the same `Unrecognized VM option` message, with that flag's name in it. The fix is the same: use a newer Java, or remove the flag named in the error.
 
-For example, an older Forge modpack that runs on Java 8 stops with `Unrecognized VM option 'G1PeriodicGCInterval=60000'`, because that flag needs a newer Java. Remove `-XX:G1PeriodicGCInterval=60000` and start the server again. If you cannot find it, ask Mari in the panel chat to remove it for you.
+For example, an older Forge modpack that runs on Java 8 stops with `Unrecognized VM option 'G1PeriodicGCInterval=60000'`, because that flag needs a newer Java. It is in the Java flags of the startup command on the **Startup** page: remove `-XX:G1PeriodicGCInterval=60000` there and start the server again. If you cannot find it, ask Mari in the panel chat to remove it for you.
