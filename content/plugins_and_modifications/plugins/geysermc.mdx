@@ -103,6 +103,7 @@ In Bedrock, go to **Play > Servers > Add Server**. Put only the IP address or do
 - **Login plugin (such as AuthMe) refuses Bedrock players**: Floodgate puts a `.` in front of Bedrock names, which many login plugins block by default. In AuthMe's `config.yml`, set `allowedNicknameCharacters` to `'[a-zA-Z0-9_.]*'` and restart.
 - **Bedrock players can join but cannot chat**: stop the server, set `enforce-secure-profile=false` in `server.properties`, save and start it again.
 - **Older Fabric server and the newest Bedrock version**: new Geyser builds follow the newest Minecraft Java version. On Paper, [ViaVersion](/running_a_server/join-from-any-version) lets the newest Geyser run on an older server, but on Fabric it does not, so you must use the Geyser build made for your Fabric version. If that build is too old for your players' Bedrock version, update the server to the newest Java version (back up first).
+- **Kicked with "Bedrock client timed out", `CONNECTION_LOST` or "juice: Lost connectivity" right after a new Minecraft release**: Geyser or ViaVersion usually has no build for the new version yet. Wait for their update, then install the newest Geyser, Floodgate and ViaVersion and restart.
 - **Modded servers**: Bedrock players cannot install Java mods, so they cannot join a server whose mods must also be on the player's game. Server-only mods are fine.
 - **Bedrock players rubber-band or lag while Java players are fine**: first run `geyser version` in the console. If it says Geyser is behind, download the newest Geyser and Floodgate, replace the old jars in your `plugins` folder (`mods` on Fabric) and restart, because an old build often causes this. If Geyser is current, the cause is almost always the lagging player's connection, which Bedrock movement shows much more than Java. If `moved-wrongly-threshold` and `moved-too-quickly-multiplier` in `spigot.yml` are still at the Spigot defaults, raising them makes the server pull them back less often (Auto Optimization servers already have them raised). See [Bedrock players rubber-band](/extras/ping-issues#minecraft-bedrock-players-rubber-band-but-java-players-are-fine) for values and what else helps.
 - **Whitelist**: Bedrock names start with a `.` (for example `.Steve`). Add them with `fwhitelist add Steve` (Floodgate) or `whitelist add .Steve`, and op them with `op .Steve`. A gamertag with a space goes in quotes, such as `fwhitelist add "Steve Gamer"`. If the player is not found, have them try joining once first, then copy their name from the console. See [Bedrock players joining through Geyser](/running_a_server/whitelist#bedrock-players-joining-through-geyser).
@@ -170,5 +171,7 @@ If something only goes wrong for Bedrock players, such as blocks that cannot be 
 - Should I set transport to both?
 - Port and config are correct but Bedrock players still time out
 - Paano ayusin ang NetherNet problem sa Geyser?
+- Bedrock players get juice: Lost connectivity
+- Bedrock client timed out after a Minecraft update
 
 </details>
