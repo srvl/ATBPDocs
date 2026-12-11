@@ -38,7 +38,9 @@ So a restart 10 minutes after the warning needs a delay of `600`, not `10`. Pres
 
 ## Running at several times a day
 
-To restart at, say, 3 AM, 12 noon and 5 PM, either make one schedule per time, or type the hours together in the hour field of one schedule (`3,12,17`, with minute `0`).
+To restart at, say, 3 AM, 12 noon and 5 PM, either make one schedule per time, or type the hours together in the hour field of one schedule (`3,12,17`, with minute `0`). For every 12 hours, set the hour to `*/12` and the minute to `0`.
+
+Always put a number in the minute field. A `*` there means every minute, so the schedule runs 60 times in each hour you picked. Use `0` to run once, on the hour.
 
 **Only When Server Is Online** makes the schedule run only while the server is running. Leave it on for restarts and in-game messages. Turn it off if the schedule should also run while the server is off, for example a daily **Start** that brings back a server that was stopped.
 
@@ -91,6 +93,8 @@ Under the list of schedules, **Run history** shows the runs of all your schedule
 - Can I warn players before a restart?
 - Is the schedule delay in seconds or minutes?
 - How do I restart at several times a day?
+- How do I restart every 12 hours?
+- Why does my schedule run every minute?
 - Why does my schedule run at the wrong time?
 - Bakit iba ang oras ng restart?
 - Does a schedule run when the server is offline?

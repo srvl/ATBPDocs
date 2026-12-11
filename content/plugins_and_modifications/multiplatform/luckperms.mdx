@@ -60,6 +60,10 @@ Not sure which node a command checks? Run `lp verbose on`, then have the player 
 2. LuckPerms only stores the prefix. A chat plugin shows it in chat (EssentialsX Chat needs Vault, see [Vault](/plugins_and_modifications/plugins/vault)), and a tab plugin shows it in the tab list. With the TAB plugin, set the tab prefix in its config to `%luckperms-prefix%` and the suffix to `%luckperms-suffix%`, then run `tab reload`.
 3. A prefix that does not show is almost always the chat or tab plugin's config, not LuckPerms. Check that the player really has it with `lp user NAME info`.
 
+### Bedrock players (Floodgate)
+
+Bedrock players who join through Floodgate have a prefix in front of their name, usually a dot. If LuckPerms rejects such a name, set `allow-invalid-usernames: true` in the LuckPerms config and run `lp reloadconfig`. You can also use the player's Floodgate UUID in place of the name.
+
 Setting up your own ranks, permissions and tab layout is up to you. If a plugin errors or crashes your server, ask Mari or open a ticket and we will check it.
 
 ## Info

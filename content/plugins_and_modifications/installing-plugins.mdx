@@ -75,16 +75,20 @@ Players can list your plugins with `/plugins`. To hide the list, install a plugi
 
 ### What to do if a plugin doesn't load
 
-In case you can't seem to be able to install a plugin properly, be sure to do these steps before asking for help.
+A plugin that does not load shows in red in the `plugins` list, or prints errors in the console while the server starts. The cause is usually one of three things: the plugin is the wrong type for your server software, it is too old for your Minecraft version, or it needs another plugin that is missing. Work through these checks before asking for help.
 
 1. **Check the plugins folder**: Confirm that the plugin has been uploaded to the plugin folder, and not accidentally uploaded elsewhere.
 2. **Check your startup logs**: You should also check the startup logs as this can usually give you a hint to what’s wrong and causing a particular plugin to not start up properly. 
-3. **Check if the plugin has any dependencies**: In a lot of cases, plugins require other plugins to run. Check console when the server is starting for an error stating there is a dependency the plugin requires. These should be listed on the website you got the plugin from. Simply download and install them the same way.
+3. **Check if the plugin has any dependencies**: In a lot of cases, plugins require other plugins to run, for example PacketEvents. Check console when the server is starting for an error stating there is a dependency the plugin requires. These should be listed on the website you got the plugin from. Simply download and install them the same way.
 4. **Check for the plugin's version**: Even though most plugins after 1.13+ should be compatible with newer versions, this may not be the case with more sophisticated plugins. Be sure to check whether the plugin officially supports your Minecraft versions.
 5. **Check for additional settings**: In some cases plugins require additional configuration before they can be loaded properly.
 6. **Check the file size**: a plugin that shows **0 B** in the file manager is a broken upload. Delete it and upload it again.
 7. **Check the Java version**: newer plugins can need a newer Java than your server is set to. If the console mentions `UnsupportedClassVersionError` or a newer class file version, pick a newer Java in the **Startup** tab and restart. See [Java version](/running_a_server/java-version).
-8. **Check the plugin type**: Folia-only plugins don't load on Paper, and Paper or Bukkit plugins don't load on Fabric or Forge. Download the build made for your server software.
+8. **Check the plugin type**: plugins run on Paper, Spigot and their forks, and mods run on Fabric, Forge or NeoForge. Do not mix them: Paper or Bukkit plugins don't load on Fabric or Forge, a mod does nothing in the `plugins` folder, and Folia-only plugins don't load on Paper. Download the build made for your server software. Mods have dependencies of their own, such as Fabric API, see [installing server mods](/plugins_and_modifications/mods-install).
+
+### Removing a plugin
+
+Delete the plugin's `.jar` from the `plugins` folder, then restart the server. Deleting only the plugin's folder does nothing: the plugin is still installed and makes its folder again on the next start. Once the `.jar` is gone, you can delete the folder too if you do not want to keep its settings.
 
 ### Plugins we recommend
 
@@ -113,5 +117,9 @@ After resetting, restart your server so the plugin binds to your current server.
 - Is there a vein miner plugin?
 - What does AntiOP do?
 - What does ProjectMace do?
+- Why is my plugin red in the plugins list?
+- Can I use plugins and mods on the same server?
+- How do I remove a plugin?
+- I deleted a plugin's folder and it came back
 
 </details>

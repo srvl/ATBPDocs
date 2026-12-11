@@ -22,7 +22,7 @@ If progress is missing after a kill, restore the latest copy from the **Backups*
 
 ## "Another power action is currently being processed"
 
-The panel is still working on your last start, stop or restart. Wait a few minutes (large worlds take longer to save), then refresh the page. Do not keep pressing buttons. If the message is still there after 10 minutes, open a ticket with your panel link.
+The panel is still working on your last start, stop or restart. Wait a few minutes (large worlds take longer to save), then refresh the page. Do not keep pressing buttons. If the server stays stuck on stopping, kill it as in [Stuck on stopping](#stuck-on-stopping). If the message is still there after 10 minutes, open a ticket with your panel link.
 
 ## Will not start: files missing or server.jar not found
 
@@ -62,8 +62,8 @@ Steam games (Palworld, Rust, Valheim, 7 Days to Die, Project Zomboid, DayZ and o
 If the console says there is no space left, or uploads fail with a disk error, your server is out of disk.
 
 - Delete old logs, backup archives you keep on the **Files** page, and unused worlds. Deleting backups from the **Backups** tab does not help, because those are not stored on your server's disk.
-- Empty the **Trash** in the file manager. Files in the trash still count against your disk.
-- Look for plugin data that grows on its own: CoreProtect's database (move it to a MySQL database from the **Databases** tab), WorldEdit or FastAsyncWorldEdit history and schematics, and old `logs` and `crash-reports` folders.
+- Empty the **Trash** in the file manager. Deleted files sit in the trash, and still count against your disk, until it is emptied. See [Trash](/using_the_panel/file-manager-controls#trash).
+- Look for plugin data that grows on its own: CoreProtect's database when it is stored as a file in its plugin folder (move it to a MySQL database from the **Databases** tab), WorldEdit or FastAsyncWorldEdit history, clipboard and schematic folders, and old `logs` and `crash-reports` folders.
 - Check the world size. A world pre-generated far bigger than you need takes a lot of disk; set a world border, see [Limit world size](/running_a_server/limit-world-size).
 - If you still need room, move to a bigger plan. See [Upgrades and downgrades](/billing/upgrades-and-downgrades).
 

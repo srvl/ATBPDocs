@@ -42,6 +42,11 @@ If the install stops partway, the server's **Activity** page shows a `server:mod
 
 Some server packs only set up the mod loader during the install and download their mods the first time the server starts. Start the server from the **Console** and let it run until the download finishes and the server says it is done starting; the `mods` folder fills up then. If `mods` is still empty after a full start, pick the modpack again on the **Modpacks** page and press **Install**.
 
+### The server crashes after the install
+
+- **Client-only mods** left in the server's `mods` folder crash the server. Remove them, see [Client-Side Mods Crash the Server](/running_a_server/troubleshooting/client-side-mods).
+- **The wrong Java version.** Use the Java version the modpack needs, for example Java 21 for 1.21.1 packs. Some mods fail on a newer Java than they were made for. See [Changing Java Version](/running_a_server/java-version).
+
 ### How players join a modpack server
 
 - **Every player installs the same modpack, in the same version, in their own launcher** (for example the CurseForge app), then joins with your server's address in **Multiplayer**. Minecraft Java does not download mods for players when they join.

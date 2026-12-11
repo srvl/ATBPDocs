@@ -26,6 +26,7 @@ On Minecraft Java servers you can also open **Properties** in the server's sideb
 | `force-gamemode` | If `true`, players are set to the default gamemode on every join | `force-gamemode=true` |
 | `pvp` | Whether players can damage each other. Minecraft 1.21.9 and newer moved this to a game rule: run `gamerule pvp false` in the **Console** instead, see [Game rules](/running_a_server/basic-server-commands#game-rules) | `pvp=false` |
 | `allow-flight` | Stops the server from kicking players for flying (needed for some mods and plugins) | `allow-flight=true` |
+| `spawn-protection` | How many blocks around the world spawn non-operators cannot build in or break. If players cannot build near spawn, set it to `0`, or use a WorldGuard region flag if you have [WorldGuard](/plugins_and_modifications/plugins/worldguard) | `spawn-protection=0` |
 | `view-distance` | How many chunks players can see (range 3 to 32, default 10) | `view-distance=8` |
 | `simulation-distance` | How far from a player the world is actively updated | `simulation-distance=6` |
 | `sync-chunk-writes` | Keep `false` so chunk saves run off the main thread and reduce server load (Paper and its forks force it off, and Auto Optimizer sets it to `false`) | `sync-chunk-writes=false` |
@@ -93,6 +94,8 @@ Hardcore works on both, but it has to be set when the world is created, so you m
 - How do I increase how many players can join? (`max-players`)
 - How do I change the max players or player slots?
 - Paano dagdagan ang max players?
+- Why can't players build near spawn?
+- Bakit hindi makapag-build ang players malapit sa spawn?
 - How do I change the view distance?
 - Should `sync-chunk-writes` be true or false?
 - Why is `sync-chunk-writes` set to false?
