@@ -75,7 +75,7 @@ Behavior pack settings apply to your current world. Resource pack settings apply
 
 ### Make players download your resource packs
 
-Players can skip your resource packs with **Not Now** when they join. To make the download required, set `texturepack-required=true` in `server.properties` and restart the server. The **Not Now** choice is then gone.
+To force players to download your resource packs, set `texturepack-required=true` in `server.properties` and restart the server. This removes the **Not Now** choice.
 
 ## Worlds
 
@@ -123,7 +123,7 @@ To stop bundle dupes, install an anti-bundle add-on from **Browse** on this page
 
 - **Players stuck on the loading screen**: remove packs one at a time to find the one causing it.
 - **A pack does nothing**: check it supports your Bedrock version, see if it needs an experiment, and restart the server. To update the server, see [Updating](/running_a_server/updating).
-- **Add-ons gone after a Bedrock version change**: changing the version can remove add-ons. Restore the backup you made first, or add them again on this page.
+- **Add-ons gone after a Bedrock version change**: changing the version can remove add-ons. Make a backup before you change versions, then add them again on this page.
 - **"Configured pack was not found" after importing a world**: the world's pack folders were not uploaded, see [Bedrock worlds](/games/minecraft-bedrock/worlds-and-packs#if-the-world-does-not-load-right).
 - **"An install is already running on this server" stays for a long time**: only one install can run at a time, and restarting the server does not clear it. If it does not go away, open a **Hosting Support** ticket on our [Discord](https://discord.atbphosting.com) and we will check it.
 - **You can see settings but not change them**: you are a sub-user without the file update permission. Ask the server owner.
