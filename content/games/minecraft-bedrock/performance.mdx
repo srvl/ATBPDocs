@@ -1,13 +1,32 @@
 ---
 title: "Find Bedrock lag with the Performance page"
-description: "Make a diagnostics capture or a script profile on a Bedrock server and read it in the panel's Performance page, on a phone too: real ticks per second, slow ticks, and which add-on's scripts take the time."
+description: "Check how fast a Bedrock server runs with one button in the panel's Performance page, see in plain words what slows it down, and read diagnostics captures and script profiles, on a phone too."
 ---
 
 import { Callout } from 'nextra/components'
 
-Minecraft Bedrock Dedicated Server can record two kinds of performance files. The panel's **Performance** page reads them for you, so you don't need a PC or any other tool to find out why a server lags.
+The panel's **Performance** page tells you how fast your Bedrock server runs, what slows it down and what to change. You don't need a PC, a tool or an add-on.
 
 To open it, go to your server in the [panel](https://panel.atbphosting.com), then **Performance** under the Minecraft tools. It shows on Bedrock servers only, and anyone who can read the server's files can use it.
+
+## Check the speed with one button
+
+1. Make sure the server is running, ideally while it lags.
+2. Press **Measure speed**. It takes about 10 seconds.
+3. Read the box at the top. It says how fast the server is, what slows it down and what you can do about it.
+
+The panel makes a 5-second diagnostics capture for you and times it from the server's own console, so the ticks per second you see are measured, not guessed. It works on every Bedrock server, with or without add-ons. Pressing it needs permission to use the console.
+
+While it measures, the panel also reads how much CPU the server uses:
+
+- **At your plan's CPU limit:** the server has used all the computer power it gets. Giving it less to do helps, and so does a plan with more CPU.
+- **One core busy all the time:** Minecraft does most of the world's work on one CPU core. If that core is always busy, the world has too much to do (mobs, dropped items, farms, redstone, loaded chunks), and a bigger plan won't make it faster.
+
+Mari, the chat helper, can press Measure for you, explain the result and make the changes with you.
+
+## Files you can make yourself
+
+Bedrock Dedicated Server can also record two kinds of performance files. The page reads them too, and each one opens with the same plain-words summary.
 
 ## Which file to make
 
@@ -16,7 +35,7 @@ To open it, go to your server in the [panel](https://panel.atbphosting.com), the
 | Script profile (`.cpuprofile`) | `/script profiler start`, then `/script profiler stop` | The real ticks per second, how many ticks were slow, and which add-on's scripts use the time |
 | Diagnostics capture (`.mcstats`) | `/script diagnostics startcapture`, then `/script diagnostics stopcapture` | Tick times, loaded chunks, entities, script memory, network packets and the world's saved script data |
 
-If you only make one, make the script profile. It counts ticks the way the server really ran them.
+A script profile is the best way to find which add-on uses the time.
 
 ## Make a script profile
 
@@ -52,7 +71,7 @@ Keep captures short. Every 10 ticks a capture also writes out every piece of dat
 
 **Diagnostics capture extras.** A capture also shows loaded and ticking chunks per dimension, entity handles (roughly the number of loaded entities), script memory, how many events each pack listens to, network packets by type, and the world's dynamic properties grouped by name with their sizes. Thousands of properties or several MB of them usually come from one add-on that saves a lot of data in the world.
 
-The ticks per second on a capture is only an estimate, because making the capture slows the server down. When the saved data is large, the ticks that write it are left out of the averages and shown greyed out.
+On a capture you made yourself, the ticks per second are an estimate from the tick times. Captures made with **Measure speed** show a measured number, and the CPU the server used. When the saved data is large, the ticks that write it are left out of the averages and shown greyed out.
 
 ## What to do next
 
