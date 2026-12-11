@@ -36,10 +36,12 @@ Dropped items are listed under the item's name, so a row like *Cobblestone 2,800
 
 Counting only reads: nothing is removed. It only sees loaded chunks, which are the ones around players and in ticking areas, so when nobody is online the count covers ticking areas only. Count again while players are on to see their areas too.
 
-To clear the dropped items, pick them up, or run `/kill @e[type=item]` in the **Console**.
+To clear a pile, pick it up, or remove just that item in the **Console**, for example `/kill @e[type=item,name="Cobbled Deepslate"]`. Use the name exactly as the Entities list shows it.
+
+Servers with the ATBP Entity Guard pack clear piles of cheap blocks on their own.
 
 <Callout type="warning">
-`/kill @e[type=item]` removes every dropped item in loaded chunks, including anything valuable lying on the ground, and it can't be undone.
+`/kill @e[type=item]` without a name clears every dropped item in loaded chunks, including anything valuable lying on the ground, and it can't be undone.
 </Callout>
 
 ## Files you can make yourself
