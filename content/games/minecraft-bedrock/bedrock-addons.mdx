@@ -11,7 +11,7 @@ Bedrock addons and behavior packs only run on those two server types. A Java ser
 
 To open it, go to your server in the [panel](https://panel.atbphosting.com), then **Bedrock Addons**.
 
-Make a backup in the **Backups** tab before adding packs, because a broken pack can stop a world from loading.
+Make a backup in the **Backups** tab before adding packs, because a broken pack can stop a world from loading. Make one before changing your server's Bedrock version too: a version change can remove add-ons, and you then add them again here.
 
 Resource packs on your server are sent to every player who joins, so only add packs from creators you trust, and ask your players to keep Minecraft updated to the newest version. Mojang fixes pack-related security bugs in the game itself, not on the server.
 
@@ -73,6 +73,10 @@ When two packs change the same thing, the one with the higher priority wins.
 
 Behavior pack settings apply to your current world. Resource pack settings apply to everyone on the server. You can save settings while the server is running, but they only load on the next start.
 
+### Make players download your resource packs
+
+Players can skip your resource packs with **Not Now** when they join. To make the download required, set `texturepack-required=true` in `server.properties` and restart the server. The **Not Now** choice is then gone.
+
 ## Worlds
 
 **Worlds**, in the second menu of **Installed**, lists every world on your server. The one your server runs is marked **Default**, and the others are marked **Available**.
@@ -119,6 +123,8 @@ To stop bundle dupes, install an anti-bundle add-on from **Browse** on this page
 
 - **Players stuck on the loading screen**: remove packs one at a time to find the one causing it.
 - **A pack does nothing**: check it supports your Bedrock version, see if it needs an experiment, and restart the server. To update the server, see [Updating](/running_a_server/updating).
+- **Add-ons gone after a Bedrock version change**: changing the version can remove add-ons. Restore the backup you made first, or add them again on this page.
+- **"Configured pack was not found" after importing a world**: the world's pack folders were not uploaded, see [Bedrock worlds](/games/minecraft-bedrock/worlds-and-packs#if-the-world-does-not-load-right).
 - **"An install is already running on this server" stays for a long time**: only one install can run at a time, and restarting the server does not clear it. If it does not go away, open a **Hosting Support** ticket on our [Discord](https://discord.atbphosting.com) and we will check it.
 - **You can see settings but not change them**: you are a sub-user without the file update permission. Ask the server owner.
 
@@ -162,5 +168,9 @@ Other proximity voice chat add-ons for Bedrock need a separate voice server next
 - Pwede ba Bedrock Voice Chat sa server ko?
 - How do I stop players duplicating items on Bedrock?
 - Is there an anti-dupe for Bedrock?
+- How do I force players to download my resource pack?
+- How do I remove the Not Now button for resource packs?
+- My add-ons are gone after I changed the Bedrock version
+- What does "configured pack was not found" mean?
 
 </details>

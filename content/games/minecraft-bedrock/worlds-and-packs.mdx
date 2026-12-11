@@ -64,3 +64,8 @@ A texture pack that only changes how the game looks does not have to be on the s
 3. Join the server.
 
 If the pack doesn't show, check that it is made for the Minecraft version you play.
+
+## If the world does not load right
+
+- **A new or wrong world loads:** `level-name` in `server.properties` must be exactly the name of your uploaded world's folder. The `levelname.txt` inside a world folder helps you find the right world; `level-name` still has to be the folder's name. Stop the server, fix `level-name` and start it again.
+- **"Configured pack was not found":** the world uses packs whose folders (`resource_packs` and `behavior_packs`) were not uploaded with it. Upload those folders too, or import the world without its add-ons and install the add-ons afterwards from [Bedrock Addons in the panel](/games/minecraft-bedrock/bedrock-addons).

@@ -41,6 +41,18 @@ Upload the file to the `plugins` folder (plugins) or `mods` folder (mods), then 
 
 With AuthMeReloaded and EasyAuth, players run `/register <password> <password>` the first time they join and `/login <password>` on every later visit. Check the tool's own page for commands if you use another one.
 
+### A player forgot their password
+
+Reset it from the **Console**, without a slash:
+
+| Login plugin | Command | What it does |
+| --- | --- | --- |
+| nLogin | `nlogin unreg NAME` | The player registers again with a new password. Their items are kept |
+| AuthMe | `authme changepassword NAME NEWPASSWORD` | Sets a new password for them |
+| AuthMe | `authme unregister NAME` | The player registers again on their next join |
+
+Bedrock players joining through Floodgate have its prefix in front of their name, usually a dot (for example `.Steve`), and the name is case sensitive, so type it exactly as the console shows it. If AuthMe says there are too many accounts from one IP, that is AuthMe's own limit, set in its config.
+
 Offline mode does not set up crossplay. Bedrock players joining a Java server through Geyser use Floodgate, which is a different setup. See [GeyserMC](/plugins_and_modifications/plugins/geysermc) and [Floodgate](/plugins_and_modifications/plugins/floodgate).
 
 ## Players still get disconnected
@@ -93,5 +105,8 @@ If players still cannot join or the login tool will not load, open a ticket on o
 - A player changed their username and lost their inventory
 - How do I transfer player data to a new username?
 - Nawala ang items ko nung nagpalit ako ng username
+- A player forgot their AuthMe or nLogin password, how do I reset it?
+- Nakalimutan ng player ang password niya sa login plugin
+- AuthMe says too many accounts from this IP
 
 </details>
