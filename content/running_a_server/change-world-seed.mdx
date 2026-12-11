@@ -1,34 +1,52 @@
 ---
 title: "Change Your World Seed"
-description: "Use a different seed for your Minecraft world."
+description: "Start a new Minecraft world with a different seed, and keep or delete the old one."
 ---
 
 import { Callout } from 'nextra/components'
 
-The seed decides how your world is generated. You can only change it for a world that has not been generated yet, so changing it means deleting your current world.
+The seed decides how your world is generated. It only applies when a world is first made, so a world that already exists keeps its terrain. To use a new seed you need a new world: either keep the old world in its folder and start a second one, or delete the old one.
+
+Builds do not carry over to a world with a different seed. A new world is a fresh start; the old world and its builds stay only in the old folder. To keep both, use [Keep your old world](#keep-your-old-world) below. To copy a few builds across, save them as schematics with WorldEdit first.
 
 ## Find your current seed
 
 If `level-seed` in `server.properties` is blank, the server picked a random seed when it first made the world. To see it, run `seed` in the panel **Console** while the server is online (or `/seed` in-game as an operator). Use that number in seed map tools. You do not need to change anything or delete your world to find it.
 
+## Where to edit server.properties
+
+1. Stop the server completely. Changes made while it runs can be written back over.
+2. Open the **Files** tab and click `server.properties` in the main folder.
+3. Change the lines below, press **Save**, and start the server. The first start takes longer while the new world generates.
+
+Write each line with no spaces around the equals sign, for example `level-seed=104764939073902` or `level-seed=mycoolseed`. See [Common server.properties Settings](/running_a_server/common-server-properties) for pictures of the editor.
+
+## Keep your old world
+
+Nothing is deleted this way, and you can switch back later.
+
+1. Set `level-name` to a new name, for example `level-name=world2`.
+2. Set `level-seed` to the seed you want.
+3. Save and start the server. It makes a new world in a folder called `world2`.
+
+To go back to the old world, stop the server and set `level-name` back to its old name (usually `world`). Each world folder takes up storage, so delete the one you no longer need once you are sure. To have players move between both worlds while the server runs, use a multi-world plugin such as Multiverse on Paper, see [Managing Worlds](/running_a_server/worlds).
+
+## Replace your old world
+
 <Callout type="warning">
 
-This permanently removes your current world. Make a [backup](/using_the_panel/backups/guide) first if you want to keep it.
+This permanently removes your current world. Make a [backup](/using_the_panel/backups/guide) first if you might want it back.
 
 </Callout>
 
-## Steps
-
 1. Stop the server completely.
-2. Open the **Files** tab and delete `world`, `world_nether` and `world_the_end`. If your world has a different name, check `level-name` in `server.properties`.
-3. Open `server.properties`.
-4. Set the seed with no spaces around the equals sign, for example `level-seed=104764939073902` or `level-seed=mycoolseed`.
-5. Save the file and start the server. The first start takes longer while the new world generates.
+2. In **Files**, delete the world folders. Which ones depends on your software and version, see the table in [World Reset](/running_a_server/world-reset). On Paper 1.21.11 or older that is `world`, `world_nether` and `world_the_end`; on Paper 26.1 or newer and on Vanilla, Fabric, Forge or NeoForge it is `world` (plus any `world_nether` and `world_the_end` left over). If your world has a different name, check `level-name`.
+3. Set `level-seed` in `server.properties`, save, and start the server.
 
 ## If it did not work
 
-- Same terrain as before: the old world folder still exists. Stop the server and delete it.
-- Nether or End look unchanged: delete their folders too.
+- Same terrain as before: the old world folder still exists under the name in `level-name`. Stop the server and delete it, or pick a new `level-name`.
+- Nether or End look unchanged: an old `world_nether` or `world_the_end` folder is still there. Delete it with the server stopped.
 - The seed went back to the old one: you edited the file while the server was running. Stop first, then edit.
 
-To keep a world but wipe only the Nether, see [Reset the Nether](/running_a_server/reset-nether).
+To keep a world but wipe only the Nether, see [Reset the Nether](/running_a_server/reset-nether). Running Bedrock? See [Delete or reset your Bedrock world](/games/minecraft-bedrock/delete-world).

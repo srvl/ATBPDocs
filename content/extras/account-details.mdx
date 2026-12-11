@@ -36,7 +36,15 @@ Go to https://billing.atbphosting.com/account and log in (or register an account
 
 ## Game Panel Account
 
-Log in to https://panel.atbphosting.com and open your account page. Here you can change your email and password, manage 2FA and its recovery codes (see the [2FA guide](/using_the_panel/2fa)), create API keys, and link Google or Discord so you can sign in with them.
+Log in to https://panel.atbphosting.com and open **Account** in the sidebar. The page has three tabs:
+
+- **Profile:** your name, username, language and avatar.
+- **Security:** your password, your email, 2FA and its recovery codes (see the [2FA guide](/using_the_panel/2fa)).
+- **Preferences:** where pop-up messages appear, and hiding server addresses while you share your screen.
+
+The sidebar also has **API Keys**, **SSH Keys**, **Security Keys**, **Sessions** (where you are signed in) and **OAuth Links**, where you link Google or Discord so you can sign in with them.
+
+Changing your password does not sign out your other devices. To do that, open **Sessions** and press **Log Out Others**.
 
 Your billing account and your game panel account are separate, so changing one does not change the other.
 
@@ -44,10 +52,21 @@ Your billing account and your game panel account are separate, so changing one d
 
 - The billing site and the panel have separate logins and separate passwords. "These credentials do not match" usually means the billing password was used on the panel, or the other way round.
 - Your panel account is the email from the "Your server is ready" message. Use **Forgot password** on the panel to set a password.
+- The panel says "There are no servers associated with your account": you are signed in to a different panel account. Log out, then sign in with the email from the "Your server is ready" message, using **Forgot password** on the panel if you do not know its password.
+- If you made a panel account yourself before ordering, a new server is only added to it when its email is verified on both the billing site and the panel. Otherwise the order waits for staff to check which account is yours; open a ticket if it does.
 - Google or Discord sign-in is never matched to your panel account by email. If the button leaves you in an empty account with "no servers", log in with the email and password your server was created under, then link Google or Discord from your account page.
-- Opening the panel from Discord's built-in browser often loses your login. Open the link in Chrome, Safari or another normal browser.
+- Opening billing or the panel from Discord's built-in browser often loses your login, so you are not kept signed in. Open the link in Chrome, Safari or another normal browser.
 - Never post your password in a ticket. Staff will never ask for it.
 - Helpers should not share your login. Add them as sub-users, see [Users](/using_the_panel/users).
+
+## Someone else is using your panel or server
+
+1. Change your game panel password and your billing password. On the panel, open **Sessions** and press **Log Out Others** as well.
+2. Turn on 2FA for both, see the [2FA guide](/using_the_panel/2fa).
+3. Open the **Activity** tab of your server and your account to see who did what.
+4. Remove sub-users you do not recognise under **Subusers**, and delete API keys you do not recognise under **API Keys**.
+5. Remove operators you did not add: check `ops.json` in **Files**, see [Make Yourself an Operator](/running_a_server/op-yourself).
+6. Only sign in on the official ATBP addresses, https://panel.atbphosting.com and https://billing.atbphosting.com. Fake lookalike panel links are sent to people in DMs; never log in through a link like that.
 
 ## Linking Discord to billing
 

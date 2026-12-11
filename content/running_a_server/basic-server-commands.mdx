@@ -1,6 +1,6 @@
 ---
 title: "Basic Server Commands"
-description: "Everyday commands every Minecraft server owner should know."
+description: "Everyday commands every Minecraft server owner should know: whitelist, game rules (including the 1.21.11 names), sleeping through the night, removing mobs with a command, and spawn points."
 ---
 
 Run these in-game as an operator (with a `/` in front) or in the panel **Console** tab (without the `/`). Replace names in angle brackets with real values, such as a player name.
@@ -25,6 +25,12 @@ Run these in-game as an operator (with a `/` in front) or in the panel **Console
 | `save-all` | Force a world save |
 | `stop` | Safely stop the server |
 | `tps` | Show server speed (20 is perfect), on Paper and forks |
+| `version` (or `ver`) | Show the server software and Minecraft version, on Paper and forks |
+| `plugins` (or `pl`) | List installed plugins, on Paper and forks. They are also in the `plugins` folder in **Files** |
+
+On a Bedrock server the whitelist command is `allowlist`: `allowlist on`, then `allowlist add "NAME"` for each player (keep the quotes for gamertags with a space). See [Whitelist](/running_a_server/whitelist).
+
+Which Java your server runs is shown on the **Startup** tab under **Docker Image**. See [Changing Java Version](/running_a_server/java-version).
 
 ## Game rules
 
@@ -36,8 +42,54 @@ Game rules switch things like keep inventory or mob griefing on and off. Run the
 | Mobs break blocks | `gamerule mob_griefing false` | `gamerule mobGriefing false` | `gamerule mobgriefing false` |
 | Players who must sleep to skip the night (percent; `1` means one player is enough) | `gamerule players_sleeping_percentage 1` | `gamerule playersSleepingPercentage 1` (1.17 and newer) | `gamerule playerssleepingpercentage 1` |
 | Turn off the locator bar (the player dots on the XP bar) | `gamerule locator_bar false` | `gamerule locatorBar false` (1.21.6 and newer) | Press Tab after `gamerule ` to find it |
+| Stop the day and night cycle | `gamerule advance_time false` | `gamerule doDaylightCycle false` | `gamerule dodaylightcycle false` |
+| Stop the weather changing | `gamerule advance_weather false` | `gamerule doWeatherCycle false` | `gamerule doweathercycle false` |
+| Stop mobs spawning naturally | `gamerule spawn_mobs false` | `gamerule doMobSpawning false` | `gamerule domobspawning false` |
+| No phantoms | `gamerule spawn_phantoms false` | `gamerule doInsomnia false` | `gamerule doinsomnia false` |
+| Respawn straight away, no death screen | `gamerule immediate_respawn true` | `gamerule doImmediateRespawn true` | `gamerule doimmediaterespawn true` |
+| Respawn exactly on the world spawn instead of around it | `gamerule respawn_radius 0` | `gamerule spawnRadius 0` | `gamerule spawnradius 0` |
+| Player versus player damage | `gamerule pvp false` | `gamerule pvp false` (1.21.9 and newer); before that `pvp=false` in `server.properties` | `gamerule pvp false` |
+| No fall damage | `gamerule fall_damage false` | `gamerule fallDamage false` | `gamerule falldamage false` |
+| Hide death messages in chat | `gamerule show_death_messages false` | `gamerule showDeathMessages false` | `gamerule showdeathmessages false` |
+| Hide advancement messages in chat | `gamerule show_advancement_messages false` | `gamerule announceAdvancements false` | Not on Bedrock |
+| Mobs and blocks drop nothing | `gamerule entity_drops false` / `gamerule block_drops false` | `gamerule doEntityDrops false` / `gamerule doTileDrops false` | `gamerule doentitydrops false` / `gamerule dotiledrops false` |
 
-On a crossplay server (Java with Geyser), use the Java command; Bedrock players follow it too. Not sure of a rule's name? Type `gamerule ` in the in-game chat and press Tab to see the list. If you use Multiverse or a similar world plugin, set the rule in each world.
+On a crossplay server (Java with Geyser), use the Java command; Bedrock players follow it too. Not sure of a rule's name? Type `gamerule ` in the in-game chat and press Tab to see the list. On Paper and its forks the Nether and the End keep their own game rules, so a rule run from the **Console** only changes the Overworld. Set it there too: `execute in minecraft:the_nether run gamerule keep_inventory true`, and the same with `minecraft:the_end`. If you use Multiverse or a similar world plugin, set the rule in each world.
+
+Run `gamerule NAME` without a value to see what a rule is set to now. If the console answers "Incorrect argument" or "Unknown game rule", you used the name for another version: try the other column.
+
+### The night does not skip when we sleep
+
+- Set how many players must sleep. One sleeping player is enough with `gamerule players_sleeping_percentage 1` on Java 1.21.11 and newer, `gamerule playersSleepingPercentage 1` on older Java, or `gamerule playerssleepingpercentage 1` on Bedrock. The default `100` means everyone online must be in bed, including players who are AFK or far away.
+- The day and night cycle must be on, or the time never moves and sleeping cannot skip the night. Turn it on with `gamerule advance_time true` (older Java: `gamerule doDaylightCycle true`, Bedrock: `gamerule dodaylightcycle true`).
+- A player can only sleep at night or in a thunderstorm, and not with monsters close by.
+- Players in spectator mode, and players hidden by a vanish plugin, do not count.
+- A sleep plugin (for example one that sets "one player sleep") overrides the game rule. Check its config in **Files**, under `plugins`.
+- With Multiverse or another world plugin, set the rule in the world where the players sleep.
+
+## Remove mobs or items with a command
+
+Target selectors pick entities by type. They work in the **Console** and in-game on Java and Bedrock alike:
+
+| What you want | Command |
+|---|---|
+| Remove every silverfish | `kill @e[type=silverfish]` |
+| Count them first | `execute if entity @e[type=silverfish]` (Java; the console says how many it found) |
+| Remove every dropped item on the ground | `kill @e[type=item]` |
+| Remove every zombie | `kill @e[type=zombie]` |
+
+Only remove one type at a time. A plain `kill @e` with no type removes everything, including every player, pet, villager, armor stand and item frame. Entities only exist in loaded chunks, so mobs far from every player are not touched. If the same mob keeps coming back in huge numbers, look for its spawner or farm, and see [Change Mob Spawn Limits](/running_a_server/mob-spawn-limits).
+
+## Spawn and respawn points
+
+| What you want | Command |
+|---|---|
+| Set the world spawn (new players, and players with no bed) | Stand on the spot in-game and run `/setworldspawn`. In the **Console** give the spot: `setworldspawn X Y Z` |
+| Set one player's respawn point | `spawnpoint NAME X Y Z` |
+| Set everyone's respawn point | `spawnpoint @a X Y Z` (only players online right now) |
+| Respawn exactly on the world spawn, not in a circle around it | `gamerule respawn_radius 0` (older Java: `spawnRadius 0`) |
+
+Read the X Y Z of a spot from the F3 screen on Java, or turn on **Show Coordinates** in the world settings on Bedrock. A bed or a respawn anchor always sets that player's own respawn point, and it wins over the world spawn until the bed is broken. To send every player to one spawn every time, use a spawn plugin, for example EssentialsX with its Spawn add-on: stand on the spot and run `/setspawn`, and check its config for respawning at homes or beds.
 
 Use `stop` or the panel Stop button instead of killing the server, so worlds save properly. Avoid `/reload` on servers with plugins. It can break plugins and leak memory. Restart instead.
 
@@ -52,7 +104,21 @@ More help: [Whitelist](/running_a_server/whitelist), [Make Yourself an Operator]
 - Why doesn't `gamerule keepInventory` work anymore?
 - How do I change the sleep percentage so one player can skip the night?
 - How do I find my world's seed? (`seed`)
+- How do I check my server version? (`version`)
+- How do I see which plugins are installed? (`plugins`)
+- Which Java version does my server use?
+- How do I whitelist people on Bedrock? (`allowlist`)
 - How do I turn off the locator bar?
 - Paano i-off ang locator bar?
+- Why doesn't the night skip when we sleep?
+- Bakit hindi nag-s-skip ang gabi kapag natulog kami?
+- How do I stop mobs from spawning?
+- How do I turn off phantoms?
+- What's the command to kill all silverfish (or another mob)?
+- How do I clear dropped items?
+- How do I set the world spawn?
+- How do I force the respawn point of every player?
+- Paano i-set ang spawn ng lahat ng players?
+- How do I turn off PvP?
 
 </details>

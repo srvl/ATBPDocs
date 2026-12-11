@@ -3,13 +3,15 @@ title: "Custom domains and free subdomains"
 description: "Give your game server an easy address: a free ATBP subdomain or your own custom domain, and how to set either up."
 ---
 
-- **Free subdomain:** in the panel go to **More > Subdomain** and click **Create subdomain**. It points at your server automatically. Free subdomains are a courtesy: a subdomain used for abuse, impersonation or anything against the Terms is removed.
+- **Free subdomain:** in the panel go to **Subdomain** and click **Create subdomain**. It points at your server automatically. Free subdomains are a courtesy: a subdomain used for abuse, impersonation or anything against the Terms is removed.
 
-  ![The panel's More > Subdomain page with the Create subdomain button and no subdomains yet](/screenshots/panel-more-subdomain.webp)
+  ![The panel's Subdomain page with the Create subdomain button and no subdomains yet](/screenshots/panel-more-subdomain.webp)
 
-- **When you order:** game server checkouts have an optional **Free subdomain** field. Type a name, pick a domain from the list (`.atbp.cc` for now), and it is created on your server's main port as soon as the server is ready. If someone took the name in the meantime, create one in the panel instead.
+- **When you order:** game server checkouts have an optional **Free subdomain** field. Type a name, pick a domain from the list (`.atbp.cc`, `.atbp.fun` or `.atbphosting.com`, whichever have room), and it is created on your server's main port as soon as the server is ready. If someone took the name in the meantime, create one in the panel instead.
 
-- **Full domains:** a domain only shows in the list while it has room for new names. `.atbp.fun` and `.atbphosting.com` are full or kept for ATBP's own use, so new subdomains go on `.atbp.cc`. Subdomains already on `.atbp.fun` or `.atbphosting.com` keep working.
+- **Full domains:** `.atbp.cc`, `.atbp.fun` and `.atbphosting.com` are free for everyone, but each holds a limited number of names. A domain only shows in the list while it has room, so if the one you want is missing, pick another. Subdomains already made on a full domain keep working.
+- **"Our free domains are full right now":** every shared domain is out of room for new names, so the list is empty and nothing can be made from the panel. Restarting the server or refreshing the page does not change this. Open a ticket with your panel link and the name you want, and staff will set the subdomain up for you or tell you which domain to use.
+- **"No domain is offered for this kind of server":** the shared domains are limited to other games (see below), so none is offered on this server.
 - **Naming:** on our shared domains a subdomain is one word of lowercase letters, numbers and dashes, like `mysmp` (no dots). Names that look like ATBP's own addresses are reserved, for example `panel`, `billing`, `support`, `login`, `pay` or anything with `atbp` in it. On a domain you bought, you can use any name, dots included.
 - **How many:** up to 5 subdomains per server, and one subdomain per port. Delete one to free its slot.
 - **Address with or without a port:** on most domains a Game Servers subdomain works by name alone, because the panel also creates the record that tells the game which port to use. A domain can instead be set up to give the address only. The panel then shows the subdomain with its port, like `mysmp.example.com:25565`, and players type it exactly as shown. A shared domain can also be limited to certain games; it then only shows in the list on servers running those games.
@@ -20,7 +22,7 @@ description: "Give your game server an easy address: a free ATBP subdomain or yo
 - Domains are **not refundable** once registered.
 - After buying, you can point the domain at your server yourself in one step: open it under [My domains](https://billing.atbphosting.com/domains/mine), go to **DNS records**, press **Point a Minecraft server here**, enter your server IP and port and create the records. See [Buying, transferring and managing domains](/general/domains). You can also open a ticket with your server address (IP:port) and staff will set it up. If you bought a domain elsewhere, point it with an A record to your server IP and an SRV record (`_minecraft._tcp`) with your port, or move its nameservers to Cloudflare first.
 - **Domain moved out of ATBP's Cloudflare account:** if a custom domain's zone is no longer in ATBP's Cloudflare account (for example, after you move it to your own Cloudflare account), it is hidden from the subdomain list, no new subdomains can be created on it, and the panel leaves its DNS records alone.
-- Bedrock players still need to enter the port unless your server uses the default Bedrock port.
+- Bedrock players join with the same subdomain, but they still need to enter the port unless your server uses the default Bedrock port. On a Java server with Geyser, the server card at the top of the panel shows the subdomain on the **Java** line and on the **Bedrock** line, with the Bedrock port next to it.
 
 <details>
 <summary>Questions this page answers</summary>
@@ -34,6 +36,9 @@ description: "Give your game server an easy address: a free ATBP subdomain or yo
 - Which free subdomain domains can I use?
 - Can I choose a subdomain when ordering?
 - Why can't I use this subdomain name?
+- I can't create a subdomain
+- It says no domain is offered for this kind of server
+- Ayaw gumawa ng subdomain?
 - How many subdomains can I make?
 - My subdomain does not work but the IP does?
 - Ayaw gumana ng subdomain ko?

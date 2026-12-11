@@ -86,7 +86,7 @@ Make a backup in the **Backups** tab before you move or delete world files. If s
 
 - **The ZIP is still there after Extract.** That is normal. Extract copies the files out of the ZIP and keeps the ZIP itself, just like on your computer. Look for the new folder next to it. Once the world works, you can delete the ZIP to free up disk space.
 - **The server made a fresh world instead.** The folder name and `level-name=` in `server.properties` must match exactly, and `level.dat` must sit directly inside that folder. A common mistake is a world folder inside another world folder (for example `world/world/level.dat`). Move the files up one level so `level.dat` is at `world/level.dat`.
-- **The server crashes or the world will not open.** Check which Minecraft version the world was last played on. A world from a newer version cannot be opened by an older server, so a 1.21.1 world needs a 1.21.1 or newer server. Change the version in **More > Software** (see [Updating or Changing Versions](/running_a_server/updating)), then restart. Going the other way works: an older world opens on a newer server, but take a backup first because it cannot be moved back down afterwards.
+- **The server crashes or the world will not open.** Check which Minecraft version the world was last played on. A world from a newer version cannot be opened by an older server, so a 1.21.1 world needs a 1.21.1 or newer server. Change the version in **Software** (see [Updating or Changing Versions](/running_a_server/updating)), then restart. Going the other way works: an older world opens on a newer server, but take a backup first because it cannot be moved back down afterwards.
 - **The upload in the File Manager stops or restarts at 0%.** Big worlds upload far more reliably over [SFTP](/using_the_panel/sftp). There is no world size limit other than your plan's disk space. In your SFTP program, use the SFTP host and port shown in the panel under **Files** > **Connect** > **via SFTP**. This is not your game port. Your SFTP password is your game panel password.
 - **Extract fails, or the ZIP is much smaller than on your computer.** The upload did not finish. Delete the ZIP and upload it again, and do not close the page or work in the **Files** tab until the upload is done. If it keeps failing, see [Big uploads](/using_the_panel/sftp#big-uploads-that-stop-or-ask-for-your-password-again).
 - **SFTP will not connect.** Check that the protocol is set to **SFTP** (not FTP), and that you copied the host, port and username exactly from **Files** > **Connect** > **via SFTP**.
@@ -96,6 +96,18 @@ You can find our full guide on resetting your world [here](/running_a_server/wor
 
 ## Inspecting regions and chunks in the panel
 On Minecraft Java servers, the **World Viewer** tab includes a **Chunks** view that lists every region file (`r.x.z.mca`) in each dimension, renders a 2D top-down terrain preview behind the 32×32 chunk grid, and lets you inspect any generated chunk's raw NBT tree (double-click, right-click, or press **Inspect NBT**). While the server is stopped, you can also select chunks to delete so the game regenerates them the next time a player visits.
+
+The **Chunks** map also marks players where the game last saved them, as their head on a small frame (green while they are online). Pick a name under **Go to player** to jump to their region, or open a player on the **Players** page and press **Show on map**. Positions come from the players' saved files, so an online player's spot is up to a few minutes old: the game writes it at its next autosave. Only the 40 players seen most recently are shown.
+
+## Changing level.dat in the panel
+The same **World Viewer** tab has a **level.dat** view that shows the chosen world's `level.dat` as a tree. If you can edit files on the server, you can change its values there:
+
+1. Stop the server. While it runs, the game keeps these settings in memory and writes them over the file.
+2. Open the **World Viewer** tab, pick the world, and choose **level.dat**.
+3. Click a number or text to change it, or click a **true**/**false** value to switch it. Changed values are underlined.
+4. Press **Save**.
+
+Only existing values can be changed, and each keeps its type, so a whole number stays a whole number. Values that record which game version saved the world (`DataVersion`, `Version` and `version`) can't be changed. The file before your change is kept as `level.dat_old` until the game saves the world again, and the game loads `level.dat_old` by itself if `level.dat` can't be read. A few values, like `LevelName`, are set again from `server.properties` every time the server starts, so change those on the **Properties** page instead. On Paper 26 and newer, each dimension also keeps its own difficulty, spawn and game time in `dimensions/minecraft/<dimension>/data/paper/level_overrides.dat`, which win over `level.dat`; change the difficulty with **Difficulty** on the **Properties** page.
 
 <details>
 <summary>Questions this page answers</summary>
@@ -107,5 +119,8 @@ On Minecraft Java servers, the **World Viewer** tab includes a **Chunks** view t
 - I can't extract my world ZIP
 - Ayaw ma-extract ng world
 - Do I need to unzip the world after uploading?
+- How do I edit level.dat?
+- Where is a player on my server's map?
+- Paano makita kung nasaan ang player sa map?
 
 </details>

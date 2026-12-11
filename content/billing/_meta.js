@@ -11,6 +11,8 @@ export default {
   "current-promotions": "Current promotions",
   "affiliate-program": "Affiliate program",
   "creator-partnership": "Creator Partnership Program",
+  "sharing-and-notes": "Sharing a service and service notes",
+  "your-data": "Downloading your data and closing your account",
   "refund-policy": "Refund policy",
   "renewals-suspension-and-deletion": "Renewals, overdue invoices, suspension and deletion",
   "upgrades-and-downgrades": "Upgrading or downgrading a server"

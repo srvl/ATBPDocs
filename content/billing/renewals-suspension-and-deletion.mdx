@@ -15,7 +15,7 @@ import { Callout } from 'nextra/components'
   1. The top of the Renew page shows **Paid until** (your due date now) and **After this payment, paid until** (your due date once you pay).
   2. Under **How long to renew for**, pick a card: **Renew now** (one billing period) or **Prepay 3 months**, **6 months** or **12 months** in one invoice. Prepay cards show how much you save, with the same term discounts as new orders.
   3. Have a coupon code? Open **Have a coupon?**, enter it and press **Apply**.
-  4. The **Renewal summary** shows the term and the total. Press **Proceed to payment**, which creates the renewal invoice. On a phone, the total and the button sit in a bar at the bottom of the screen.
+  4. The **Renewal summary** shows the term and the total. Press **Proceed to payment**, which creates the renewal invoice. On a phone, the summary comes after the term choices.
 
   ![The Renew page: Paid until and After this payment, paid until at the top, the Renew now and Prepay 3, 6 and 12 months cards with their prices and savings, Have a coupon?, and the Renewal summary with the Proceed to payment button](/screenshots/billing-renew.webp)
 
@@ -24,7 +24,7 @@ import { Callout } from 'nextra/components'
 - **Pressed Renew again after paying?** That makes another renewal invoice for the period after the one you already paid. Your server stays paid until its due date, so you can ignore that invoice or pay it to pay ahead. Your due date is on the service page in billing.
 - You can also just pay the renewal invoice before the due date. Once a renewal invoice exists, the **Renew** page shows **Your renewal invoice is ready** with the amount to pay and a **Go to invoice** button instead of making a new invoice. A coupon code you enter there goes on that invoice (the invoice also has a **Have a coupon code?** link under **Pay**). See [coupons](/billing/discounts-and-coupons).
 - A server with a cancellation pending cannot be renewed: the Renew page asks you to withdraw the cancellation first. Contact support before the cancellation date to keep the server.
-- **If the invoice is still unpaid on the due date, the server is suspended** (it stops, and every tab of the server in the panel shows a suspended page with a button to pay). Billing runs on Canadian Mountain time, so suspensions happen around 2 PM to 3 PM Philippine time on the due date.
+- **If the invoice is still unpaid on the due date, the server is suspended** (it stops, and the panel shows a red notice with a **Pay now** button on the server). Billing runs on Edmonton time, so suspensions happen around 2 PM Philippine time on the due date, all year.
 - **When a server is suspended, we save a backup of its files.** The server is stopped first, so worlds are saved in a clean state.
 - **3 days after the due date, an unpaid server is deleted**, together with its databases and the backups you made in the panel. The suspension email says how long you have, and a reminder is emailed about a day before.
 - **Need more time to pay? Extensions are case by case.** Open a ticket before the deadline. If we have enough stock we may be able to give you more time, but when stock is short and demand is high the answer will most likely be no. If you cannot pay in time, you can still download your files and ask for the server back as explained below.

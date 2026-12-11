@@ -115,6 +115,20 @@ Download links are private to your account and expire after a short time, so kee
 
 A download or restore has to wait for any backup that is running on the same machine, so it can take a few minutes to start. If it stops with an error, try again a few minutes later.
 
+### The download is smaller than the backup
+
+The archive you download is compressed, so the file on your computer is usually smaller than the size the panel shows for the backup, often by a few GB on a big world. That is normal and nothing is missing. To check a download is complete, open it in 7-Zip or WinRAR and use **Test**; a download that was cut off shows an error there. Download it again if it does.
+
+### Putting a downloaded backup on a server
+
+1. Stop the server.
+2. In the **Files** tab, upload the archive as one file. One upload through the panel can be up to 1 GB on Budget+ and 100 GB on Premium+; use [SFTP](/using_the_panel/sftp) for anything bigger. Wait until the task box shows the upload as finished.
+3. Right-click the archive (or press the three dots on its row) and choose **Extract**. You do not have to delete your current files first: when a file or folder with the same name is already there, **Extract** asks you to **Keep mine**, **Replace** (**Merge** for a folder) or **Keep both**. To put the server back exactly as it was in the backup, pick **Replace** and **Merge**.
+4. Check that `server.properties` and your folders sit directly in the main folder, not inside an extra folder. See [File manager](/using_the_panel/file-manager-controls).
+5. Delete the archive to free disk space, then start the server.
+
+To copy files from one of your ATBP servers to another while both still exist, use the [Server Importer](/using_the_panel/server-importer) instead. It copies straight from the old server, without downloading and uploading.
+
 ---
 
 ## Locking
@@ -140,10 +154,10 @@ We do not remove files from your server. When a folder such as `plugins` or your
 
 1. Stop the server, so nothing writes over what is left.
 2. Open the **Activity** tab and look for file deletes around the time it happened. Each entry shows the account, the time and the IP address. If you do not recognize it, change your password and check who has access in [Users](/using_the_panel/users).
-3. Look in the [Trash Bin](/using_the_panel/file-manager-controls#trash-bin) in **Files**. Files moved to the trash can be restored until it is emptied.
+3. Look in the [Trash](/using_the_panel/file-manager-controls#trash) in **Files**. Files moved to the trash can be restored until it is emptied.
 4. Otherwise, [restore](#restoring-backups) the newest backup that still has the files. Check both your own backups and the Auto Backups.
 
-Those are the only copies. Staff have no older snapshot or other copy of your server's files, so a file that is not in the Trash Bin or in a backup cannot be recovered. Make a backup before any big change, and keep your own copy of work you cannot lose.
+Those are the only copies. Staff have no older snapshot or other copy of your server's files, so a file that is not in the trash or in a backup cannot be recovered. Make a backup before any big change, and keep your own copy of work you cannot lose.
 
 ---
 
@@ -181,6 +195,11 @@ Deleting is irreversible. Deleted backups cannot be recovered. Backups are also 
 - Paano ibalik ang isang file lang o isang world mula sa backup?
 - What does Restore files on a backup do?
 - Why can't I browse an old backup?
+- My downloaded backup is smaller than the backup, is it broken?
+- Bakit mas maliit ang na-download kong backup?
+- How do I put a downloaded backup back on my server?
+- Do I delete my files before extracting a backup?
+- How do I move my files from my old server to my new one?
 - Where are my database backups?
 - Why are my plugins red after restoring a backup?
 - Bakit hindi lahat ng plugins bumalik after restore?

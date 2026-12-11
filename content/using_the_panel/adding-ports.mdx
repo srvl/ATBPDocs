@@ -11,13 +11,15 @@ Your server comes with one main port, and you can add more. Some plugins, mods a
 
 1. Open your server and go to the **Network** tab.
 2. Click **Add port**.
-3. Choose what the port is for from the dropdown. For **Minecraft Bedrock / Geyser** you also choose how many ports you need: set it to **1** for a Java server with Geyser or an Endstone server. Only a Vanilla Bedrock server needs more, one per player online at once. Then click **Add port**.
+3. Choose what the port is for from the dropdown. On a Vanilla Bedrock server, **Minecraft Bedrock / Geyser** also asks how many ports you need: one per player online at once. Every other server gets one port. Then click **Add port**.
 
-   ![The Add a port dialog on the Network tab: what the port is for (Minecraft Bedrock / Geyser), the free port range, how many ports, and the Add port button](/screenshots/panel-network-add-port-dialog.webp)
+   ![The Add a port dialog on the Network tab: what the port is for (Minecraft Bedrock / Geyser), the free port range, and the Add port button](/screenshots/panel-network-add-port-dialog.webp)
 
 4. Put the port you get in your plugin, mod or bot config, then restart your server.
 
 If you see **Create Allocation** instead of **Add port**, click it to get a free port.
+
+On a Vanilla Bedrock server that already has its player ports in a row, the top **Add port** button is not shown: players need ports in that block, not single ones. Click **Add ports** on the block's line instead; see [Ports in a row](#ports-in-a-row).
 
 **No Add port button?** If you are a sub-user on someone else's server, the owner has to give you the network (allocation) permissions in **Users**, or add the port for you. See [Adding Sub-Users](/using_the_panel/users).
 
@@ -54,11 +56,11 @@ After you add the port, put its number in your plugin, mod or game config. Most 
 
 ## Ports in a row
 
-Some programs need several ports that follow on from each other, such as a Bedrock server's player ports. With **Minecraft Bedrock / Geyser** you choose how many ports you need, and you get them as one block in a row, for example 19300 to 19349. A server can have up to 50 ports in a row, and they don't count toward your server's port limit, so they never use up the ports in your plan.
+A Vanilla Bedrock server needs several ports that follow on from each other: its player ports. Only Vanilla Bedrock servers can take ports in a row; every other server type gets one port at a time, which is all it needs. On Vanilla Bedrock, with **Minecraft Bedrock / Geyser** you choose how many ports you need, and you get them as one block in a row, for example 19300 to 19349. A server can have up to 50 ports in a row, and they don't count toward your server's port limit, so they never use up the ports in your plan.
 
 - If your server already has ports in a row in that range, new ones join onto that block, so it stays one block. The dialog shows which ports they go next to.
 - If the ports next to your block are taken by another server, your whole block moves to a free spot with room, and the dialog tells you so. Stop your server first: a running server keeps the ports it started with. It uses the new ports when it starts, with nothing to change in your config.
-- On the Network tab, 3 or more ports in a row show as one line, such as **19300-19349, 50 ports in a row**. Click **Add ports** on that line to make the block bigger, or **Show ports** to see every port in the block as its own row, each with a **Notes** field and a menu to **Set Primary** or **Remove** it. **Select All** counts only the rows visible on screen (folded blocks are left out), and the remove dialog lists the ports that will be removed while keeping your primary port.
+- On the Network tab, 3 or more ports in a row show as one line, such as **19300-19349, 50 ports in a row**. Click **Add ports** on that line to make the block bigger, or **Show ports** to see every port in the block as its own row, each with a **Notes** field, a star button that makes it your primary port, and a delete button. A port you make primary leaves the block; one from the middle also splits the block, so the ports on either side are no longer one row, and the shorter part then counts toward your port limit. The server uses its new primary port from its next start. The table below the block lists only your other ports, and its count ("Showing 1 to 1 of 1") counts only those. The delete button on the line itself removes the whole block. A server of another type that already has ports in a row keeps them until you delete them. **Select All** counts only the rows visible on screen (folded blocks are left out), and the remove dialog lists the ports that will be removed while keeping your primary port.
 
 ## Moving an existing port
 
@@ -75,7 +77,7 @@ To move one:
 
 ## Limits
 
-Game servers come with 5 ports: your main port plus 4 you can add. Each split adds 3 more. Bedrock player ports in a row are not counted (see [Ports in a row](#ports-in-a-row)). Need more? Open a Sales Inquiry ticket on our [Discord](https://discord.atbphosting.com). The maximum for your server is shown on the Network tab. When you reach it, the choices that would need another port are greyed out in the dropdown, and so are choices that are full. Delete a port you no longer need to free one. You cannot remove your primary port: make another port primary first. Stop the server before removing a port: while the server is running, the panel refuses with "Stop the server first, or the port stays in use until it restarts."
+Game servers come with 5 ports: your main port plus 4 you can add. Each split adds 3 more. Bedrock player ports in a row are not counted (see [Ports in a row](#ports-in-a-row)). Need more? Extra ports are free: open a Sales Inquiry ticket on our [Discord](https://discord.atbphosting.com) and say how many you need and what for. The maximum for your server is shown on the Network tab. When you reach it, the choices that would need another port are greyed out in the dropdown, and so are choices that are full. Delete a port you no longer need to free one. You cannot remove your primary port: make another port primary first. Stop the server before removing a port: while the server is running, the panel refuses with "Stop the server first, or the port stays in use until it restarts."
 
 <details>
 <summary>Questions this page answers</summary>
@@ -99,7 +101,10 @@ Game servers come with 5 ports: your main port plus 4 you can add. Each split ad
 - How many ports do I need for Geyser?
 - Can I get several ports in a row?
 - Why do some of my ports show as one line?
-- Can I remove or set as primary one port inside a Bedrock port block?
+- Why does the port list say 1 of 1 when I have a block of ports?
+- My Bedrock server has no Add port button
+- How do I delete one port, or all ports, of a Bedrock port block?
+- How do I make a port in my Bedrock port block the primary port?
 - Why does removing a port say to stop the server first?
 - Why can't I delete my primary port?
 

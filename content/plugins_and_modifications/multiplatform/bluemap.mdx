@@ -17,7 +17,7 @@ The panel can set BlueMap up for you on Paper, Spigot, Fabric, Forge and NeoForg
 1. Open your server in the [panel](https://panel.atbphosting.com) and go to the **World viewer** page.
 2. Under **Set up the live map**, the page names the BlueMap build it found for your server software and Minecraft version and the folder it goes into. On Fabric it also adds Fabric API.
 3. Press **Set up the map**. The panel downloads BlueMap, gives the map a port of its own, writes that port into BlueMap's `webserver.conf` and accepts BlueMap's download notice in `core.conf`.
-4. Start or restart the server. The first render takes a while on a large world; the map then shows inside the **World viewer** page.
+4. Start or restart the server. BlueMap needs a minute or so after the start before the map answers; the page keeps checking by itself for a few minutes and shows the map once it is up. The first render takes a while on a large world.
 
 If your server cannot add a port by itself, add one in the **Network** tab first (see [Adding Ports](/using_the_panel/adding-ports)), then pick it on the page. If the page says no BlueMap build fits this server, there is no BlueMap release for that software and Minecraft version yet. If the map stays empty after a few minutes, check the **Console** for BlueMap errors.
 

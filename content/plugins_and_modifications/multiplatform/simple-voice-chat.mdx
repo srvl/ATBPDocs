@@ -7,7 +7,7 @@ import { Callout } from 'nextra/components'
 
 <Callout type="info">
 
-You also need to install **Simple Voice Chat** on your game client!
+Every player also needs the **Simple Voice Chat** mod on their own game, in the same version as the plugin or mod on your server. Bedrock players cannot install it; for phones, see [Phone voice (VCMC)](#phone-voice-vcmc).
 
 </Callout>
 
@@ -69,6 +69,11 @@ Set `port=` yourself: adding a port in the panel does not put it in your config,
 
 </Callout>
 
+### Behind a Velocity proxy
+
+1. Install the Velocity build of Simple Voice Chat on the proxy, and set `port=-1` in its voice chat config there
+2. Install Simple Voice Chat on each server behind the proxy, as above. Each of those servers needs a voice port of its own: add one in that server's **Network** tab and set it as `port=` in that server's own `voicechat-server.properties`
+
 ## Phone voice (VCMC)
 
 The VCMC plugin (VoiceChatMobileClient) lets players on a phone join Simple Voice Chat. Its direct voice needs its own port, separate from the Simple Voice Chat port:
@@ -84,7 +89,8 @@ On a **Vanilla Bedrock** server, VCMC proximity voice runs on the game server it
 
 - Check that `port=` in `voicechat-server.properties` is a port listed in your **Network** tab, added with **Simple Voice Chat**. Not `24454`, and not your main game port. Restart after any change
 - Make sure `voice_host=` is empty or holds your server's IP address, not an old address from a different server
-- Every player needs the Simple Voice Chat mod on their game client
+- Check the port itself in the **Network** tab. Simple Voice Chat ports come from their own block, in the 24500s. A port in the 25000s is a game port: it was added with the wrong type or renamed, and voice will not get through it even when the console says the voice server started. Delete that port, click **Add port**, choose **Simple Voice Chat (UDP)**, then put the new port in `port=` and restart
+- Every player needs the Simple Voice Chat mod on their game client, in the same version as the plugin or mod on the server
 
 ## Players can't join after adding the voice port
 
@@ -105,7 +111,12 @@ Mari can do this for you in a ticket: she will ask you first, because it restart
 - Which port do I use for Simple Voice Chat?
 - Is voice chat UDP?
 - Voice chat says connecting but never connects
+- The console says voice chat started but nobody can connect
+- My voice chat port is in the 25000s, is that right?
 - Players can't join after I added a voice chat port
 - I made the voice chat port primary by mistake
+- Does the voice chat mod version have to match the server?
+- Can Bedrock players use Simple Voice Chat?
+- How do I set up Simple Voice Chat with Velocity?
 
 </details>

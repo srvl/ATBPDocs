@@ -1,63 +1,55 @@
 ---
-title: "Moving your site from the game panel to web hosting"
-description: "Step by step: move a website from a Node.js server on the ATBP game panel to a web hosting plan, with your own domain and free SSL."
+title: "Running a website on a NodeJS Bot server"
+description: "Run a small website or web app on an ATBP NodeJS Bot server: serve it with Node.js on your server's port, give it an https address with a free Web App subdomain, and add a database."
 ---
 
-If you run a website on a **NodeJS Bot** server in the game panel, a [web hosting plan](/plans/web-hosting) gives it a proper domain, free SSL and the normal ports, with no port number in the address. Keep Discord bots on [bot hosting](/plans/discord-bot-hosting): only websites move.
+A small website, a bot dashboard or a web app can run on a **NodeJS Bot** server from [Discord bot hosting](/plans/discord-bot-hosting), in the same game panel as your game servers. The site is served by Node.js, so a plain HTML site needs a few lines of Node.js (for example Express) to serve its files.
 
-Your old server keeps running until you cancel it, so you can move without any downtime.
+Already have a game server? You can run the site on a [split](/plans/server-splits) of it instead of ordering a bot plan: create a split in the Server Splitter, give it the **NodeJS Bot** type, and follow the same steps from step 2. The split gets its own public ports.
 
-## What is different
+## Set up the server
 
-| | Game panel | Web hosting |
-|---|---|---|
-| Address | IP and port, or a subdomain | Your own domain with SSL |
-| Where your files go | The server's main folder | `web/your-domain/private/nodeapp` |
-| Port | `SERVER_PORT` | `PORT`. `SERVER_PORT` also works, so your code can stay the same |
-| Start and stop | Console buttons | Buttons on your service page |
-| Install packages | On every start | **Install Node.js packages** button |
-| Console output | Console tab | **Node.js app output** on your service page |
+1. Order a bot plan at https://billing.atbphosting.com under **Bots** and pick the **NodeJS Bot** type at checkout (or use a split, above).
+2. Upload your files on the **Files** page or over SFTP.
+3. Your app must listen on the port shown on the [panel](https://panel.atbphosting.com)'s **Network** tab (`SERVER_PORT`): other ports are not reachable. If your plan has extra ports and the main port is already used by a bot, add a port from **Bots and websites** for the site instead. See [Adding Ports](/using_the_panel/adding-ports).
+4. Set your start file on the **Startup** tab and start the server.
+5. Check it works by opening `http://<your server IP>:<port>` in a browser.
 
 ## If your site is only HTML, CSS and images
 
-You do not need Node.js any more, which is simpler and faster.
+Put the files in a folder such as `public`, and serve that folder with Express:
 
-1. Download your HTML, CSS and image files from the game panel's file manager.
-2. On your web hosting service page, press **Open file manager**. It opens your website folder.
-3. Upload them. The first page must be named `index.html`.
+```js
+const express = require('express')
+const app = express()
+app.use(express.static('public'))
+app.listen(process.env.SERVER_PORT)
+```
 
-An Express app that only serves those files can be left behind.
+Add `express` to the dependencies in your `package.json`. If you added an extra port for the site, put that port number in place of `process.env.SERVER_PORT`.
 
-## If your site is a real Node.js app
+## Give it an https address
 
-1. In the game panel, download your files, without `node_modules`.
-2. On your web hosting service page, press **Host a Node.js app**.
-3. Press **Open file manager**. It opens your app folder (`web/your-domain/private/nodeapp`). Upload your files there and replace the sample `server.js`.
-4. Check your `package.json` has a `start` script, for example `"start": "node index.js"`.
-5. Press **Install Node.js packages**, wait a few minutes, then press **Restart Node.js app**.
+Create a free **Web App** subdomain in the panel on the port your site uses: go to **Subdomain**, choose the type **Web App** and that port. A **Game Servers** subdomain does not give you https. See [Web addresses for maps and websites (HTTPS)](/using_the_panel/ports-and-proxies).
 
-Your domain only needs to point here once the app is ready.
-
-## Point your domain and finish
-
-1. Add the A records shown under **Domain pointing** on your service page, or change them if the domain pointed at your old server.
-2. Wait for it to say **Good**. SSL then installs by itself, or press **Install SSL**.
-3. Check your site, then cancel the old game panel server if you no longer need it.
+To use a domain you own instead, open a Hosting Support ticket on our [Discord](https://discord.atbphosting.com) with your panel link, the domain and the port. See [Custom domains and free subdomains](/general/custom-domains-and-subdomains).
 
 ## If your app uses a database
 
-A database on the game panel moves too. Export it from phpMyAdmin there. On your web hosting service page, press **Databases and more websites**, then **Create a database**. Save the details it shows, press **Open phpMyAdmin**, import your export, and update your app's database details.
+Create a free MySQL database on the **Databases** tab and put its details in your app's config. See [MySQL Databases](/using_the_panel/databases).
 
 <details>
 <summary>Questions this page answers</summary>
 
-- How do I move my website from the game panel?
-- Paano ilipat website ko from NodeJS server?
-- Do I need to change my code to move to web hosting?
-- Does SERVER_PORT work on web hosting?
-- Why is my Node.js site not starting on web hosting?
+- Can I host a website on ATBP?
+- Do you have website hosting? Can I host HTML?
+- Paano mag host ng website sa ATBP?
+- How do I run a Node.js website on a bot server?
+- Can a split server host a website?
 - Do I still need Express for an HTML site?
-- Can I move my database to web hosting?
-- Should I move my Discord bot to web hosting?
+- Which port does my website use?
+- How do I get https for my website?
+- Can I use my own domain for my website?
+- Can my website use a database?
 
 </details>

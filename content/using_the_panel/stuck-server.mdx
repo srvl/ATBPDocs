@@ -7,9 +7,9 @@ Most stuck servers come back with one of the steps below. Work through the secti
 
 ## Stuck on stopping
 
-Some games, Palworld in particular, do not always react to the normal stop signal and sit on "stopping".
+A server can sit on "stopping" for minutes or even hours. Some games, Palworld in particular, do not always react to the normal stop signal. On Minecraft, a plugin or mod that keeps running after the stop command is the usual cause: the world is saved, but the server never finishes closing. Waiting longer does not help, and you do not need a ticket: kill it as below.
 
-1. Press **Stop** and give it a full minute. Many games save the world before they close, and big worlds take a while.
+1. Press **Stop** and give it a full minute. Many games save the world before they close, and big worlds take a while. A heavy modpack can take several minutes every time.
 2. If it is still stopping, press the stop button again. It now acts as **Kill** and ends the server straight away.
 
    ![Game panel Console while the server is stopping: press the red stop button again to Kill the server](/screenshots/panel-console-stopping-kill.webp)
@@ -22,7 +22,7 @@ If progress is missing after a kill, restore the latest copy from the **Backups*
 
 ## "Another power action is currently being processed"
 
-The panel is still working on your last start, stop or restart. Wait a few minutes (large worlds take longer to save), then refresh the page. Do not keep pressing buttons. If the message is still there after 10 minutes, open a ticket with your panel link.
+The panel is still working on your last start, stop or restart. Wait a few minutes (large worlds take longer to save), then refresh the page. Do not keep pressing buttons. If the server stays stuck on stopping, kill it as in [Stuck on stopping](#stuck-on-stopping). If the message is still there after 10 minutes, open a ticket with your panel link.
 
 ## Will not start: files missing or server.jar not found
 
@@ -45,8 +45,8 @@ A reinstall puts the game files back. It does not bring back a deleted world, so
 A new server or a reinstall usually finishes in a few minutes; big games can take longer the first time.
 
 - Leave it alone. Pressing Start or Reinstall again while it installs only makes it take longer.
-- Every tab shows a status page with the current step, how long it has been running and the live install log, and your tabs come back by themselves when it finishes. You do not need to refresh.
-- If a reinstall fails, the page offers **Continue to my server** so you can check your files or reinstall again from **Settings**.
+- A notice at the top of your server's pages shows that it is installing, and the **Console** shows the install log. You do not need to refresh.
+- If a reinstall fails, press **Acknowledge Failure** on the page to open your server again, then check your files or reinstall from **Settings**.
 - If a new server's install fails, or it still says installing after 30 minutes, open a ticket with your panel link. Staff can clear a stuck install.
 
 ## Game update broke the server
@@ -62,8 +62,8 @@ Steam games (Palworld, Rust, Valheim, 7 Days to Die, Project Zomboid, DayZ and o
 If the console says there is no space left, or uploads fail with a disk error, your server is out of disk.
 
 - Delete old logs, backup archives you keep on the **Files** page, and unused worlds. Deleting backups from the **Backups** tab does not help, because those are not stored on your server's disk.
-- Empty the **Trash Bin** in the file manager. Files in the trash still count against your disk.
-- Look for plugin data that grows on its own: CoreProtect's database (move it to a MySQL database from the **Databases** tab), WorldEdit or FastAsyncWorldEdit history and schematics, and old `logs` and `crash-reports` folders.
+- Empty the **Trash** in the file manager. Deleted files sit in the trash, and still count against your disk, until it is emptied. See [Trash](/using_the_panel/file-manager-controls#trash).
+- Look for plugin data that grows on its own: CoreProtect's database when it is stored as a file in its plugin folder (move it to a MySQL database from the **Databases** tab), WorldEdit or FastAsyncWorldEdit history, clipboard and schematic folders, and old `logs` and `crash-reports` folders.
 - Check the world size. A world pre-generated far bigger than you need takes a lot of disk; set a world border, see [Limit world size](/running_a_server/limit-world-size).
 - If you still need room, move to a bigger plan. See [Upgrades and downgrades](/billing/upgrades-and-downgrades).
 
@@ -73,7 +73,7 @@ When the disk is at 100%, the server cannot save, so it may hang on stopping, an
 
 1. If Chunky or another task is still running, run `chunky cancel` (or stop the task) in the **Console**.
 2. Press **Stop**, then press it again to **Kill** the server.
-3. Delete what you can from the file manager, then empty the **Trash Bin**.
+3. Delete what you can from the file manager, then empty the **Trash**.
 4. If the panel still will not let you delete anything, open a Hosting Support ticket with your panel link and say the disk is full. Staff can free the space for you. Do not start a new pre-generation afterwards until you have checked it fits your disk.
 
 ## Console is blank, keeps loading or shows an error
@@ -93,15 +93,15 @@ To start from nothing (a new modpack, a broken world, or just a fresh start), yo
 
 1. Make a backup of anything you want to keep, or download it.
 2. Stop the server.
-3. Go to **More > Software**, pick your software (for example Paper or Purpur) and an **exact version**, turn on **Wipe Server Files** (scroll down in that window if you do not see the switch), and install. This deletes every file and installs a clean server in one step. The **Change Server Type** box in **Settings** does the same if you prefer it.
+3. Go to **Software**, pick your software (for example Paper or Purpur) and an **exact version**, turn on **Wipe Server Files** (scroll down in that window if you do not see the switch), and install. This deletes every file and installs a clean server in one step. The **Change Server Type** box in **Settings** does the same if you prefer it.
 
 Or do it by hand: in **Files**, tick the box at the top to select everything and delete it, then open **Settings** and press **Reinstall Server**.
 
 Wiping keeps your server's address. The IP cannot change, but you can get a new port: add one in the **Network** tab and click **Make Primary** on it. See [Moving an existing port](/using_the_panel/adding-ports#moving-an-existing-port).
 
-A fresh install uses the version set in **Startup** or picked in **More > Software**. If that is "latest", you get the newest Minecraft version, which your plugins may not support yet. Set the version you want before you start the server, and before you upload an old world. A world that was opened on a newer version will not load on an older one; the server crashes or nobody can join. In that case restore a backup made before the change, or start with a new world. See [Updating or Changing Versions](/running_a_server/updating).
+A fresh install uses the version set in **Startup** or picked in **Software**. If that is "latest", you get the newest Minecraft version, which your plugins may not support yet. Set the version you want before you start the server, and before you upload an old world. A world that was opened on a newer version will not load on an older one; the server crashes or nobody can join. In that case restore a backup made before the change, or start with a new world. See [Updating or Changing Versions](/running_a_server/updating).
 
-Deleted files that went to the trash can be restored from the **Trash Bin** until it is emptied. **Delete Permanently** cannot be undone.
+Deleted files that went to the trash can be restored from the **Trash** until it is emptied. **Delete Permanently** cannot be undone.
 
 Wiping does not touch your backups, because they are not stored with your server's files. To remove those as well, delete each one in the **Backups** tab, unlocking any locked backup first. Auto Backups, the ones we take each night, cannot be deleted. They stay in case of an emergency and use none of your disk, so you can ignore them on your new server. See [Deleting backups](/using_the_panel/backups/guide#deleting-backups).
 

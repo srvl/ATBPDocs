@@ -54,6 +54,16 @@ On Vanilla Bedrock and Endstone servers, the easiest way is [Bedrock Addons in t
 
 Some add-ons need experimental features, for example Beta APIs. Turn them on with [World experiments](/games/minecraft-bedrock/bedrock-addons#world-experiments). You can also import a world from a single-player copy where the experiments are already on. Turning experiments on for a world cannot be undone, so back up first.
 
+### Script API modules (permissions.json)
+
+Add-ons that use scripts can only load the script modules the server allows. The list is `allowed_modules` in `config/default/permissions.json` in **Files**. `@minecraft/server-net` (web requests from scripts) is not in it by default. If your add-on needs it:
+
+1. Stop the server.
+2. Open `config/default/permissions.json` and add `"@minecraft/server-net"` to the `allowed_modules` list, with a comma after the entry before it.
+3. Save and start the server.
+
+You edit this file yourself; it is your server's own config. What the script connects to and how it works is part of your add-on, so setting that up is on your side.
+
 ## Using a world from your own device
 
 You can also set the packs up in single player and upload the world:
@@ -67,4 +77,5 @@ You can also set the packs up in single player and upload the world:
 - **Packs do not load**: check the folder depth of `manifest.json`, that the uuid came from the `header`, and that the JSON has no trailing comma.
 - **Players stuck on the loading screen** after adding packs: remove packs one at a time to find the one causing it.
 - **World reset after uploading**: the world folder name did not match `level-name`. Rename one so they match.
+- **Script error that a module is not allowed** (for example `@minecraft/server-net`): add the module to `config/default/permissions.json`, see [Script API modules](#script-api-modules-permissionsjson).
 - **Pack made for a newer version**: some add-ons need the latest Bedrock server version. Update the server, see [Updating](/running_a_server/updating).

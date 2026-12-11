@@ -34,7 +34,7 @@ Enabling cheats permanently turns off achievements for that world.
 
 ## Difficulty and seed
 
-Both live in `server.properties` too: `difficulty` (peaceful, easy, normal, hard) and `level-seed`. The seed only affects a **new** world, so change `level-name` to a new name, or delete the old world, before it applies. Stop the server before editing. If difficulty goes back to `easy` after a restart, look on the **Startup** tab: when it has a **Difficulty** setting, change it there, because the panel writes that value into `server.properties` on every start. You can also set difficulty under **World Settings** in **More** > **Configs**, see [Bedrock add-ons](/games/minecraft-bedrock/bedrock-addons).
+Both live in `server.properties` too: `difficulty` (peaceful, easy, normal, hard) and `level-seed`. The seed only affects a **new** world, so change `level-name` to a new name, or delete the old world, before it applies. Stop the server before editing. Change difficulty on the **Configs** page: under **Server properties**, pick it. If you edit the file another way, such as over SFTP, the panel can write the old value back on the next start. You can also set difficulty under **World Settings** in **Configs**, see [Bedrock add-ons](/games/minecraft-bedrock/bedrock-addons).
 
 ## View distance and simulation distance
 
@@ -56,6 +56,14 @@ To fix it:
 3. Upload the world again in its place and start the server.
 
 If you cannot open the world yourself, open a ticket on our [Discord](https://discord.atbphosting.com) and staff can change the world's setting for you. Players who already joined keep the level they had: change them with `permissions.json` or in game. Addons that manage ranks or spawn protection can also set permissions, so check them if new players still join as Visitor.
+
+## Things Bedrock servers cannot do
+
+Some tools Java server owners use have no Bedrock version:
+
+- **Chunky and world borders:** Chunky pre-generation and a world border do not exist on Bedrock.
+- **Looking into another player's inventory:** you cannot view another player's inventory or ender chest on Bedrock.
+- **Hiding the seed:** the vanilla settings cannot hide your world's seed. Only a seed-hider add-on can, see [Bedrock Addons in the panel](/games/minecraft-bedrock/bedrock-addons).
 
 ## Not working?
 

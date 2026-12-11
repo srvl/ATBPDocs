@@ -8,8 +8,8 @@ Customer-facing docs for ATBP Hosting, live at https://docs.atbphosting.com. Nex
 
 ## Layout
 
-- `content/**/*.mdx`: pages. Front matter needs `title` and `description`. Navigation order and labels are each folder's `_meta.js`; a new page or folder must be added there.
-- `app/`: Nextra shell, `sitemap.js`, `robots.js`. `next.config.mjs` exports a static site to `out/`; `npm run build` also builds the Pagefind search index.
+- `content/**/*.mdx`: pages. Front matter needs `title` and `description`. The page's `<h1>` is drawn from `title` (`mdx-components.js`), so never start a page with a `# ` heading; sections start at `##`. Navigation order and labels are each folder's `_meta.js`; a new page or folder must be added there.
+- `app/`: Nextra shell, `sitemap.js`, `robots.js`. `next.config.mjs` exports a static site to `out/`; `npm run build` also builds the Pagefind search index, `/llms.txt` and a Markdown copy of every page at `/<path>.md` (`scripts/llms.mjs`).
 - Generated blocks: text between `{/* atbp-stock:start ... */}` and `{/* atbp-stock:end */}` (plan tables with stock, `plans/stock`) is rewritten from billing's `/atbp/stock.json` by `scripts/stock.mjs`, like `billing/current-promotions` by `scripts/promotions.mjs`. Change specs and prices in Paymenter, not inside those blocks; hand-written text goes outside them.
 - Screenshots: only ATBP's own, taken from the docs-demo account (kit `docs-accounts-20261009` in the owner's Beelink Ser8 folder), saved as `.webp` in `public/screenshots/` and used as `![alt](/screenshots/name.webp)` with a descriptive alt text. Never third-party screenshots, videos or embeds. Retake a screenshot when the screen it shows changes.
 

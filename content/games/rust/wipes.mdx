@@ -1,6 +1,6 @@
 ---
 title: "Rust wipes, saving and decay"
-description: "How forced wipes work, how to wipe the map or blueprints, and how to change save interval, decay and game mode."
+description: "How forced wipes work, how to wipe the map or blueprints from the panel or by hand, schedule wipes, and change save interval, decay and game mode."
 ---
 
 import { Callout } from 'nextra/components'
@@ -11,13 +11,35 @@ Facepunch releases a Rust update on the **first Thursday of every month at 19:00
 
 After the update is out, restart your server from the [panel](https://panel.atbphosting.com) so it downloads the new version, then update Oxide and your plugins. Players cannot join until the server matches their game.
 
-## Wipe it yourself
+## Wipe from the panel
 
 <Callout type="warning">
 
 Wipes cannot be undone. Make a backup in the **Backups** tab first.
 
 </Callout>
+
+Every Rust server has a **Rust Wipes** page in the [panel](https://panel.atbphosting.com). It shows your current seed, size and save files, and runs wipes for you:
+
+1. **Wipe now** wipes once, right away or after a countdown of 1 to 60 minutes with warnings in chat.
+2. **Schedules** wipe by themselves: once on a date, weekly, every two weeks, or on the first chosen weekday of each month (for example the first Thursday, to match forced wipe day), at a time in your time zone. A server can have up to 10.
+
+For each wipe you choose:
+
+| Setting | What it does |
+| --- | --- |
+| What to wipe | The map only, the map and blueprints, or everything players have |
+| Warnings | Chat messages 60, 30, 15, 10, 5 or 1 minutes before, with your own text (`{time}` becomes the time left) |
+| Seed | Keep it, pick a random one, or go through your own list of seeds in turn |
+| World size | Leave it, or set a new size for the next map |
+| Extra files | Up to 25 more files to delete, such as `oxide/data/Kits.json` |
+| Start after | Start the server again when the wipe is done |
+
+At the set time the panel stops the server (it saves on the way down), deletes the chosen save files and extra files, changes the seed or size, and starts it again if it was running before. A wipe the panel could not run within an hour of its time, for example during maintenance, is skipped rather than run late, and shows as missed. A wipe that has not started yet can be cancelled from the page; players are told in chat if they were already warned. The page lists the last 15 wipes with what each one deleted, the new seed, and any problem.
+
+[Subusers](/using_the_panel/users) see the page when they may read schedules. Running and changing wipes needs permission to change schedules, delete files, and start and stop the server; changing the seed or size also needs permission to change startup settings.
+
+## Wipe it yourself
 
 1. Stop the server.
 2. In **Files**, open `server/rust` (the folder name matches your server identity).

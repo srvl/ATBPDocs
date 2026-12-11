@@ -9,9 +9,9 @@ import { Callout } from 'nextra/components'
 
 <Callout type="info">
 
-Before following this guide, make sure that the modpack that you want to install isn't on the 'Modpacks' tab of our Minecraft panel. If the modpack is there, you can just click it and it will be automatically installed for you. The **Modpacks** page only shows under **More** when your server runs the mod server type; on a plugin or vanilla server type it is hidden. If you cannot find it, back up your server and change to the mod server type in **Settings** first.
+Before following this guide, make sure that the modpack that you want to install isn't on the 'Modpacks' tab of our Minecraft panel. If the modpack is there, you can just click it and it will be automatically installed for you. The **Modpacks** page only shows in the sidebar when your server runs the mod server type; on a plugin or vanilla server type it is hidden. If you cannot find it, back up your server and change to the mod server type in **Settings** first.
 
-![The panel's More > Modpacks page with the modpack search box marked](/screenshots/panel-more-modpacks.webp)
+![The panel's Modpacks page with the modpack search box marked](/screenshots/panel-more-modpacks.webp)
 
 
 Ask in a Discord ticket if you want a modpack installed or have trouble with one. See [Getting support](/general/getting-support).
@@ -30,7 +30,9 @@ An FTB pack is installed onto the server you already have, and a startup command
 
 When a modpack has no server pack, the installer starts from the player version of the pack. That version includes mods that only work on a player's game, such as shaders, menu screens, minimaps and zoom mods, and they can stop a server from starting. After the install finishes, the installer moves those mods out of `mods` into a folder called `client-only-mods`. Nothing is deleted. If a mod you need ends up there, move it back into `mods` in the file manager and restart the server. The install log lists every mod it moved and why.
 
-If you install a modpack over an earlier pack (or reinstall a modpack) without ticking **Delete existing files**, the old pack's `mods` folder and pack index (such as `modrinth.index.json`) are moved aside into a `mods-before-modpack-` folder followed by the date and time, so mods from the old pack are not mixed into the new one. Any mods you added yourself are still in that folder; copy the ones you want back into `mods`. Mods installed by a modpack also show as **Installed** in **More > Mods**.
+To update a modpack, pick the same pack on the **Modpacks** page, choose the newer version and press **Install**, leaving **Delete existing files** unticked. Make a [backup](/using_the_panel/backups/guide) first. Your world, configs and other server files stay where they are. Only tick **Delete existing files** when you want to start over, because it wipes everything, worlds included.
+
+If you install a modpack over an earlier pack (or reinstall a modpack) without ticking **Delete existing files**, the old pack's `mods` folder and pack index (such as `modrinth.index.json`) are moved aside into a `mods-before-modpack-` folder followed by the date and time, so mods from the old pack are not mixed into the new one. Any mods you added yourself are still in that folder; copy the ones you want back into `mods`. Mods installed by a modpack also show as **Installed** in **Mods**.
 
 ### If a modpack install fails
 
@@ -39,6 +41,11 @@ If the install stops partway, the server's **Activity** page shows a `server:mod
 ### The `mods` folder is empty after the install
 
 Some server packs only set up the mod loader during the install and download their mods the first time the server starts. Start the server from the **Console** and let it run until the download finishes and the server says it is done starting; the `mods` folder fills up then. If `mods` is still empty after a full start, pick the modpack again on the **Modpacks** page and press **Install**.
+
+### The server crashes after the install
+
+- **Client-only mods** left in the server's `mods` folder crash the server. Remove them, see [Client-Side Mods Crash the Server](/running_a_server/troubleshooting/client-side-mods).
+- **The wrong Java version.** Use the Java version the modpack needs, for example Java 21 for 1.21.1 packs. Some mods fail on a newer Java than they were made for. See [Changing Java Version](/running_a_server/java-version).
 
 ### How players join a modpack server
 

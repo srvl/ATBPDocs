@@ -22,7 +22,7 @@ Both run Mojang's official Bedrock Dedicated Server, so the game, your worlds an
 ## Pick Endstone if
 
 - You want plugins, such as ranks, land claims, economy or anti-cheat.
-- You want the lighter server for more players on the same plan.
+- You want the lighter server for more players on the same plan. Endstone is more optimized, so it generally uses less CPU for the same players.
 - You want players to join through one port and keep your **Network** tab simple.
 
 ## Pick Vanilla Bedrock if
@@ -49,7 +49,28 @@ Make a [backup](/using_the_panel/backups/guide) first. Endstone installs the Bed
 2. Choose **Bedrock**, then **Endstone** or **Vanilla Bedrock**, and pick the version.
 3. Install it and wait for the server to finish installing, then start it.
 
-Your world stays in the `worlds` folder. Ports are sorted out for you: Endstone uses your main port only, and Vanilla Bedrock gets its block of player ports. See [NetherNet](/games/minecraft-bedrock/connecting#nethernet) and [Server Software Overview](/running_a_server/server-software-overview). If Endstone will not install on your server, open a ticket.
+Your world stays in the `worlds` folder, and you do not need to turn on wiping server files. Ports are sorted out for you: Endstone uses your main port only, and Vanilla Bedrock gets its block of player ports. See [NetherNet](/games/minecraft-bedrock/connecting#nethernet) and [Server Software Overview](/running_a_server/server-software-overview). If Endstone will not install on your server, open a ticket.
+
+### "Outdated server" on Endstone after a Minecraft update
+
+When Mojang releases a new Bedrock version, players' devices update right away, but Endstone needs its own new version for it. Until that is out, players on the new Minecraft see "Outdated server", even after you install the latest Endstone.
+
+1. Open **Software**, choose **Bedrock** > **Endstone** and check the version list. If a newer Endstone version is there, make a backup, install it and start the server.
+2. If the newest Endstone is the one you already run, there is no update to install yet. It comes from the Endstone developers, not from us, and usually follows within days, sometimes about a week. You can wait for it, or switch to **Vanilla Bedrock** now with the steps above, after making a backup.
+3. Once the matching Endstone version is out, you can switch back to Endstone. Pick that version or newer, never an older one, so your world still loads.
+
+On Vanilla Bedrock your Endstone plugins do not run, and some add-ons may need an update for the new Minecraft version too. If the server lags after switching, check your add-ons first.
+
+### Players spawn in a new world after switching
+
+Your old world is still there. The server opened the world named in `level-name`, and after a switch that can be the default `Bedrock level` instead of your world, so it made a fresh one.
+
+1. Stop the server.
+2. Open **Files** > `worlds` and note the exact name of your world's folder.
+3. Open `server.properties` in the main folder (not a copy inside another folder) and set `level-name` to that name. Save.
+4. Start the server and join again.
+
+Leave the new empty world folder alone until you have checked your own world is back; then you can delete it. See [Delete or reset your Bedrock world](/games/minecraft-bedrock/delete-world).
 
 <details>
 <summary>Questions this page answers</summary>
@@ -58,8 +79,14 @@ Your world stays in the `worlds` folder. Ports are sorted out for you: Endstone 
 - What is the difference between Endstone and Vanilla Bedrock?
 - Can I use plugins on a Bedrock server?
 - Why does my Endstone server say outdated after a Minecraft update?
+- I installed the latest Endstone and it still says outdated server
+- How long until Endstone supports the new Minecraft version?
+- Ayaw pa rin, outdated server pa rin kahit latest Endstone na
 - Does Endstone need player ports?
 - How do I switch from Vanilla Bedrock to Endstone?
+- I switched to Endstone and my world is gone, players lost their items
+- Nawala yung world namin pagkalipat sa Endstone
 - Alin ang mas maganda, Endstone o Vanilla Bedrock?
+- Does Endstone use less CPU than Vanilla?
 
 </details>

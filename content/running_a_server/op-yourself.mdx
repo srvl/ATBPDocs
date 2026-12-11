@@ -7,15 +7,17 @@ Operators can run admin commands such as `gamemode`, `time` and `ban`. Only give
 
 ## From the Players page (Java)
 
-1. Open your server in the [panel](https://panel.atbphosting.com) and go to **More > Players**.
+1. Open your server in the [panel](https://panel.atbphosting.com) and go to **Players**.
 2. Stay on the **Opped** tab and click the **+** card.
 3. Type the player's exact Minecraft username and confirm.
 
 The panel saves the player in `ops.json` and, if the server is running, also runs the `op` command for you, so it works straight away. To remove someone, remove them from the same list.
 
-![The panel's More > Players page with the Opped, Whitelisted, Banned and Offline tabs, the Operators warning and the + card](/screenshots/panel-more-players.webp)
+![The panel's Players page with the Opped, Whitelisted, Banned and Offline tabs, the Operators warning and the + card](/screenshots/panel-more-players.webp)
 
 The same page also manages the whitelist (**Whitelisted**), bans (**Banned**) and players who have joined before (**Offline**). Click a player on the **Offline** tab to heal or feed them, change their experience levels or clear their inventory while they are away; see [Reset Player Data](/running_a_server/reset-player-data). On a Velocity or BungeeCord proxy there is no player list to manage, so use the servers behind it.
+
+The **Players** page works on Java servers only. It reads the player data the server has saved, so what it shows can be a few minutes behind the game.
 
 ## From the console
 

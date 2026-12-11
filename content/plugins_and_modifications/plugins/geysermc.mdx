@@ -46,7 +46,7 @@ Auto-Crossplay is a switch on our Paper, Purpur and Leaf server type (**Paper/Pu
 
 Turn the switch on before you press **Reinstall Server**; the reinstall is what installs Geyser.
 
-After you change Minecraft version (for example with **More > Software**), Geyser is not set up again by itself: set the new version in **Startup**, check Auto-Crossplay is still on, and press **Reinstall Server** again.
+After you change Minecraft version (for example with **Software**), Geyser is not set up again by itself: set the new version in **Startup**, check Auto-Crossplay is still on, and press **Reinstall Server** again.
 
 ## Manual install
 
@@ -54,7 +54,7 @@ After you change Minecraft version (for example with **More > Software**), Geyse
 
 Once you've installed it, open the **Network** tab in the panel and add a port from the **Minecraft Bedrock / Geyser** range (see [Adding Ports](/using_the_panel/adding-ports)), then restart. You don't need to edit the Geyser config: when your server has one port from that range, the panel tells Geyser to use it, to use NetherNet and which public address to give players. This also replaces `clone-remote-port`. If you have more than one port from that range, set `port` under `bedrock` in `plugins/Geyser-Spigot/config.yml` (or your Geyser config) to the one you want; from the next restart the panel uses that port for Geyser, including the secure connection.
 
-![The Add a port dialog on the Network tab: what the port is for (Minecraft Bedrock / Geyser), the free port range, how many ports, and the Add port button](/screenshots/panel-network-add-port-dialog.webp)
+![The Add a port dialog on the Network tab: what the port is for (Minecraft Bedrock / Geyser), the free port range, and the Add port button](/screenshots/panel-network-add-port-dialog.webp)
 
 ![Game panel Network tab: the Add port button and how many ports you are using](/screenshots/panel-network-add-port.webp)
 
@@ -80,7 +80,7 @@ In Bedrock, go to **Play > Servers > Add Server**. Put only the IP address or do
 
 - **Same IP, different port.** Java and Bedrock players use the same IP address (or subdomain), but Bedrock players use the Bedrock port and Java players the Java port. The two cannot be the same port, because NetherNet needs a port of its own.
 - **One Bedrock port is enough.** Every Bedrock player joins on the same port; you do not need a port per player. If you added several **Minecraft Bedrock / Geyser** ports, delete the extras in the **Network** tab so only one is left, then restart. With a single Bedrock port the panel points Geyser at it, so you do not have to edit the Geyser config.
-- **Want a name instead of the IP?** Create a free subdomain under **More > Subdomain**, or use your own domain. See [Custom domains and free subdomains](/general/custom-domains-and-subdomains).
+- **Want a name instead of the IP?** Create a free subdomain under **Subdomain**, or use your own domain. See [Custom domains and free subdomains](/general/custom-domains-and-subdomains).
 
 ## Bedrock players cannot join
 
@@ -98,10 +98,12 @@ In Bedrock, go to **Play > Servers > Add Server**. Put only the IP address or do
 - **Voice chat stopped working for Bedrock players after a port change**: check that the voice chat port in its config is still listed in your **Network** tab, then restart. See [Simple Voice Chat](/plugins_and_modifications/multiplatform/simple-voice-chat).
 - **You used `clone-remote-port`, or the console says Geyser started on your Java port or mentions Warden or NXS**: NetherNet cannot share the Java port, so Geyser needs a Bedrock port of its own. Add a **Minecraft Bedrock / Geyser** port in the **Network** tab and restart; the panel points Geyser at it. Tell your players the new port: Bedrock players who joined with your Java port now join with the Bedrock port.
 - **Joining with the Java port**: Bedrock players must use the Bedrock port from the **Network** tab, not the Java one.
+- **Console says "Registered with the external signaling service" or "Optionally claim this service in Warden"**: this is normal and is not an error. Geyser registered your server for NetherNet; you do not need to claim it, open the link or use the address in that line. Players still join with your IP or subdomain and the Bedrock port from the **Network** tab, not the signaling ports or address shown in the console. If they still cannot join, work through the checks above.
 - **Kicked with "Please log into Xbox to join this server"**: Geyser and Floodgate are not working together. Update both to their newest builds, stop the server, delete their config files so fresh ones are made, and leave them at the defaults (the panel sets the Bedrock port for you). Start the server again.
 - **Login plugin (such as AuthMe) refuses Bedrock players**: Floodgate puts a `.` in front of Bedrock names, which many login plugins block by default. In AuthMe's `config.yml`, set `allowedNicknameCharacters` to `'[a-zA-Z0-9_.]*'` and restart.
 - **Bedrock players can join but cannot chat**: stop the server, set `enforce-secure-profile=false` in `server.properties`, save and start it again.
 - **Older Fabric server and the newest Bedrock version**: new Geyser builds follow the newest Minecraft Java version. On Paper, [ViaVersion](/running_a_server/join-from-any-version) lets the newest Geyser run on an older server, but on Fabric it does not, so you must use the Geyser build made for your Fabric version. If that build is too old for your players' Bedrock version, update the server to the newest Java version (back up first).
+- **Kicked with "Bedrock client timed out", `CONNECTION_LOST` or "juice: Lost connectivity", Geyser says "unable to fetch discovery data" or "unable to set up encryption", or Bedrock players cannot join right after a new Minecraft release**: Geyser, Floodgate or ViaVersion usually has no build for the new version yet. Wait for their update, then install the newest Geyser, Floodgate and ViaVersion (if you use it) and restart. A brand-new Java version may first need a Geyser preview build.
 - **Modded servers**: Bedrock players cannot install Java mods, so they cannot join a server whose mods must also be on the player's game. Server-only mods are fine.
 - **Bedrock players rubber-band or lag while Java players are fine**: first run `geyser version` in the console. If it says Geyser is behind, download the newest Geyser and Floodgate, replace the old jars in your `plugins` folder (`mods` on Fabric) and restart, because an old build often causes this. If Geyser is current, the cause is almost always the lagging player's connection, which Bedrock movement shows much more than Java. If `moved-wrongly-threshold` and `moved-too-quickly-multiplier` in `spigot.yml` are still at the Spigot defaults, raising them makes the server pull them back less often (Auto Optimization servers already have them raised). See [Bedrock players rubber-band](/extras/ping-issues#minecraft-bedrock-players-rubber-band-but-java-players-are-fine) for values and what else helps.
 - **Whitelist**: Bedrock names start with a `.` (for example `.Steve`). Add them with `fwhitelist add Steve` (Floodgate) or `whitelist add .Steve`, and op them with `op .Steve`. A gamertag with a space goes in quotes, such as `fwhitelist add "Steve Gamer"`. If the player is not found, have them try joining once first, then copy their name from the console. See [Bedrock players joining through Geyser](/running_a_server/whitelist#bedrock-players-joining-through-geyser).
@@ -169,5 +171,8 @@ If something only goes wrong for Bedrock players, such as blocks that cannot be 
 - Should I set transport to both?
 - Port and config are correct but Bedrock players still time out
 - Paano ayusin ang NetherNet problem sa Geyser?
+- Bedrock players get juice: Lost connectivity
+- Bedrock client timed out after a Minecraft update
+- Geyser says unable to fetch discovery data or unable to set up encryption
 
 </details>

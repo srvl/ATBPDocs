@@ -3,28 +3,28 @@ title: "Install mods on Project Zomboid"
 description: "Add Steam Workshop mods from the panel's Mods page, pick which mod IDs load and set the load order."
 ---
 
-Project Zomboid servers have a **Mods** page in the [panel](https://panel.atbphosting.com). It writes the server's mod list for you, so you never have to edit the `.ini` file by hand.
+Project Zomboid servers have a **Zomboid mods** page in the [panel](https://panel.atbphosting.com). It writes the server's mod list for you, so you never have to edit the `.ini` file by hand.
 
 ## First start
 
-Project Zomboid creates its settings file the first time the server starts. On a brand new server, start it once and let it finish loading, then open **Mods**.
+Project Zomboid creates its settings file the first time the server starts. On a brand new server, start it once and let it finish loading, then open **Zomboid mods**.
 
 ![The Mods page on a new server, asking you to start it once](/screenshots/pz-mods-first-start.webp)
 
 ## Add mods
 
-1. Open **Mods**, then **Find mods**.
+1. Open **Zomboid mods** and scroll to **Find mods**.
 2. Paste the mod's Steam Workshop link under **Add by link** and click **Add to list**. You can paste several links at once, bare Workshop IDs, or a Workshop collection link to add every mod in it.
-3. Go back to **On this server** and click **Save** in the bar at the bottom.
+3. The mod shows up under **Installed mods**. Click **Save** in the bar at the bottom.
 4. Restart the server. It downloads the new Workshop items while it starts.
 
-![Add by link on the Find mods tab](/screenshots/pz-mods-find.webp)
+![Add by link under Find mods](/screenshots/pz-mods-find.webp)
 
 If your panel shows a search box under **Find mods**, you can also search the Workshop there and click **Add** on a result.
 
 ## Choose mods and set the load order
 
-**On this server** lists every Workshop item on the server and the mod IDs inside it.
+**Installed mods** lists every Workshop item on the server and the mod IDs inside it.
 
 - Click a mod ID to turn it on or off. Many Workshop items ship several mods (optional add-ons or versions for different builds). The card is outlined in yellow until you pick at least one.
 - Before the server has downloaded an item, its mod IDs come from the mod's Workshop page. After the next start, the page reads them from the downloaded files. If a mod ID is missing, type it into the box on that card.
@@ -41,6 +41,7 @@ Nothing changes on the server until you click **Save**. You can save while the s
 ## Troubleshooting
 
 - **Players get a mod mismatch:** players need the same mods. Joining through the in-game server browser downloads them automatically on Steam.
+- **"File doesn't exist on the server" or "on the client" while the files are really there:** stop the server, delete `steamapps/workshop/appworkshop_108600.acf` in **Files** and start it again so every Workshop mod updates. If players still get the error, stop the server, open `.cache/Server/` and your server's `.ini` (usually `Pterodactyl.ini`), set `DoLuaChecksum=false`, save and start the server.
 - **Players get stuck repeating an action** (equipping, dropping items, getting out of a vehicle): some mods ship animation files with capital letters in their folder names, and the server, which runs on Linux, looks for them in lowercase. Your server fixes this by itself every time it starts, including for mods it downloads while starting. If the loop starts right after you add or update a mod, restart the server once more.
 - **The server stops while loading after you add a mod:** turn off the mods you added last, save and restart, then add them back one at a time. A mod made for a different game build is the usual cause.
 - **"The server settings file changed since you opened this page":** someone edited the `.ini` while you had the page open. Reload the page and make your changes again.

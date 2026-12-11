@@ -86,6 +86,12 @@ What server owners can change so the server pulls players back less often:
 
 Looser values give movement cheats a little more room, so raise them only as far as you need. They make pull-backs rarer but do not remove the delay itself, and a bigger plan does not fix rubber-banding that comes from a player's connection.
 
+## Minecraft: everyone behind a proxy lags at once
+
+If you run a Velocity or BungeeCord proxy in a [split](/using_the_panel/split-server), every player's traffic goes through it. When the proxy split has too little CPU, it hits its limit whenever many players move or join together, and everyone's ping jumps at the same moment, sometimes to thousands of ms, while the game servers behind it look fine.
+
+Open the proxy split and look at its CPU graph while the lag happens. If it sits at its limit, give the proxy more CPU from **Splitter** on the main server (see [Split servers](/using_the_panel/split-server)): start at 100% (one full vCPU), and go up to 150% or 200% if it still hits the limit. Restart the proxy after the change. See also [Velocity](/running_a_server/velocity).
+
 ## Minecraft: Paper Anti-Xray
 
 On Paper servers, Anti-Xray engine mode 2 can cause lag for players on unstable connections or on busy servers. Try engine mode 1, restart, and see if the lag goes away. The setting (`anti-xray`, `engine-mode`) is in `config/paper-world-defaults.yml`. See [Anti-Xray](/running_a_server/anti-xray).

@@ -9,11 +9,11 @@ Splitting your server will take resources (Storage and RAM) from your main serve
 
 ## Split your server
 
-First, from the [game panel](https://panel.atbphosting.com/), open **More** and select **Splitter**.
+First, from the [game panel](https://panel.atbphosting.com/), open your server and select **Splitter** in the sidebar.
 
 The Splitter page shows the CPU, memory and storage your server has, your main server below them, and under **Splits** how many splits you have made out of how many your plan allows. Splits come with the plan or as an add-on, see [Server splits](/plans/server-splits). When you have a split left, click the **+** card under **Splits** to start a new one.
 
-![The panel's More > Splitter page with the Assigned CPU, Memory and Disk cards, the main server and the Splits count](/screenshots/panel-more-splitter.webp)
+![The panel's Splitter page with the Assigned CPU, Memory and Disk cards, the main server and the Splits count](/screenshots/panel-more-splitter.webp)
 
 Now fill in the details of your new split, such as its name, the server type, and how much RAM and storage to give it. The ports (allocations) box is how many ports the split can have, and the minimum is 1. A normal Minecraft server only needs 1, or 2 with Geyser.
 
@@ -23,7 +23,7 @@ Click on Split Server and you will see a window confirming whether you want to c
 
 You can interact and manage this new server in the same way as you would with your main server.
 
-When you log in to the game panel, you can see your new server in the list of servers you can manage. To change a split's RAM, CPU or storage later, open **More > Splitter** on the main server and click the split. To work in the split itself, press its home button there or pick it from the server list.
+When you log in to the game panel, you can see your new server in the list of servers you can manage. To change a split's RAM, CPU or storage later, open **Splitter** on the main server and click the split. To work in the split itself, press its home button there or pick it from the server list.
 
 To put your servers in the order you like, drag them on the panel's server list. The order is saved in your browser, so set it again on another device or after clearing your browser data. You can rename servers in the **Settings** tab.
 
@@ -44,16 +44,21 @@ Splits are separate servers with separate addresses. To let players move between
 
 A split's ports (allocations) come from your main server, so the box stays red when your main server has no spare ports to give. For example, you can't give a split 12 ports while your main server is using all of its ports. With enough spare ports, the split works fine.
 
-To free some, stop the main server, open its **Network** tab and delete the ports you do not use (on a line of ports in a row, click **Show ports** first). Then try the split again.
+To free some, stop the main server, open its **Network** tab and delete the ports you do not use (a line of ports in a row has a delete button for all of them; click **Show ports** to delete single ones). Then try the split again.
 
 A Java server with Geyser and an Endstone server each need only one Bedrock port. Only a Vanilla Bedrock server needs a block of ports, one per player online at once. See [Adding Ports](/using_the_panel/adding-ports).
 
-## The split has no port left, or you deleted its Java port
+## Nobody can join a new split, or its Java port is missing
 
-A split can only have as many ports as you gave it, so when its **Network** tab says it has reached its maximum, **Add** is greyed out or only offers the wrong kind of port. This often happens after deleting the split's Java port by mistake, leaving only the Geyser port.
+A Minecraft Java split needs a main port in the **Minecraft Java** range (25600 and up). Open the split's **Network** tab and check the port marked as primary:
 
-1. On the main server, open **More** > **Splitter** and click the split.
+- **The port is 41000 or higher** (the **Other games** range, UDP only): Java players cannot reach it and usually get a `getsockopt` or "Connection refused" error, even though the console shows the server started fine. Give the split a Java port with the steps below, then delete the 41000+ port.
+- **Only a Bedrock port is left**, for example after deleting the Java port by mistake: add a Java port with the steps below and keep the Bedrock port for Geyser.
+
+A split can only have as many ports as you gave it, so when its **Network** tab says it has reached its maximum, **Add** is greyed out or only offers the wrong kind of port. To add the Java port:
+
+1. On the main server, open **Splitter** and click the split.
 2. Raise its ports (allocations) by 1 and save. If the box turns red, free a port on the main server first (see the section above).
-3. Open the split, go to its **Network** tab and add a Minecraft Java port.
-4. Click **Make Primary** on the new Java port, so it becomes the split's address. Keep the Bedrock port as an extra port for Geyser.
-5. Restart the split. Players join with its address and the new port, which show at the top of the **Network** tab.
+3. Open the split, go to its **Network** tab and add a **Minecraft Java** port.
+4. Click **Make Primary** on the new Java port, so it becomes the split's address. Delete a port from the wrong range now if the split had one; keep a Bedrock port only if you use Geyser.
+5. Restart the split. Players join with its address and the new port, which show at the top of the **Network** tab. See [Adding Ports](/using_the_panel/adding-ports) for which range fits what.
