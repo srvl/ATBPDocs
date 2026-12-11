@@ -1,13 +1,13 @@
 ---
 title: "Find Bedrock lag with the Performance page"
-description: "Check how fast a Bedrock server runs with one button in the panel's Performance page, see in plain words what slows it down, and read diagnostics captures and script profiles, on a phone too."
+description: "Check how fast a Bedrock server runs with one button in the panel's Performance page, see in plain words what slows it down, count the loaded entities and dropped items, and read diagnostics captures and script profiles, on a phone too."
 ---
 
 import { Callout } from 'nextra/components'
 
-The panel's **Performance** page tells you how fast your Bedrock server runs, what slows it down and what to change. You don't need a PC, a tool or an add-on.
+The panel's **Performance** page tells you how fast your Bedrock server runs, what slows it down and what to change. It can also count every entity the server has loaded. You don't need a PC, a tool or an add-on.
 
-To open it, go to your server in the [panel](https://panel.atbphosting.com), then **Performance** under the Minecraft tools. It shows on Bedrock servers only, and anyone who can read the server's files can use it.
+To open it, go to your server in the [panel](https://panel.atbphosting.com), then **Performance** under the Minecraft tools. It shows on Bedrock servers only. Anyone who can read the server's files can read captures and profiles; counting entities also needs the **Console** permission.
 
 ## Check the speed with one button
 
@@ -23,6 +23,24 @@ While it measures, the panel also reads how much CPU the server uses:
 - **One core busy all the time:** Minecraft does most of the world's work on one CPU core. If that core is always busy, the world has too much to do (mobs, dropped items, farms, redstone, loaded chunks), and a bigger plan won't make it faster.
 
 Mari, the chat helper, can press Measure for you, explain the result and make the changes with you.
+
+## Count entities
+
+Thousands of dropped items or a large mob farm can slow a Bedrock server down as much as a heavy add-on. The **Entities** section of the Performance page counts them for you:
+
+1. Start the server, ideally while players are online where the lag happens.
+2. Open **Performance** and press **Count entities** under **Entities**.
+3. The page runs `testfor @e[type=!player]` in the console and lists every mob, dropped item and other entity by name, largest first, with the total and how many players are online.
+
+Dropped items are listed under the item's name, so a row like *Cobblestone 2,800* or *Rotten Flesh 900* usually means a pile of items on the ground, often under a farm or a mining area. A long row of one mob points to a mob farm or a breeding pen.
+
+Counting only reads: nothing is removed. It only sees loaded chunks, which are the ones around players and in ticking areas, so when nobody is online the count covers ticking areas only. Count again while players are on to see their areas too.
+
+To clear the dropped items, pick them up, or run `/kill @e[type=item]` in the **Console**.
+
+<Callout type="warning">
+`/kill @e[type=item]` removes every dropped item in loaded chunks, including anything valuable lying on the ground, and it can't be undone.
+</Callout>
 
 ## Files you can make yourself
 
@@ -77,4 +95,5 @@ On a capture you made yourself, the ticks per second are an estimate from the ti
 
 - Find the add-on with the most time under **By pack** or **Callbacks**, then check its settings, update it, or remove it on the [Bedrock Addons page](/games/minecraft-bedrock/bedrock-addons) and test again.
 - Lower `view-distance` and `tick-distance` in `server.properties` if the capture shows many loaded or ticking chunks.
+- If **Entities** shows thousands of one item or mob, clear the pile or slow down the farm that makes it, then count again.
 - Open a ticket with the file name if you want us to look at it with you.
