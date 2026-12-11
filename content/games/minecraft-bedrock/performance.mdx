@@ -1,0 +1,80 @@
+---
+title: "Find Bedrock lag with the Performance page"
+description: "Check how fast a Bedrock server runs with one button in the panel's Performance page, see in plain words what slows it down, and read diagnostics captures and script profiles, on a phone too."
+---
+
+import { Callout } from 'nextra/components'
+
+The panel's **Performance** page tells you how fast your Bedrock server runs, what slows it down and what to change. You don't need a PC, a tool or an add-on.
+
+To open it, go to your server in the [panel](https://panel.atbphosting.com), then **Performance** under the Minecraft tools. It shows on Bedrock servers only, and anyone who can read the server's files can use it.
+
+## Check the speed with one button
+
+1. Make sure the server is running, ideally while it lags.
+2. Press **Measure speed**. It takes about 10 seconds.
+3. Read the box at the top. It says how fast the server is, what slows it down and what you can do about it.
+
+The panel makes a 5-second diagnostics capture for you and times it from the server's own console, so the ticks per second you see are measured, not guessed. It works on every Bedrock server, with or without add-ons. Pressing it needs permission to use the console.
+
+While it measures, the panel also reads how much CPU the server uses:
+
+- **At your plan's CPU limit:** the server has used all the computer power it gets. Giving it less to do helps, and so does a plan with more CPU.
+- **One core busy all the time:** Minecraft does most of the world's work on one CPU core. If that core is always busy, the world has too much to do (mobs, dropped items, farms, redstone, loaded chunks), and more CPU cores won't make it faster.
+
+Mari, the chat helper, can press Measure for you, explain the result and make the changes with you.
+
+## Files you can make yourself
+
+Bedrock Dedicated Server can also record two kinds of performance files. The page reads them too, and each one opens with the same plain-words summary.
+
+## Which file to make
+
+| File | Command | What it tells you |
+|---|---|---|
+| Script profile (`.cpuprofile`) | `/script profiler start`, then `/script profiler stop` | The real ticks per second, how many ticks were slow, and which add-on's scripts use the time |
+| Diagnostics capture (`.mcstats`) | `/script diagnostics startcapture`, then `/script diagnostics stopcapture` | Tick times, loaded chunks, entities, script memory, network packets and the world's saved script data |
+
+A script profile is the best way to find which add-on uses the time.
+
+## Make a script profile
+
+1. Wait until the server is busy the way it is when it lags, for example with players online.
+2. In the **Console**, run `/script profiler start`.
+3. Leave it running for 2 to 10 minutes.
+4. Run `/script profiler stop`. The server saves the file in the `profiles` folder. A server with no add-on scripts has nothing to profile, so the console says the profile could not be saved; make a diagnostics capture instead.
+5. Open **Performance** and pick it from the list.
+
+## Make a diagnostics capture
+
+1. In the **Console**, run `/script diagnostics startcapture`.
+2. Wait about 5 seconds while the server lags. That is 100 ticks at full speed, enough to see the pattern.
+3. Run `/script diagnostics stopcapture`. The server saves the capture in the `diagnostics` folder, often as several files that belong together.
+4. Open **Performance** and pick it from the list.
+
+<Callout type="warning">
+Keep captures short. Every 10 ticks a capture also writes out every piece of data your add-ons saved in the world, and on some worlds that is tens of MB each time. Very large captures are only read in part, newest first.
+</Callout>
+
+## Reading the results
+
+**Ticks per second.** A Minecraft server runs 20 ticks per second when nothing is slow. Below about 15, players notice delay: blocks come back after breaking, mobs freeze and items take a while to drop. On a script profile the number is counted from an add-on callback that runs every tick, and the page tells you which one and which other callbacks agree. If no add-on runs something every tick, the page says the real tick rate was not found; the script times are still right.
+
+**Median tick and stalls.** One tick should take 50 ms or less. The page shows the typical tick, how many took over 100 ms, and stalls over 1 second, which players feel as a freeze.
+
+**Scripts busy.** The share of time the add-ons' scripts were running. The tables under it show which pack, file, callback and function used the time:
+
+- **Total** includes everything that code called, so it adds up the cost of a whole feature.
+- **Self** is time in the function's own code and the Minecraft calls it made directly.
+- **Callbacks** lists each repeating timer or event handler with how often it ran and how long each run took. A callback that runs every tick and takes several milliseconds each time is usually the first thing to look at.
+- **Engine calls** shows the Minecraft API calls the scripts made most, such as reading every entity's location.
+
+**Diagnostics capture extras.** A capture also shows loaded and ticking chunks per dimension, entity handles (roughly the number of loaded entities), script memory, how many events each pack listens to, network packets by type, and the world's dynamic properties grouped by name with their sizes. Thousands of properties or several MB of them usually come from one add-on that saves a lot of data in the world.
+
+On a capture you made yourself, the ticks per second are an estimate from the tick times. Captures made with **Measure speed** show a measured number, and the CPU the server used. When the saved data is large, the ticks that write it are left out of the averages and shown greyed out.
+
+## What to do next
+
+- Find the add-on with the most time under **By pack** or **Callbacks**, then check its settings, update it, or remove it on the [Bedrock Addons page](/games/minecraft-bedrock/bedrock-addons) and test again.
+- Lower `view-distance` and `tick-distance` in `server.properties` if the capture shows many loaded or ticking chunks.
+- Open a ticket with the file name if you want us to look at it with you.
