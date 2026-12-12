@@ -43,7 +43,7 @@ Two lines in `server.properties` control how far the world reaches around each p
 - `view-distance`: how many chunks the server sends to players, so how far they can see. The lowest value is 5.
 - `tick-distance`: how many chunks around a player keep running (crops grow, mobs move, redstone works). It can be 4 to 12.
 
-The defaults suit most servers. Each player's own render distance (in Minecraft under **Settings > Video**) still applies, and they never see further than the server's `view-distance`. Raising either value uses more RAM and CPU, so go up in small steps. Stop the server, change the values, save and start it again.
+The defaults suit most servers. Each player's own render distance (in Minecraft under **Settings > Video**) still applies, and they never see further than the server's `view-distance`. Raising either value uses more RAM and CPU, so go up in small steps. Stop the server, change the values, save and start it again. If your **Startup** page has a **View distance** setting, change it there instead: the panel writes that value into `server.properties` on every start, so an edit to the file does not last.
 
 ## New players join as Visitor instead of Member
 
