@@ -35,9 +35,13 @@ Do not leave Chunky running unattended with a big radius. It keeps going until t
 
 </Callout>
 
+Start one world at a time, and the next when the console says the first has finished: several at once need far more CPU.
+
 To start generation, you should first select a world by using `chunky world <world>`, and then the radius with `chunky radius <blocks>`.
 
 After that, you can run `chunky start` to start generating.
+
+Chunky has its own centre. `chunky center <x> <z>` sets it, for example to your base or your spawn; Minecraft's own `worldborder center` does not move it. To pre-generate exactly the area inside your world border, run `chunky worldborder` instead of setting a centre and radius.
 
 It's a good idea to reinforce the pre-generated area by using a world border so that players don't explore too far in your world and generate new chunks. When doing this, you can also increase the radius by ~200 blocks (10 chunks) so that there is some buffer when players are right next to the border.
 
@@ -75,6 +79,8 @@ The table below can be used to estimate the file size of your world after you ge
 | world         | 110 MB    |
 | world_nether  | 115 MB    |
 | world_the_end | 75 MB     |
+
+For another radius, multiply by the radius in thousands, twice. A 5k radius is 5 x 5 = 25 times the table: about 2.75 GB for the overworld and 7.5 GB for all three worlds. A 10k radius is 100 times: about 11 GB and 30 GB. The radius counts in every direction, so a 10k radius is an area of 20k by 20k blocks. Real sizes vary with the terrain and version, so leave plenty of free disk.
 
 ## Info & Sources
 
