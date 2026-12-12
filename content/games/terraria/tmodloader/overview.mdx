@@ -40,9 +40,10 @@ You can connect to the server using [these steps](/games/terraria/connecting)!
 
 ---
 
-## Choosing a tModLoader version
+## Choosing a tModLoader version (stop preview updates)
 
-By default the server installs the newest tModLoader release, which can be a preview build. Players on the stable
+By default the server installs the newest tModLoader release, which can be a preview build. Preview builds can be
+buggy, and setting a fixed version is also how you stop the server from moving to a newer one. Players on the stable
 version then see a message like "You are on tModLoader v2026.9.3.1, server is on tModLoader v2026.10.2.3 Preview"
 and cannot join. To run a specific version:
 
@@ -56,3 +57,16 @@ and cannot join. To run a specific version:
 
 Every player must run the same tModLoader version as the server. To go back to the newest release, set the field to
 `latest` and reinstall again.
+
+---
+
+## Worlds, mods and difficulty
+
+- **A new world every time the server starts**: the **World Name** on the **Startup** tab does not match a world file, so
+  the server makes a fresh one on each start. Your old world is usually still there; see
+  [My world reset to a brand new one](/games/terraria/worlds#my-world-reset-to-a-brand-new-one). Stop the server from the
+  panel instead of killing it, so the world is saved first.
+- **Adding mods**: see [Using Mods](/games/terraria/tmodloader/mods).
+- **Difficulty modes added by a mod**: these are switched on in game by the world's players, the way the mod describes,
+  not from the panel. The world's own difficulty (Classic, Expert, Master, Journey) is fixed when the world is made; see
+  [Creating A New World](/games/terraria/worlds#creating-a-new-world).
