@@ -80,7 +80,7 @@ Stop the server before editing a plugin or game config, or the server may overwr
 You can find the **Trash** button at the top of the **Files** tab, above the file list. Deleted files can go to the **Trash** instead of being removed for good. Open it to find your deleted files and restore the ones you want.
 
 - **Restore all** puts everything in the trash back where it was, after you confirm. Nothing is overwritten: if a file or folder with the same name is there now, the restored one is placed next to it with "(restored)" in its name, and the panel tells you which ones were renamed. A very large trash is restored up to 2,000 items at a time, so press it again if some are left. It needs the permission to delete files.
-- Deleted files in the trash still use your server's disk until the trash is emptied.
+- Deleted files in the trash still use your server's disk until the trash is emptied. To free that space, open **Trash** and press **Empty Trash**. It only removes files you already deleted, never your current world or files, and it cannot be undone.
 - Files that were in the trash before the [new panel](/using_the_panel/new-panel) (November 2026) are not shown in it.
 
 ## Share download links
@@ -116,6 +116,10 @@ Where your server's node supports it, a file's history lists earlier saved versi
 - **The Files page will not load or shows no files:** do a hard refresh with **Ctrl+Shift+R**, or clear your browser's cookies and cache for the panel, then open **Files** again.
 - **The world folder is missing:** a new server only makes its world folder the first time it starts. Start the server once, stop it, and go back to **Files**.
 
+## A file ending in .upload-part
+
+That is an upload that never finished, so the server cannot use it. Delete it and upload the file again, and keep the page open until the upload is done.
+
 ## Long tasks
 
 Archiving, extracting, uploads, downloads, backups, restores and reinstalls show in a small task box on the screen with their progress, on every page of the server. You can keep working while they run, and the box still shows them after you reload the page. You can cancel there to stop an archive, an extraction, a download, an upload or a reinstall. A backup or a restore runs to the end once started.
@@ -140,6 +144,8 @@ To move a whole Minecraft server folder:
 <details>
 <summary>Questions this page answers</summary>
 
+- How do I empty the trash to free disk space?
+- What is a file ending in `.upload-part`?
 - How do I edit a file in the panel?
 - Paano mag edit ng file?
 - I deleted a file, can I get it back?

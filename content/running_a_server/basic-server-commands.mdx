@@ -19,6 +19,9 @@ Run these in-game as an operator (with a `/` in front) or in the panel **Console
 | `difficulty LEVEL` | Set difficulty |
 | `time set day` | Set time; also `noon`, `sunset`, `night` or a number such as 6000 |
 | `weather clear` | Set weather; also `rain` and `thunder` |
+| `xp add NAME 10 levels` | Give a player experience levels; `points` instead of `levels` gives points. On Bedrock: `xp 10L NAME` for levels, `xp 100 NAME` for points |
+| `give NAME ITEM 64` | Give a player items, for example `give NAME diamond 5` |
+| `tp NAME X Y Z` | Teleport a player to a spot; `tp NAME OTHERNAME` sends them to another player |
 | `say MESSAGE` | Broadcast a message |
 | `list` | Show who is online and how many players are on |
 | `seed` | Show the world's seed (works even when `level-seed` in `server.properties` is blank) |
@@ -29,6 +32,8 @@ Run these in-game as an operator (with a `/` in front) or in the panel **Console
 | `plugins` (or `pl`) | List installed plugins, on Paper and forks. They are also in the `plugins` folder in **Files** |
 
 On a Bedrock server the whitelist command is `allowlist`: `allowlist on`, then `allowlist add "NAME"` for each player (keep the quotes for gamertags with a space). See [Whitelist](/running_a_server/whitelist).
+
+A command aimed at a player only works while that player is online. **No player was found** or **No targets matched selector** means nobody online has that name: have them join first, then check the spelling, and on Bedrock put a gamertag with a space in quotes.
 
 Which Java your server runs is shown on the **Startup** tab under **Docker Image**. See [Changing Java Version](/running_a_server/java-version).
 
@@ -98,6 +103,9 @@ More help: [Whitelist](/running_a_server/whitelist), [Make Yourself an Operator]
 <details>
 <summary>Questions this page answers</summary>
 
+- What command gives experience? (`xp add`)
+- How do I give a player items or teleport them?
+- Why does it say "No targets matched selector"?
 - What command shows who is online? (`list`)
 - Paano makita kung sino ang online?
 - How do I turn on keep inventory?
