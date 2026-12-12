@@ -44,6 +44,36 @@ To clear a pile, pick it up, or remove just that item in the **Console**, for ex
 `/kill @e[type=item]` without a name clears every dropped item in loaded chunks, including anything valuable lying on the ground, and it can't be undone.
 </Callout>
 
+## Automatic lag protection (Entity Guard)
+
+Entity Guard is a small ATBP behaviour pack that keeps entity load in check on its own. We add it to Bedrock servers whose world already uses packs, cheats or commands, and it starts working at the server's next restart. Most lag on a quiet Bedrock server comes from things left lying around: hammers and vein miners drop thousands of stone blocks, they stay loaded even when nobody is online, and every one of them costs the server time.
+
+- **Clears piles of cheap block drops.** It only clears stone, cobblestone, cobbled deepslate, deepslate, tuff, netherrack, gravel, dirt, coarse dirt, granite, diorite, andesite, calcite, sand, red sand, blackstone, basalt, end stone, dripstone block and soul soil. It clears them only when at least 64 lie in one area and they have been there for at least 10 minutes. Players online get a chat warning 60 seconds before.
+- **Never clears valuables.** Ores, raw ores, diamonds, tools, armour and anything named, enchanted or with lore are never touched.
+- **Never kills mobs.** It warns operators when one area has very many villagers, animals of one kind, chest or hopper minecarts, or armour stands, so you can spread them out.
+- **Works a little at a time.** It counts entities in small slices spread over many ticks, so it doesn't become the lag itself.
+
+To change it, open the [Bedrock Addons page](/games/minecraft-bedrock/bedrock-addons), find **ATBP Entity Guard** and open its settings. You can:
+
+- turn it off;
+- turn drop clearing off;
+- also clear common mob drops (rotten flesh, bone, string, arrows, spider eyes);
+- change the minimum age and the pile size;
+- turn the farm warnings off;
+- change how often it counts.
+
+Restart the server after changing a setting.
+
+Operators can also use these in-game commands:
+
+| Command | What it does |
+|---|---|
+| `/scriptevent atbp:guard clear-now` | Clear the piles now, without the 10-minute wait or the chat warning |
+| `/scriptevent atbp:guard pause 60` | No clearing for 60 minutes |
+| `/scriptevent atbp:guard allow add <item>` | Let one more item type be cleared in your world |
+
+To turn it off for good, turn it off in its settings instead of removing it. An ATBP update can add a removed pack back, but it never changes your settings. Entity Guard is never added to a brand-new vanilla world that has no packs, because adding a behaviour pack can affect achievements if you later play a copy of that world on your own device.
+
 ## Files you can make yourself
 
 Bedrock Dedicated Server can also record two kinds of performance files. The page reads them too, and each one opens with the same plain-words summary.
