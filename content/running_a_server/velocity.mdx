@@ -31,6 +31,8 @@ The official [Velocity documentation](https://docs.papermc.io/velocity/tuning/#a
 
 The first start of a new Velocity server downloads its files, so it can show **Starting** for a minute or more. Let it finish before pressing **Kill** or **Restart**. If it is still not running after a few minutes, check the console for errors, and see [Server stuck starting, stopping or installing](/using_the_panel/stuck-server).
 
+**"Invalid or corrupt jarfile velocity.jar", or a `velocity.jar` of only a few bytes in Files:** the download failed. Stop the server (press **Kill** if it hangs on Starting), download Velocity from the [PaperMC downloads page](https://papermc.io/downloads/velocity), rename it to `velocity.jar`, upload it in **Files** over the broken one and start. Don't press **Reinstall Server** for this: it can fetch the same broken file again.
+
 ### CPU for the proxy
 
 Every player's traffic passes through the proxy, so it needs CPU as well as RAM. Give the Velocity split at least 100% CPU (one full vCPU), and 150% to 200% for busy servers or many Geyser players. A proxy with too little CPU makes every player lag at once when it hits its limit, even when your game servers are fine. See [Ping issues](/extras/ping-issues#minecraft-everyone-behind-a-proxy-lags-at-once).
