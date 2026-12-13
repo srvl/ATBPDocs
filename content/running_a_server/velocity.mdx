@@ -131,6 +131,17 @@ If you cannot use modern forwarding (for example, your server jar doesn't suppor
 
 To set this up, see the guide [on how to set up BungeeGuard](/running_a_server/waterfall#setting-up-bungeeguard).
 
+## Using a login plugin (nLogin) on a proxy
+
+If your network lets cracked (offline) players in, a login plugin asks them for a password. With nLogin on a Velocity or BungeeCord network:
+
+1. Install nLogin on the proxy **and** on the server where players type `/login` and `/register`, usually your lobby. Leave it off your other game servers.
+2. On the proxy, open `/plugins/nLogin/proxy/config.yml`. Under `backend:`, list every server that has nLogin in `auth-servers:`, using the names from the `[servers]` section of `velocity.toml`, for example `- 'lobby'`.
+3. To send players on to another server once they have logged in, set `enabled: true` under `redirect:` > `after-auth:` in the same file and list those servers under `servers:`.
+4. Restart the proxy and the login server.
+
+The backend servers stay in offline mode with forwarding set up as above. This is what nLogin's own guide says; for anything beyond it, ask in nLogin's support.
+
 ## Additional configuration options for velocity.toml
 
 The following table contains additional noteworthy configuration options for `velocity.toml`
