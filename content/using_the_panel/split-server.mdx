@@ -52,7 +52,7 @@ A Java server with Geyser and an Endstone server each need only one Bedrock port
 
 A Minecraft Java split needs a main port in the **Minecraft Java** range (25600 and up). Open the split's **Network** tab and check the port marked as primary:
 
-- **The port is 41000 or higher** (the **Other games** range, UDP only): Java players cannot reach it and usually get a `getsockopt` or "Connection refused" error, even though the console shows the server started fine. Give the split a Java port with the steps below, then delete the 41000+ port.
+- **The port is from another range**, for example 30200 and up (**FiveM**), 40000 and up (**Bots and websites**) or 41000 and up (**Other games**): Java players cannot reach it. They usually get "Can't connect to server", a `getsockopt` or "Connection refused" error, or a time-out, even though the console shows the server started fine. A Velocity proxy on such a port logs `read timed out` for each try. Give the split a Java port with the steps below, then delete the wrong port.
 - **Only a Bedrock port is left**, for example after deleting the Java port by mistake: add a Java port with the steps below and keep the Bedrock port for Geyser.
 
 A split can only have as many ports as you gave it, so when its **Network** tab says it has reached its maximum, **Add** is greyed out or only offers the wrong kind of port. To add the Java port:

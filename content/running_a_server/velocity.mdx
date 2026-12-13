@@ -47,6 +47,8 @@ Next you need to select the type of server split you want to create, name your s
 
 After you create your split for Velocity it will appear in that section with all its details, just like your other server splits.
 
+The proxy is what your players join, so its main (primary) port has to be a **Minecraft Java** port (25600 and up). Open the split's **Network** tab and check. With a port from another range the proxy starts and looks fine, but nobody can connect and the console shows `read timed out`. The fix is in [Nobody can join a new split](/using_the_panel/split-server#nobody-can-join-a-new-split-or-its-java-port-is-missing).
+
 Rename your velocity jar that you downloaded in the previous section to `velocity.jar` for simplicity and upload it to your `/home` directory on your new server split. This will be the jar that runs Velocity, much like server jars on your other splits. After you've uploaded the jar file to your server you need to head to the `Startup` section of your server split via the sidebar and make sure that the name of the startup variable for the server jar matches up with what you have uploaded.
 
 Now you need to start up the Velocity server and then shut it down once it's loaded, this will initialize the filesystem for Velocity and setup Velocity's folders and configuration file. Your `/home` directory should now contain `velocity.toml`, `forwarding.secret` and the other Velocity folders and files.
