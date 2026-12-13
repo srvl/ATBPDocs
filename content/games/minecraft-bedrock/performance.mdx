@@ -19,6 +19,8 @@ The panel makes a 5-second diagnostics capture for you and times it from the ser
 
 On Endstone servers the console shows whole seconds only, too coarse to time a 5-second capture. There the panel asks Endstone itself (its `/status` command) for the speed while the capture runs, so the ticks per second you see are Endstone's own reading over the last 20 ticks. You'll see a line `---- Server status ----` in the console when this happens.
 
+The same `/status` output has **Used memory** and **Total memory** lines. Both are the server program's own figures: what it is using, and how much memory space it has set aside for itself. Neither is your plan's RAM, so a total below your plan size does not mean RAM is missing. Your plan's limit and the real use are on the **Console** page.
+
 While it measures, the panel also reads how much CPU the server uses:
 
 - **At your plan's CPU limit:** the server has used all the computer power it gets. Giving it less to do helps, and so does a plan with more CPU.
