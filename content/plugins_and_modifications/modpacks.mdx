@@ -1,6 +1,6 @@
 ---
 title: "Installing Modpacks from CurseForge"
-description: "Install a modpack with the one-click installer or a CurseForge server pack, and how players join a modpack server."
+description: "Install a modpack with the one-click installer, from a pack file you upload (.mrpack, CurseForge zip or server pack), and how players join a modpack server."
 ---
 
 import { Callout } from 'nextra/components'
@@ -25,6 +25,18 @@ The **Modpacks** page searches CurseForge, Modrinth and Feed The Beast (FTB); pi
 The install runs in the background. An **Installing a modpack** box shows what it is doing, and you can leave the page while it works. When it ends, the page shows **Modpack install finished**, or **The modpack install did not finish** with the reason.
 
 An FTB pack is installed onto the server you already have, and a startup command you changed yourself is kept. When the pack's mod loader needs a different startup line, the line that was replaced is saved in a file called `.atbp-startup-backup.txt` in the server's files (newest first), so you can put it back in the **Startup** tab. Files from the mod loader you ran before are moved into the `mods-before-modpack-` folder described below, not deleted.
+
+### Installing a pack file you already have
+
+If you have the pack as a file, for example a private pack, an older version or one you made yourself, press **Install a pack file** at the top of the **Modpacks** page. It takes:
+
+- a Modrinth pack (`.mrpack`),
+- a CurseForge pack export (the `.zip` with a `manifest.json` inside, as the CurseForge app exports it),
+- a server pack `.zip` (a `mods` folder with its configs, also inside one top folder).
+
+Press **Upload a pack file** to send it from your computer, or pick one that is already in your server's main folder. Big packs go up in parts and carry on if the connection drops, and the uploads box shows the progress; you can close the window and come back when it is done. Pick the file and the panel shows what it found: the type of pack, its Minecraft version, its mod loader and how many mods it has. If a server pack does not say which loader or Minecraft version it needs, choose them yourself; the pack's download page or its start script usually says. Then press **Install**.
+
+The install works like one from the list. A Modrinth or CurseForge pack downloads its mods during the install. A server pack is unpacked as it is; its own start scripts and installers are not run, because the panel installs the mod loader itself. Your pack file is put back where it was when the install ends, or in the main folder if **Delete existing files** removed its folder.
 
 ### What the installer does with client-only mods
 
@@ -86,7 +98,7 @@ After successfully installing Forge, you will need to select all files in the di
 
 After compressing the files, you will need to upload the compressed/archived file to your ATBP server. But first you have to delete all your files in your ATBP server, to do this you can go to the ATBP panel, click on file manager, select all the files and click on delete.
 
-Server packs contain a lot of files, so you will need to connect through SFTP to upload the archived file. You can follow our guide on [How to connect through SFTP](/using_the_panel/sftp). After you connect through SFTP, you can just drag and drop the .zip to the SFTP server.
+Upload the archived file in the **Files** tab: big files go up in parts and carry on if the connection drops. You can also use [SFTP](/using_the_panel/sftp). Most server packs don't need any of the steps on this page: upload the server pack `.zip` with **Install a pack file** on the **Modpacks** page instead, as described above.
 
 We are almost finished! Now you can go to the console page, and start the server. But don't leave this page! You will be prompted to select the .jar to be used to start the server. You will need to select the Forge .jar, but not the one that says "Installer", just select the one that looks like this: Forge-1.16.5-36.2.8.jar (the version will be different).
 
