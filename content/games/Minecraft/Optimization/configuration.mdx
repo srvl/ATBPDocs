@@ -385,6 +385,10 @@ Time in ticks that hoppers will wait to move an item. Increasing this will help 
 
 Time in ticks between hoppers checking for an item above them or in the inventory above them. Increasing this will help performance if there are a lot of hoppers on your server, but will break hopper-based clocks and item sorting systems relying on water streams.
 
+**Hoppers on Leaf**
+
+On Leaf, `sleeping-block-entity: true` in `config/leaf-global.yml` makes hoppers move one item at a time, whatever `hopper-amount` in `spigot.yml` says. If your hoppers ignore `hopper-amount`, stop the server, set `sleeping-block-entity` to `false`, save and start it again. This gives back some of the CPU that setting saves.
+
 **[paper-world configuration](https://docs.papermc.io/paper/reference/world-configuration)**
 
 **alt-item-despawn-rate**
