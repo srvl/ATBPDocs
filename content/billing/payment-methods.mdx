@@ -1,6 +1,6 @@
 ---
 title: "Payment methods and account credit"
-description: "Every way to pay ATBP Hosting from the Philippines: GCash, Maya, bank transfer, PayPal, cards and crypto (Litecoin), plus how account credit works."
+description: "Every way to pay ATBP Hosting from the Philippines: GCash, Maya, bank transfer, PayPal, cards, Apple Pay, Google Pay and crypto (Litecoin), plus how account credit works."
 ---
 
 import { Callout } from 'nextra/components'
@@ -24,6 +24,7 @@ Pay at https://billing.atbphosting.com under Invoices, or add credit first under
   ![Credits page, Top up by bank transfer with Maya picked under Send by InstaPay to: enter the pesos to add or tap an amount, then press Get exact amount](/screenshots/credits-bank-transfer-to-maya.webp)
 
 - **PayPal** and **card (Stripe)** at checkout. You can save either one so renewals are charged automatically. To turn that on for a server, open billing > Services > your server, find **Auto paying using** (it says **Not configured** until you set it), press the pencil next to it and pick your saved card or PayPal. When you pay an invoice, your saved cards and PayPal show as cards (with a **Cards** / **PayPal** tab when you have both). The one that already renews that server is marked **Default** and picked for you; tap another one to pay with it instead. You can also turn on **Renew automatically with this card** when you pay an invoice with a saved card or PayPal; switch it off any time on the server's page.
+  - **Apple Pay and Google Pay** work through **Card (Stripe)**. Choose **Card (Stripe)** when you pay an invoice, and the Apple Pay or Google Pay button shows in the card box on a device that has it set up: Apple Pay in Safari on an iPhone, iPad or Mac, Google Pay in Chrome or on an Android phone. If you do not see the button, your browser or device has no wallet set up for it; type your card details instead. It is charged like any other card, in pesos.
   - **Card refused or "3D Secure failed"?** 3D Secure is your bank checking that the card owner is paying; when it fails, no money is taken. Open the invoice again, press **Pay**, and finish your bank's OTP or app prompt in the window that opens (allow pop-ups for the billing site). The card must be in your own name with online payments turned on, and the bank may send the code to the phone number it has on file. If your bank still declines it, pay with GCash or Maya instead. Staff cannot pass the bank's check for you.
 - **Crypto**, when paying an invoice or on the Credits page. Choose **Crypto**, then pick the coin from the list; right now that is **Litecoin (LTC)**. You get an exact amount of that coin to send from any exchange or wallet; it is credited after the network confirms it. See [Paying with crypto](/billing/crypto).
 
@@ -78,7 +79,7 @@ For an exact-amount top-up you choose how many pesos to add and get an amount wi
 - You cannot order now and pay later. A new server is set up only once its invoice is paid, and no plan is held for someone who will pay at a later date. Order when you are ready to pay; if the size is sold out by then, you can [pay to reserve it](/plans/reserving-a-sold-out-plan).
 - Payment not showing? Link your Discord with `/billing link`, then open a **General Inquiry** ticket with your invoice number and receipt. Once staff add the credit, the bot usually posts your balance and invoice link in the ticket; open the invoice and use **Account Credits** under **Pay with Credits**. See [Paying with GCash](/billing/gcash#paid-but-the-invoice-still-says-waiting-for-payment).
 - **How do I know it is really ATBP?** Check the number, not the name. If the GCash or Maya number matches the one on your invoice or the Credits page at https://billing.atbphosting.com, it is ours, even when the account name in your app does not say ATBP Hosting. Scanning the QR code there is safest, because the number cannot be mistyped. A number sent to you in a DM that does not match is not ours.
-- Venmo, Cash App and sending money directly to staff are not accepted. International customers can use PayPal, a card through Stripe, or crypto (Litecoin). You can pay from any currency, including Indian rupees, as long as you use one of the methods listed on this page. Customers in India have paid with PayPal and with cards through Stripe, and customers in Pakistan with cards through Stripe. PayPal does not work in Pakistan, so from there use a Visa or Mastercard that is enabled for international online payments, or crypto (Litecoin).
+- Venmo, Cash App and sending money directly to staff are not accepted. International customers can use PayPal, a card through Stripe (including Apple Pay and Google Pay), or crypto (Litecoin). You can pay from any currency, including Indian rupees, as long as you use one of the methods listed on this page. Customers in India have paid with PayPal and with cards through Stripe, and customers in Pakistan with cards through Stripe. PayPal does not work in Pakistan, so from there use a Visa or Mastercard that is enabled for international online payments, or crypto (Litecoin).
 
 <Callout type="info">
 
@@ -122,6 +123,9 @@ For an exact-amount top-up you choose how many pesos to add and get an amount wi
 - Pwede BDO / BPI?
 - Can I send a bank transfer to Maya?
 - Do you accept PayPal or credit card?
+- Do you accept Apple Pay or Google Pay?
+- Pwede ba Apple Pay o Google Pay?
+- I do not see the Apple Pay or Google Pay button
 - Do you accept crypto?
 - Pwede LTC?
 - Which coins can I pay with?
