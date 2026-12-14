@@ -30,7 +30,7 @@ Never delete the `alpine` folder on your ATBP server. It is the FiveM server pro
 ## 1. Upload your server data folder
 
 1. Stop the old server, and zip the server data folder on your computer.
-2. In the [panel](https://panel.atbphosting.com), open **Files**, then the `txData` folder, and upload the zip there. One upload through the panel can be up to 1 GB on Budget+ and 100 GB on Premium+. For bigger files use [SFTP](/using_the_panel/sftp). The login is under **Files** > **Connect** > **via SFTP** and the password is your game panel password.
+2. In the [panel](https://panel.atbphosting.com), open **Files**, then the `txData` folder, and upload the zip there. The panel sends a big file in parts and carries on if the connection drops, so there is no size limit other than your plan's disk space. You can also use [SFTP](/using_the_panel/sftp). The login is under **Files** > **Connect** > **via SFTP** and the password is your game panel password.
 3. Right-click the zip and choose **Extract**.
 4. Open the new folder and check that `server.cfg` and `resources` are directly inside it, for example `txData/MyServer.base/resources`. If there is an extra folder in between, move the files up one level.
 5. Delete the zip to free up disk.
@@ -93,7 +93,7 @@ Something failing? Most errors after a move are a load order, a capital letter o
 - How do I migrate Qbox, QBCore or ESX from Windows?
 - Do I need to upload FXServer.exe or the artifact?
 - What do I enter for Existing Server Data in txAdmin?
-- What is the upload limit? My server is bigger than 1 GB
+- What is the upload limit? My server is bigger than 1 GB, can I still upload it?
 - Why does my server.cfg still have port 30120?
 - Can I delete the FiveM folder or rar after moving?
 - Paano ilipat yung FiveM server ko galing Windows?
