@@ -94,17 +94,17 @@ Delete the plugin's `.jar` from the `plugins` folder, then restart the server. D
 
 - **Anticheat:** GrimAC is the only anticheat we recommend. It is a plugin, so it runs on Paper and other plugin servers.
 - **Vein mining:** ATBP offers **BetterTools**, which has VeinMiner, TreeFeller and timed tunnel pickaxes and shovels. Other vein miner plugins from Modrinth, Hangar or SpigotMC work too.
-- **AntiOP:** keeps its own list of the players allowed to have op, on top of the server's. It also records which command gave op and from which plugin, so you can trace a force-op.
-- **ProjectMace:** limits maces on your server.
+- **AntiOP:** free for ATBP clients in our Discord ([ATBP Free Plugins](/plugins_and_modifications/atbp-free-plugins)). It keeps its own list of the players allowed to have op, on top of the server's. It also records which command gave op and from which plugin, so you can trace a force-op.
+- **ProjectMace:** limits maces on your server. Free for ATBP clients, like **EntityLimiter**.
 
 ### Resetting a plugin license (EntityLimiter / ATBP licensed plugins)
 
-If a licensed plugin (such as **EntityLimiter**) shows a license cap or IP/server limit error after you moved nodes, reinstalled, or switched servers, you can reset your license yourself. This includes "HWID cap reached for this license" and a 403 from the license server. Deleting the plugin on the old server does not free the license; only a reset does. Use either of these:
+If a licensed plugin (such as **EntityLimiter**) says `HWID cap reached for this license.` or `IP cap reached for this license.` after you moved nodes, reinstalled, or switched servers, the license is still tied to the old server. Deleting the plugin there does not free it; a reset does. Use either of these:
 
-- **Web portal:** open https://licenses.srvl.dev and reset your license key there.
-- **Discord command:** run `/resetdata license_key:xxx_xxx_xxx_xxx` in our Discord (replace `xxx_xxx_xxx_xxx` with your own license key).
+- **Web portal:** sign in at https://licenses.srvl.dev with Discord and reset your license there.
+- **Discord command:** run `/resetdata license_key:YOUR_KEY` in our Discord.
 
-After resetting, restart your server so the plugin binds to your current server.
+Then restart your server so the plugin binds to it. Only the Discord account that owns the license can reset it, once every 30 minutes. A reset does not fix `License not found or invalid for this product.`: that means a wrong key, another plugin's key, or a license that was revoked or ended. More on the free plugins, their keys and errors: [ATBP Free Plugins](/plugins_and_modifications/atbp-free-plugins).
 
 <details>
 <summary>Questions this page answers</summary>

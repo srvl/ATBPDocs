@@ -1,0 +1,77 @@
+---
+title: "ATBP Free Plugins"
+description: "The free Paper plugins ATBP clients get in our Discord (AntiOP, EntityLimiter, ProjectMace): how to get one, add its license key, update it and reset its license."
+---
+
+import { Callout } from 'nextra/components'
+
+ATBP clients get these plugins for free in the **#free-stuff** channel of our [Discord](https://discord.atbphosting.com):
+
+| Plugin | What it does |
+|---|---|
+| **AntiOP** | Stops unauthorised op. It keeps its own list of players allowed to have op, removes operator-level permissions from everyone else, blocks `op`, `deop` and permission-plugin commands for them, and can alert a Discord webhook. |
+| **EntityLimiter** | Limits entities per chunk, finds redstone lag machines (notify, slow down or disable them), stacks dropped items and clears extra entities. |
+| **ProjectMace** | Limits how many maces your server can have. |
+
+AntiOP and EntityLimiter run on **Paper** and its forks, and on **Folia**. They are plugins, so they do not run on Fabric, Forge or vanilla servers.
+
+## Getting a plugin
+
+1. In our Discord, open **#free-stuff** and press the plugin's **Download** button.
+2. The bot sends you the plugin file and your license key in a **direct message**, so allow DMs from server members. You can also run `/claimfree` and pick the plugin to get your key.
+3. Each Discord account gets one license per plugin. Asking again shows the license you already have.
+
+The license belongs to the Discord account that claimed it. Keep the key to yourself: anyone with it can use your license.
+
+## Installing it
+
+1. Upload the `.jar` to your server's `plugins` folder and restart the server once, so the plugin creates its `config.yml`.
+2. Open `plugins/<PluginName>/config.yml`, paste your license key into the license key line and save. In EntityLimiter the line is `license-key:`; in AntiOP it is `key:` under `license:`.
+3. Restart the server.
+
+Without a valid key the plugin stays disabled. If EntityLimiter shows as disabled, check that the key is in its `config.yml` and restart.
+
+## Commands
+
+- **AntiOP:** `/antiop reload`, `/antiop update`. Permission `antiop.admin` (op by default). Add the players who may have op to `allowed-users` in its config.
+- **EntityLimiter:** `/entitylimit` or `/el`, for example `/el status`, `/el set <entity> <limit>`, `/el scan`, `/el cull`, `/el rscan` (redstone scan), `/el gui` and `/el reload`. Permission `entitylimiter.admin` (op by default).
+
+## Updating
+
+The plugins tell you in the console and in game when a new version is out. Run the plugin's `update` command (`/antiop update`, `/el update`) to download it; it is used after the next restart. Setting `auto-update: true` in the config does this by itself. You can also replace the `.jar` in `plugins` and restart: your config and data are kept.
+
+## License errors and resets
+
+| The plugin says | What to do |
+|---|---|
+| `HWID cap reached for this license.` or `IP cap reached for this license.` | The license is still tied to another server (deleting the plugin there does not free it). Reset it, then restart your server. |
+| `License not found or invalid for this product.` | The key is wrong, belongs to another plugin, or the license was revoked or ended. A reset does not help: check the key, or open a ticket. |
+| `License has expired.` | Claim it again in #free-stuff, or open a ticket. |
+
+To reset a license, use either:
+
+- **Web portal:** sign in at https://licenses.srvl.dev with Discord and reset the license there.
+- **Discord:** run `/resetdata license_key:YOUR_KEY` in our Discord.
+
+<Callout type="info">
+Only the Discord account that owns the license can reset it, and a license can be reset once every 30 minutes. A reset frees every server the license was tied to, so the next server to start the plugin takes it.
+</Callout>
+
+<details>
+<summary>Questions this page answers</summary>
+
+- What free plugins does ATBP give?
+- Where do I get the free plugins? / Saan makukuha ang free plugins?
+- How do I get a license key for EntityLimiter, AntiOP or ProjectMace?
+- Where do I put the EntityLimiter license key?
+- Why is EntityLimiter disabled?
+- HWID cap reached for this license
+- IP cap reached for this license
+- License not found or invalid for this product
+- How do I reset my plugin license?
+- Can I reset my license again right away?
+- How do I update EntityLimiter or AntiOP?
+- What are the EntityLimiter commands?
+- Do the free plugins work on Fabric or Forge?
+
+</details>
