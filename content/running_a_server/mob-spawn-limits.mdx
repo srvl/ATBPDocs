@@ -33,7 +33,7 @@ Check these in order. Game rule names are given for Java 1.21.11 and newer, with
 2. **Mob spawning game rule**: run `gamerule spawn_mobs` (older: `doMobSpawning`). If it says `false`, run `gamerule spawn_mobs true`.
 3. **Monster spawning**: on 1.21.11 and newer run `gamerule spawn_monsters` (1.21.9 and 1.21.10: `spawnMonsters`). On older versions check `spawn-monsters=true` in `server.properties`.
 4. **Spawn limits set to 0**: check `spawn-limits` in `bukkit.yml` (above) and the spawn settings in `config/paper-world-defaults.yml` and each world's `paper-world.yml`.
-5. **A plugin blocks them**: plugins that limit or clear entities, or protection plugins (for example a WorldGuard region with the `mob-spawning` flag denied), stop spawns. Check their configs, or take them out one at a time to find the one.
+5. **A plugin blocks them**: plugins that limit or clear entities, or protection plugins (for example a WorldGuard region with the `mob-spawning` flag denied), stop spawns. Check their configs, or take them out one at a time to find the one. Unstable Terrain, for example, has its own `mobSpawning` setting: run `unstableterrain settings mobSpawning true` in the **Console**. If that is not accepted, set `mobSpawning=true` in `unstableterrain-gameplay.properties` in `plugins/UnstableTerrain/` and in `config/`, then restart, or remove the plugin if you don't need it.
 6. **Where you are looking**: monsters only spawn in the dark and at least 24 blocks from a player, and only in loaded chunks near players. A well-lit or busy area has few monsters even when everything is set right.
 
 Edit files with the server stopped, then start it again.
