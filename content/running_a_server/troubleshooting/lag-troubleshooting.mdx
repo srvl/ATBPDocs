@@ -41,6 +41,8 @@ The panel's RAM graph often looks full. That is normal: Java reserves memory up 
 
 Plans have a set amount of CPU, and you can use all of it. If the panel's CPU maximum suddenly shows half of your plan, see [CPU limit dropped to half](/running_a_server/troubleshooting/cpu-limit-halved). A server that keeps running at its CPU limit will lag at busy times however it is tuned; the Spark report shows this, and staff can tell you if a bigger plan would help.
 
+**Lag on Paper while CPU stays well under your limit?** Paper runs the world on one main thread, so with many players that one thread is full (Spark shows tick times over 50 ms) while the rest of your plan's CPU sits unused. Switch to **Leaf**: it is a Paper fork that keeps your plugins and moves work such as mob pathfinding off the main thread, so it uses the extra CPU. Make a backup, stop the server, pick Leaf and your exact version under **Software**, then start it. See [Server software](/running_a_server/server-software-overview).
+
 ## Bedrock servers
 
 Spark is a Java plugin, so it does not run on Vanilla Bedrock. Endstone has [its own Spark build](/running_a_server/spark). When everyone on a Bedrock server freezes or rubber-bands at once, check these three things first:
