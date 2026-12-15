@@ -141,7 +141,7 @@ Use the menu on the backup and choose **Lock** (or **Unlock** to undo it).
 
 ## A backup is stuck on "creating backup"
 
-Backups of big servers take a while, because every file is copied and compressed. There is no button to cancel a backup while it runs. While you wait:
+Backups of big servers take a while, because every file is copied and compressed. Backups on a node take turns, so a new backup can wait at 0% while another one runs; the box at the top of the **Backups** tab says **Queued** and how many are ahead. A backup that is still queued can be stopped: press **Cancel** on its row in that box. It never runs, and your list then shows it as failed; delete it to free its slot. Automatic backups can't be cancelled. A backup that is already running can't be stopped. While you wait:
 
 - Check **Schedules** for a backup task that runs often. A schedule that starts a new backup every few minutes keeps one running all the time.
 - Don't press restore or start another backup on top of it.
@@ -169,7 +169,7 @@ If you no longer need a backup, use the menu on it and choose **Delete**. This f
 
 Press **Delete** once. Deletes are queued on the node, so on a large backup or a busy node the page can show `Request failed with status code 504` while the delete still goes ahead. Do not press **Delete** again; pressing it repeatedly only adds to the queue. Wait a few minutes and refresh the page. If the backup is still listed after that, open a ticket and we remove it for you.
 
-A backup that is still waiting in the queue (0%) cannot be cancelled, and deleting it does not stop it: it runs when its turn comes. If you don't want it, delete it once it has finished.
+A backup that hasn't finished can't be deleted yet. If it is still waiting in the queue (0%), press **Cancel** on it in the box at the top of the **Backups** tab instead; see [a backup is stuck](#a-backup-is-stuck-on-creating-backup). A backup that is already running can't be stopped, so delete it once it has finished.
 
 <Callout type="warning">
 
