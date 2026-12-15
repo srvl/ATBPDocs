@@ -62,10 +62,9 @@ To change it, open the [Bedrock Addons page](/games/minecraft-bedrock/bedrock-ad
 - also clear common mob drops (rotten flesh, bone, string, arrows, spider eyes);
 - change the minimum age and the pile size;
 - turn the farm warnings off;
-- change how often it counts;
-- change how often it writes its report to the console (every 30 to 600 seconds).
+- change how often it counts.
 
-To stop its console report lines completely, turn **Enabled** off: it then stops clearing and warning too. Turning off drop clearing also stops its chat messages about clearing.
+It doesn't fill your console: it writes its report line only when an operator asks for one with `/scriptevent atbp:guard status`. Turning off drop clearing also stops its chat messages about clearing.
 
 Restart the server after changing a setting.
 
@@ -73,6 +72,7 @@ Operators can also use these in-game commands:
 
 | Command | What it does |
 |---|---|
+| `/scriptevent atbp:guard status` | Count now and write one report line (TPS, entity counts, biggest piles) |
 | `/scriptevent atbp:guard clear-now` | Clear the piles now, without the 10-minute wait or the chat warning |
 | `/scriptevent atbp:guard pause 60` | No clearing for 60 minutes |
 | `/scriptevent atbp:guard allow add <item>` | Let one more item type be cleared in your world |
