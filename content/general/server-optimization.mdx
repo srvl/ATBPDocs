@@ -33,9 +33,10 @@ These are the values we recommend for a lagging Paper, Purpur or Leaf server. Yo
 | `spigot.yml` | `mob-spawn-range` | `3` | `8` | Spawns mobs within the ticked area, so none are wasted outside it. |
 | `spigot.yml` | `entity-activation-range` animals / monsters / villagers / misc | `12` / `24` / `24` / `8` | `32` / `32` / `32` / `16` | Mobs further away than this tick less often. |
 | `spigot.yml` | `tick-inactive-villagers` | `false` | `true` | Villagers away from players stop working. |
-| `spigot.yml` | `entity-tracking-range` players / animals / monsters | `72` | `128` / `96` / `96` | How far away other entities are sent to players. |
+| `spigot.yml` | `entity-tracking-range` players / animals / monsters / misc | `64` / `64` / `64` / `32` | `128` / `96` / `96` / `96` | How far away other entities are sent to players. |
+| `spigot.yml` | `nerf-spawner-mobs` | `true` | `false` | Mobs from spawners have no AI. Water still pushes them, so spawner farms keep working. |
 | `spigot.yml` | `merge-radius` item / exp | `2.5` / `3.5` | `0.5` / off | Dropped items and experience orbs merge into fewer entities. |
-| `paper-world-defaults.yml` | `despawn-ranges` soft / hard (all mob kinds) | `30` / `72` | `32` / `128` | Far-away mobs despawn sooner. |
+| `paper-world-defaults.yml` | `despawn-ranges` soft / hard (all mob kinds) | `30` / `56` | `32` / `128` | Far-away mobs despawn sooner. 56 is simulation distance 3 × 16 + 8. |
 | `paper-world-defaults.yml` | `entity-per-chunk-save-limit` | arrows and experience orbs `16`, snowballs, fireballs and ender pearls `8` | no limit | Stops projectile piles from being saved and loaded again. |
 | `paper-world-defaults.yml` | `non-player-arrow-despawn-rate` / `creative-arrow-despawn-rate` | `10` ticks | vanilla | Removes arrows that can't be picked up. |
 | `paper-world-defaults.yml` | `max-entity-collisions` | `4` | `8` | Cheaper mob cramming in farms. |
@@ -44,10 +45,12 @@ These are the values we recommend for a lagging Paper, Purpur or Leaf server. Yo
 | `paper-world-defaults.yml` | `hopper.ignore-occluding-blocks` | `true` | `false` | Hoppers skip containers covered by a full block. |
 | `paper-world-defaults.yml` | `max-auto-save-chunks-per-tick` | `8` | `24` | Spreads autosave over more ticks, so fewer lag spikes. |
 | `paper-world-defaults.yml` | `prevent-moving-into-unloaded-chunks` | `true` | `false` | Fast players (elytra) can't force chunks to load on the main thread. |
+| `paper-world-defaults.yml` | `tick-rates` villager sensors and behaviors, `mob-spawner`, `grass-spread` | `40` to `120`, `2`, `4` | `1` (every tick) | Villagers look for beds and job sites less often; spawners and grass checked less often. |
+| `paper-world-defaults.yml` | `nerf-pigmen-from-nether-portals` | `true` | `false` | Zombified piglins from portals have no AI. Portal-based gold farms give less. |
 | `paper-world-defaults.yml` | `treasure-maps.enabled` | `false` | `true` | Treasure and explorer maps no longer search for structures, which can freeze a server. Those maps then don't point anywhere. |
-| `leaf-global.yml` (Leaf only) | async pathfinding, async player data saving, biome cache, faster random | on | off | Moves work off the main thread or makes it cheaper. |
+| `leaf-global.yml` (Leaf only) | async pathfinding, DAB (far mobs think less often), biome cache, faster random, sleeping hoppers and other block entities, fewer entity packets, mob spawn throttling | on | off | Moves work off the main thread or skips work that changes nothing. Leaf's experimental options and async player data saving stay off. |
 
-A few of these change gameplay a little: fewer mobs and bats, items merge from further away, redstone dust uses a different engine, and treasure maps are off. Change any value back if your server needs it.
+A few of these change gameplay a little: fewer mobs and bats, items merge from further away, spawner and portal mobs have no AI, redstone dust uses a different engine, and treasure maps are off. On Leaf, if you raise `hopper-amount` in `spigot.yml`, also set `sleeping-block-entity: false` in `config/leaf-global.yml`, or hoppers keep moving one item at a time. Change any value back if your server needs it.
 
 <details>
 <summary>Questions this page answers</summary>
