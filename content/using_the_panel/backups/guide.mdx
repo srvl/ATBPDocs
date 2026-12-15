@@ -141,7 +141,7 @@ Use the menu on the backup and choose **Lock** (or **Unlock** to undo it).
 
 ## A backup is stuck on "creating backup"
 
-Backups of big servers take a while, because every file is copied and compressed. Backups on a node take turns, so a new backup can wait at 0% while another one runs; the box at the top of the **Backups** tab says **Queued** and how many are ahead. A backup that is still queued can be stopped: press **Cancel** on its row in that box. It never runs, and your list then shows it as failed; delete it to free its slot. A backup that is already running can't be stopped. While you wait:
+Backups of big servers take a while, because every file is copied and compressed. Backups on a node take turns, so a new backup can wait at 0% while another one runs; the box at the top of the **Backups** tab says **Queued** and how many are ahead. A backup that is still queued can be stopped: press **Cancel** on its row in that box. It never runs, and your list then shows it as failed; delete it to free its slot. Automatic backups can't be cancelled. A backup that is already running can't be stopped. While you wait:
 
 - Check **Schedules** for a backup task that runs often. A schedule that starts a new backup every few minutes keeps one running all the time.
 - Don't press restore or start another backup on top of it.
