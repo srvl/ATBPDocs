@@ -169,6 +169,8 @@ If you no longer need a backup, use the menu on it and choose **Delete**. This f
 
 Press **Delete** once. Deletes are queued on the node, so on a large backup or a busy node the page can show `Request failed with status code 504` while the delete still goes ahead. Do not press **Delete** again; pressing it repeatedly only adds to the queue. Wait a few minutes and refresh the page. If the backup is still listed after that, open a ticket and we remove it for you.
 
+A backup that is still waiting in the queue (0%) cannot be cancelled, and deleting it does not stop it: it runs when its turn comes. If you don't want it, delete it once it has finished.
+
 <Callout type="warning">
 
 Deleting is irreversible. Deleted backups cannot be recovered. Backups are also deleted when a server is deleted, for example 3 days after an unpaid due date. Only the saved backup taken at suspension stays downloadable from billing for 30 days; see [suspensions and terminations](/billing/suspensions_and_terminations).
