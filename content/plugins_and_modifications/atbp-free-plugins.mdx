@@ -1,19 +1,20 @@
 ---
 title: "ATBP Free Plugins"
-description: "The free Paper plugins ATBP clients get in our Discord (AntiOP, EntityLimiter, ProjectMace): how to get one, add its license key, update it and reset its license."
+description: "The free Paper plugins ATBP clients get in our Discord (AntiOP, EntityLimiter, ProjectMace, BetterTools): how to get one, add its license key, update it and reset its license. Also SightLine, which is paid."
 ---
 
 import { Callout } from 'nextra/components'
 
-ATBP clients get these plugins for free in the **#free-stuff** channel of our [Discord](https://discord.atbphosting.com):
+ATBP clients get these plugins for free in the **#free-stuff** channel of our [Discord](https://discord.atbphosting.com). You need the **Client** role there: link your billing account with `/billing link` in our Discord while you have an active service, and you get it.
 
 | Plugin | What it does |
 |---|---|
 | **AntiOP** | Stops unauthorised op. It keeps its own list of players allowed to have op, removes operator-level permissions from everyone else, blocks `op`, `deop` and permission-plugin commands for them, and can alert a Discord webhook. |
 | **EntityLimiter** | Limits entities per chunk, finds redstone lag machines (notify, slow down or disable them), stacks dropped items and clears extra entities. |
 | **ProjectMace** | Limits how many maces your server can have. |
+| **BetterTools** | Timed or permanent tunnel pickaxes and shovels (3x3 up to 31x31), TreeFeller and VeinMiner, with an in-game shop players pay with credits. |
 
-AntiOP and EntityLimiter run on **Paper** and its forks, and on **Folia**. They are plugins, so they do not run on Fabric, Forge or vanilla servers.
+AntiOP, EntityLimiter and BetterTools run on **Paper** and its forks, and on **Folia**. They are plugins, so they do not run on Fabric, Forge or vanilla servers.
 
 ## Getting a plugin
 
@@ -26,7 +27,7 @@ The license belongs to the Discord account that claimed it. Keep the key to your
 ## Installing it
 
 1. Upload the `.jar` to your server's `plugins` folder and restart the server once, so the plugin creates its `config.yml`.
-2. Open `plugins/<PluginName>/config.yml`, paste your license key into the license key line and save. In EntityLimiter the line is `license-key:`; in AntiOP it is `key:` under `license:`.
+2. Open `plugins/<PluginName>/config.yml`, paste your license key into the license key line and save. In EntityLimiter the line is `license-key:`; in AntiOP and BetterTools it is `key:` under `license:`.
 3. Restart the server.
 
 Without a valid key the plugin stays disabled. If EntityLimiter shows as disabled, check that the key is in its `config.yml` and restart.
@@ -34,11 +35,12 @@ Without a valid key the plugin stays disabled. If EntityLimiter shows as disable
 ## Commands
 
 - **AntiOP:** `/antiop reload`, `/antiop update`. Permission `antiop.admin` (op by default). Add the players who may have op to `allowed-users` in its config.
+- **BetterTools:** `/bt` opens the tools menu for players (`/bt time` shows time left). Admins use `/bta`: `give`, `credits`, `reload`, and `/bta license reload` to check the license again without a restart. Permissions `bettertools.use` and `bettertools.shop` (everyone) and `bettertools.admin` (op). Prices, sizes and pay-per-use are in its `config.yml`; texts are in `messages.yml`.
 - **EntityLimiter:** `/entitylimit` or `/el`, for example `/el status`, `/el set <entity> <limit>`, `/el scan`, `/el cull`, `/el rscan` (redstone scan), `/el gui` and `/el reload`. Permission `entitylimiter.admin` (op by default).
 
 ## Updating
 
-The plugins tell you in the console and in game when a new version is out. Run the plugin's `update` command (`/antiop update`, `/el update`) to download it; it is used after the next restart. Setting `auto-update: true` in the config does this by itself. You can also replace the `.jar` in `plugins` and restart: your config and data are kept.
+The plugins tell you in the console and in game when a new version is out. Run the plugin's `update` command (`/antiop update`, `/el update`, `/bta license update`) to download it; it is used after the next restart. Setting `auto-update: true` in the config does this by itself. You can also replace the `.jar` in `plugins` and restart: your config and data are kept.
 
 ## License errors and resets
 
@@ -46,6 +48,7 @@ The plugins tell you in the console and in game when a new version is out. Run t
 |---|---|
 | `HWID cap reached for this license.` or `IP cap reached for this license.` | The license is still tied to another server (deleting the plugin there does not free it). Reset it, then restart your server. |
 | `License not found or invalid for this product.` | The key is wrong, belongs to another plugin, or the license was revoked or ended. A reset does not help: check the key, or open a ticket. |
+| BetterTools: `License validation failed (invalid key or HWID cap reached).` or `License rejected by the server`, and players see "Tools are currently unavailable" | Check the key in its config. If it is right, reset the license, then run `/bta license reload`. |
 | `License has expired.` | Claim it again in #free-stuff, or open a ticket. |
 
 To reset a license, use one of these:
@@ -58,10 +61,22 @@ To reset a license, use one of these:
 Only the Discord account that owns the license can reset it, and a license can be reset once every 30 minutes. A reset frees every server the license was tied to, so the next server to start the plugin takes it.
 </Callout>
 
+## SightLine (paid)
+
+**SightLine** is not free. It is a paid plugin from srvl Labs, sold on BuiltByBit. It hides what a player cannot see from their position: caves, bases, ores, chests, mobs and other players behind walls. That stops freecam, ESP and x-ray from showing them.
+
+- Runs on Paper or Folia 1.21.4 and newer, and needs the **PacketEvents** plugin installed too. Geyser/Floodgate and NPC plugins (Citizens, FancyNpcs, ZNPCsPlus) work with it.
+- Its license key goes in `license-key:` in `plugins/SightLine/config.yml`. License errors and resets work the same as above.
+- Commands: `/sightline` or `/sl` (`reload`, `stats`, `test`, `update`, `world add` and `world remove`). It covers the Overworld, Nether and End by default; hiding other players is off until you turn on `players.enabled`. Permissions: `sightline.admin` (op), `sightline.bypass`, `sightline.alerts`.
+
 <details>
 <summary>Questions this page answers</summary>
 
 - What free plugins does ATBP give?
+- Is BetterTools free?
+- I can't see #free-stuff / which role do I need for the free plugins?
+- Is SightLine free? / What is SightLine?
+- BetterTools says tools are currently unavailable
 - Where do I get the free plugins? / Saan makukuha ang free plugins?
 - How do I get a license key for EntityLimiter, AntiOP or ProjectMace?
 - Where do I put the EntityLimiter license key?
