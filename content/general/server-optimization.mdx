@@ -6,18 +6,48 @@ description: "Free help from ATBP staff to fix lag and tune your server settings
 - Optimisation help is **free** for all customers. There is no paid optimisation. Open a **Server Optimization** ticket and we look at your Spark report, tell you what is lagging and which settings to change.
 - Optimisation help and the Auto Optimizer are for **Minecraft** servers. On FiveM and other games you optimise your own scripts and resources; on FiveM, txAdmin's resource monitor shows which ones use the most.
 - Start with the **Auto Optimizer**: on the **Startup** page, turn on **Enable Auto Optimization**. It puts our tuned Paper, Purpur or Leaf config files on your server when the server is installed or reinstalled, so after turning it on, press **Reinstall Server** in **Settings**; make a backup first.
-- A reinstall with Auto Optimizer on keeps your `server.properties`: world name, seed, MOTD, whitelist, online mode and RCON stay as they are. It only sets view distance to 8, simulation distance to 4, `sync-chunk-writes=false` (to keep chunk saves off the main thread and reduce server load) and a few other performance values. A new server gets our full tuned file.
+- A reinstall with Auto Optimizer on keeps your `server.properties`: world name, seed, MOTD, whitelist, online mode and RCON stay as they are. It only sets view distance to 6, simulation distance to 3, `sync-chunk-writes=false` (to keep chunk saves off the main thread and reduce server load) and a few other performance values. A new server gets our full tuned file.
 
   ![Game panel Startup tab, Variables: the Enable Auto Optimization switch](/screenshots/panel-startup-auto-optimization.webp)
 
 - Each Minecraft version uses its own config set. A version without one (for example 1.21.10) gets the nearest older set of the same line. Older versions with no set at all, such as 1.21.1, install without it and the install summary says "Not available".
 - For lag, open a Hosting Support ticket with a Spark report: run `/spark profiler start --timeout 120`, then share the link. For lag spikes use `/spark profiler start --only-ticks-over 100 --timeout 120`.
-- Common fixes: lower view distance to 6 to 8, keep `sync-chunk-writes=false` in `server.properties` to reduce server load, limit mob farms and entities, update plugins to versions made for your Minecraft version, and pre-generate your world with Chunky. Chunky pauses by itself during peak hours (evenings Philippine time, from the afternoon on weekends) and continues after, so you can start it any time. See [Chunky](/plugins_and_modifications/multiplatform/chunky-multi#automatic-pause-during-peak-hours).
+- Common fixes: set `simulation-distance=3` and `view-distance=6` in `server.properties` (the biggest single change, see [the values we use](#the-values-the-auto-optimizer-uses)), keep `sync-chunk-writes=false` in `server.properties` to reduce server load, limit mob farms and entities, update plugins to versions made for your Minecraft version, and pre-generate your world with Chunky. Chunky pauses by itself during peak hours (evenings Philippine time, from the afternoon on weekends) and continues after, so you can start it any time. See [Chunky](/plugins_and_modifications/multiplatform/chunky-multi#automatic-pause-during-peak-hours).
 - Bedrock servers: Spark does not run on Vanilla Bedrock, so start with the [Bedrock lag checks](/running_a_server/troubleshooting/lag-troubleshooting#bedrock-servers): `gamerule randomtickspeed 1`, a lower `view-distance` and fewer farms. The panel's [Performance page](/games/minecraft-bedrock/performance) measures the server's speed and counts its entities and dropped items.
 - We do not add temporary CPU or RAM to a server for an event or because it lags: optimise it, or [upgrade](/billing/upgrades-and-downgrades). The one exception is pre-generating your world with Chunky: start Chunky, then ask in a ticket with your panel link.
 - MSPT under 50 is healthy. If you lag with only a few players, take the Spark report while the lag is happening and players are online.
 - Staff will tell you what the Spark report shows. Fixing third-party plugins or custom code is best effort.
 - Once we have optimised or cleaned your server, the 3-day full refund no longer applies. See the [refund policy](/billing/refund-policy).
+
+## The values the Auto Optimizer uses
+
+These are the values we recommend for a lagging Paper, Purpur or Leaf server. You can set them by hand on a server that has the Auto Optimizer off, or on a Fabric, Forge or NeoForge server for the `server.properties` part. Restart after changing them. The exact set differs a little between Minecraft versions.
+
+| File | Setting | Our value | Default | What it does |
+|---|---|---|---|---|
+| `server.properties` | `simulation-distance` | `3` | `10` | How many chunks around each player are ticked (mobs, crops, redstone, furnaces). The biggest single change. |
+| `server.properties` | `view-distance` | `6` | `10` | How many chunks players see. Less to load, save and send. |
+| `server.properties` | `sync-chunk-writes` | `false` | `true` | Saves chunks off the main thread. |
+| `bukkit.yml` | `spawn-limits.monsters` / `animals` / `ambient` | `35` / `5` / `1` | `70` / `10` / `15` | Fewer natural mobs per player. Bats practically never spawn. |
+| `bukkit.yml` | `ticks-per.monster-spawns` | `2` | `1` | Tries to spawn monsters every other tick. |
+| `spigot.yml` | `mob-spawn-range` | `3` | `8` | Spawns mobs within the ticked area, so none are wasted outside it. |
+| `spigot.yml` | `entity-activation-range` animals / monsters / villagers / misc | `12` / `24` / `24` / `8` | `32` / `32` / `32` / `16` | Mobs further away than this tick less often. |
+| `spigot.yml` | `tick-inactive-villagers` | `false` | `true` | Villagers away from players stop working. |
+| `spigot.yml` | `entity-tracking-range` players / animals / monsters | `72` | `128` / `96` / `96` | How far away other entities are sent to players. |
+| `spigot.yml` | `merge-radius` item / exp | `2.5` / `3.5` | `0.5` / off | Dropped items and experience orbs merge into fewer entities. |
+| `paper-world-defaults.yml` | `despawn-ranges` soft / hard (all mob kinds) | `30` / `72` | `32` / `128` | Far-away mobs despawn sooner. |
+| `paper-world-defaults.yml` | `entity-per-chunk-save-limit` | arrows and experience orbs `16`, snowballs, fireballs and ender pearls `8` | no limit | Stops projectile piles from being saved and loaded again. |
+| `paper-world-defaults.yml` | `non-player-arrow-despawn-rate` / `creative-arrow-despawn-rate` | `10` ticks | vanilla | Removes arrows that can't be picked up. |
+| `paper-world-defaults.yml` | `max-entity-collisions` | `4` | `8` | Cheaper mob cramming in farms. |
+| `paper-world-defaults.yml` | `redstone-implementation` | `ALTERNATE_CURRENT` | `VANILLA` | Much faster redstone dust. A few redstone timings can differ. |
+| `paper-world-defaults.yml` | `optimize-explosions` | `true` | `false` | Faster TNT and creeper explosions. |
+| `paper-world-defaults.yml` | `hopper.ignore-occluding-blocks` | `true` | `false` | Hoppers skip containers covered by a full block. |
+| `paper-world-defaults.yml` | `max-auto-save-chunks-per-tick` | `8` | `24` | Spreads autosave over more ticks, so fewer lag spikes. |
+| `paper-world-defaults.yml` | `prevent-moving-into-unloaded-chunks` | `true` | `false` | Fast players (elytra) can't force chunks to load on the main thread. |
+| `paper-world-defaults.yml` | `treasure-maps.enabled` | `false` | `true` | Treasure and explorer maps no longer search for structures, which can freeze a server. Those maps then don't point anywhere. |
+| `leaf-global.yml` (Leaf only) | async pathfinding, async player data saving, biome cache, faster random | on | off | Moves work off the main thread or makes it cheaper. |
+
+A few of these change gameplay a little: fewer mobs and bats, items merge from further away, redstone dust uses a different engine, and treasure maps are off. Change any value back if your server needs it.
 
 <details>
 <summary>Questions this page answers</summary>
@@ -34,6 +64,9 @@ description: "Free help from ATBP staff to fix lag and tune your server settings
 - Lag ang Bedrock server ko
 - How do I take a spark report?
 - Why does my view distance keep resetting?
+- What view and simulation distance should I use?
+- What does the Auto Optimizer change?
+- What spawn limits do you recommend?
 - Where do I turn on the Auto Optimizer?
 - Does the Auto Optimizer run on every start?
 - Why did my MOTD reset after a reinstall?

@@ -11,7 +11,7 @@ High memory use alone is normal. Java keeps memory it may reuse. Read [Understan
 
 ## Fixes
 
-1. **Reduce load.** Lower `view-distance` and `simulation-distance`, see [Common server.properties Settings](/running_a_server/common-server-properties). Cut mob limits, see [Mob Spawn Limits](/running_a_server/mob-spawn-limits).
+1. **Reduce load.** Set `view-distance=6` and `simulation-distance=3`, see [Common server.properties Settings](/running_a_server/common-server-properties). Cut mob limits, see [Mob Spawn Limits](/running_a_server/mob-spawn-limits).
 2. **Find the heavy part.** Use [Spark](/running_a_server/spark) to see what uses memory. Remove or update any heavy plugin or mod.
 3. **Watch for leaks.** If memory slowly climbs until a crash, a plugin or mod may be leaking. Remove recent additions to find it, see [Binary Search](/running_a_server/binarysearch).
 4. **Check startup settings.** If your Startup page has a memory setting, leave some room for the system, roughly 85 to 95 percent of your plan's RAM.
