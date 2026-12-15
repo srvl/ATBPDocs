@@ -55,14 +55,17 @@ Entity Guard is a small ATBP behaviour pack that keeps entity load in check on i
 - **Never kills mobs.** It warns operators when one area has very many villagers, animals of one kind, chest or hopper minecarts, or armour stands, so you can spread them out.
 - **Works a little at a time.** It counts entities in small slices spread over many ticks, so it doesn't become the lag itself.
 
-To change it, open the [Bedrock Addons page](/games/minecraft-bedrock/bedrock-addons), find **ATBP Entity Guard** and open its settings. You can:
+To change it, open the [Bedrock Addons page](/games/minecraft-bedrock/bedrock-addons), find **ATBP Entity Guard** under **Installed** and press the **gear** on it to open its pack settings. You can:
 
 - turn it off;
 - turn drop clearing off;
 - also clear common mob drops (rotten flesh, bone, string, arrows, spider eyes);
 - change the minimum age and the pile size;
 - turn the farm warnings off;
-- change how often it counts.
+- change how often it counts;
+- change how often it writes its report to the console (every 30 to 600 seconds).
+
+To stop its console report lines completely, turn **Enabled** off: it then stops clearing and warning too. Turning off drop clearing also stops its chat messages about clearing.
 
 Restart the server after changing a setting.
 
@@ -140,3 +143,13 @@ On a capture you made yourself, the ticks per second are an estimate from the ti
 - Lower `view-distance` and `tick-distance` in `server.properties` if the capture shows many loaded or ticking chunks. If your **Startup** page has a **View distance** setting, change view distance there instead.
 - If **Entities** shows thousands of one item or mob, clear the pile or slow down the farm that makes it, then count again.
 - Open a ticket with the file name if you want us to look at it with you.
+
+<details>
+<summary>Questions this page answers</summary>
+
+- Can I turn off the ATBP Entity Guard logs or console messages?
+- How do I change or turn off ATBP Entity Guard?
+- Where are Entity Guard's settings?
+- Why is my Bedrock server lagging?
+
+</details>
