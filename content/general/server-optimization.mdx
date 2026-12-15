@@ -8,6 +8,7 @@ description: "Free help from ATBP staff to fix lag and tune your server settings
 - Start with the **Auto Optimizer**: on the **Startup** page, turn on **Enable Auto Optimization**. It puts our tuned Paper, Purpur or Leaf config files on your server when the server is installed or reinstalled, so after turning it on, press **Reinstall Server** in **Settings**; make a backup first.
 - A reinstall with Auto Optimizer on keeps your `server.properties`: world name, seed, MOTD, whitelist, online mode and RCON stay as they are. It only sets view distance to 6, simulation distance to 3, `sync-chunk-writes=false` (to keep chunk saves off the main thread and reduce server load) and a few other performance values. A new server gets our full tuned file.
 - **Modded servers** (Fabric, Quilt, NeoForge and Forge, including modpacks) have the same **Enable Auto Optimization** switch on the **Startup** page, on by default. At install or reinstall it sets simulation distance 3 and view distance 6 and adds the performance mods **Lithium**, **FerriteCore** and **ModernFix** where a build exists for your Minecraft version. A mod is skipped when your server or pack already has it (or a port of it), or when one of your mods says it doesn't work with it. Lithium only joins NeoForge servers with fewer than 40 mods. To take the added mods out again, turn the switch off and reinstall. Your own mods stay either way.
+- We set simulation distance 3 and view distance 6 on every Java server (Paper, Purpur, Leaf and modded) that had the Auto Optimizer on and higher values, so existing servers run like new ones. Lower values were kept, and servers with the Auto Optimizer off were not touched. It takes effect at the next restart. You can raise them again on the **Properties** page, but each step up costs CPU and RAM for every online player.
 
   ![Game panel Startup tab, Variables: the Enable Auto Optimization switch](/screenshots/panel-startup-auto-optimization.webp)
 
@@ -69,6 +70,7 @@ A few of these change gameplay a little: fewer mobs and bats, items merge from f
 - How do I take a spark report?
 - Why does my view distance keep resetting?
 - What view and simulation distance should I use?
+- Why did my view distance change to 6?
 - What does the Auto Optimizer change?
 - What spawn limits do you recommend?
 - Where do I turn on the Auto Optimizer?
