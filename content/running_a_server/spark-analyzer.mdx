@@ -1,11 +1,32 @@
 ---
 title: "Spark Analyzer"
-description: "Free tool that reads a spark profile and tells you what is lagging your Minecraft server and which settings to change."
+description: "Record a spark profile in the game panel, or paste any spark link into the free website tool, and see what is lagging your Minecraft server and which settings to change."
 ---
 
-The [Spark Analyzer](https://atbphosting.com/tools/spark-analyzer/) reads a spark profile and turns it into a list of problems and fixes. It is free and works for any server, not just ones hosted with us.
+The Spark Analyzer reads a spark profile and turns it into a list of problems and fixes. There are two ways to use it:
 
-## How to use it
+- **In the game panel:** open your server, then **MC Utilities > Spark Analyzer**. It records the profile for you and reads it on the same page.
+- **On our website:** the free [Spark Analyzer](https://atbphosting.com/tools/spark-analyzer/) works for any server, not just ones hosted with us.
+
+Both use the same analyzer, so they give the same result.
+
+## In the game panel
+
+The **Spark Analyzer** page is under **MC Utilities** on Paper, Purpur and Leaf, Folia, CanvasMC and Universal Modded servers. Paper, Purpur and Leaf 1.21+ include spark; on Fabric, Forge and older versions, [install spark](/running_a_server/spark) first. Subusers need the **Console** permission to use the page.
+
+1. Start the server and wait until the lag is happening.
+2. Under **Record a profile**, pick how long to record (5 minutes is best) and what to record:
+   - **Normal**: what the server spends its ticks on. Use it for low TPS and lag spikes.
+   - **All threads**: also the network and world threads. Use it for ping spikes, Folia, and forks that tick worlds in parallel (Leaf and similar).
+   - **Memory (garbage)**: what creates garbage. Use it for lag spikes from garbage collection.
+3. Press **Start recording**. A bar counts down while spark records. Keep playing as usual so the profile sees the lag. To finish early, press **Stop and upload now**.
+4. When spark uploads the profile, the page reads it and shows the result below.
+
+To read a profile you made earlier, pick its link under **Read a profile** (the page lists the spark links in the console) and press **Analyze**. You can also paste any spark link there.
+
+If the page says the server does not have spark, install it (see [Spark](/running_a_server/spark)), restart the server and try again. Mari can also record and read a profile for you when you ask her about lag.
+
+## On the website
 
 1. While the lag is happening, run `/spark profiler start --timeout 300` in your console.
 2. Wait the 5 minutes. Spark prints a link when it stops.
@@ -17,7 +38,7 @@ Two other kinds of profile help with specific problems:
 - **Folia or Canvas.** These have no main thread: each area of the world (a region) ticks on one of the region threads. On Canvas, plain `/spark profiler start --timeout 300` already records the region threads. On Folia, use `/spark profiler start --thread * --timeout 300`.
 - **Lag spikes from garbage collection.** Use `/spark profiler start --alloc --timeout 300`. This records what creates garbage instead of what uses time.
 
-The profile is read in your browser and is not uploaded to ATBP Hosting. The page only reads spark's own data format: other files are refused, files over 200 MB are refused, and a profile that takes longer than 60 seconds to read is stopped. Nothing in a profile is ever run or shown as a link.
+The profile is read in your browser and is not uploaded to ATBP Hosting. The page only reads spark's own data format: other files are refused, files over 200 MB are refused, a download from spark that takes longer than 5 minutes is stopped, and so is a profile that takes longer than 60 seconds to read. Nothing in a profile is ever run or shown as a link.
 
 ## What it checks
 
@@ -27,7 +48,7 @@ The profile is read in your browser and is not uploaded to ATBP Hosting. The pag
 - **Plugins.** How much main thread time each plugin uses and from which part of the plugin, plugins doing file, database or network work on the main thread, plugins that are not needed on Paper or Purpur, and plugins that do the same job twice (for example two anticheats).
 - **Folia and Canvas.** How busy the region threads are, whether `threaded-regions.threads` fits your CPU (all server threads together should stay under 80% of the CPU threads), the region scheduler (Canvas recommends `AFFINITY`), and the regions with the most entities. Canvas reports the average TPS of all regions, so one laggy area can hide behind a good number; the analyzer gives you a `--region` command to profile the busiest area on its own. Spark has no tick time (MSPT) on Folia, so that number shows as a dash.
 - **Waiting.** Time the main thread spent waiting on locks, futures or chunk loads during a tick, and which plugin caused it.
-- **Java and memory.** Java version for your Minecraft version, heap size, garbage collector, [Aikar's flags](https://docs.papermc.io/paper/aikars-flags), GC pause length and frequency, full GCs and how full the heap stays after a collection.
+- **Java and memory.** Java version for your Minecraft version (below the minimum it needs is critical; older than Paper recommends is a tip), heap size, garbage collector, [Aikar's flags](https://docs.papermc.io/paper/aikars-flags), GC pause length and frequency, full GCs and how full the heap stays after a collection.
 - **Ping and network threads.** Player ping and whether it spikes. With `--thread *`, how busy each network thread is and what it spends time on: compressing, encrypting or encoding packets, or plugins that listen to packets (ProtocolLib, packetevents, ViaVersion and similar). A network thread near 100% busy delays packets for the players on it.
 - **Garbage (allocation profiles).** How much garbage the server creates per second, which plugins and which code create it, and how that lines up with GC pauses.
 - **Server settings.** `server.properties`, `bukkit.yml`, `spigot.yml`, Paper, Purpur and Pufferfish settings, Leaf (`config/leaf-global.yml`) and Gale (`config/gale-global.yml`, `config/gale-world-defaults.yml`) settings on LeafMC servers, and Canvas settings, including per-world overrides. On Leaf it also warns about experimental options that can lose data, such as async player data saving. Suggestions are shown only when your current value is on the costly side, and settings that change gameplay are marked. `online-mode` is your choice and is never suggested; if your server runs in offline mode without a proxy and has no login plugin, the analyzer suggests installing one (such as nLogin, AuthMe ReReloaded or LibreLogin) so players register and log in with a password.
@@ -36,7 +57,7 @@ The profile is read in your browser and is not uploaded to ATBP Hosting. The pag
 
 ## Reading the results
 
-Results are split into four tabs:
+Results are split into four parts. On the website they are tabs; in the game panel, pick them from the dropdown above the result:
 
 - **Summary.** One sentence on how your server is doing, its TPS, tick time and load, and the three changes that help most.
 - **Fixes.** Every change to make, one per line and grouped by file, such as "Turn on hopper.disable-move-event" or "Lower spawn-limits.monsters from 70 to 20". Lines marked **players notice** change gameplay a little; skip them if you prefer. Tap **?** on a line to see why it is suggested.
@@ -50,6 +71,6 @@ The **Copy result** button copies the whole result as text: your server's detail
 - a short snippet showing where the setting sits in the file, with the new value and the current value next to it;
 - why it helps, and whether players will notice it.
 
-For `server.properties` it gives the exact line to find and what to change it to. It also includes a short how-to: back up the files that will change into a `spark-backup` folder in your server folder, change only the listed settings, then restart and run a new profile. Paste it into a [Discord](https://discord.atbphosting.com) ticket, or follow it yourself. It never copies passwords or secrets from your settings.
+For `server.properties` it gives the exact line to find and what to change it to. It also includes a short how-to: back up the files that will change into a `spark-backup` folder in your server folder, change only the listed settings, then restart and run a new profile. Paste it into a [Discord](https://discord.atbphosting.com) ticket, or follow it yourself. It never copies passwords or secrets from your settings. In the game panel, change the settings in **Files**, then restart the server.
 
 To change the settings it suggests, see [Server Optimization](/running_a_server/optimization) and [Mob Spawn Limits](/running_a_server/mob-spawn-limits). For help with a profile, open a ticket in our [Discord](https://discord.atbphosting.com) with the spark link.
