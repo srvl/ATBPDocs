@@ -35,6 +35,8 @@ A bigger plan helps when the memory graph sits at your limit or the server crash
 
 **Server freezes without crashing.** After some updates the game files are only partly updated. Stop the server, delete the `Pal/Binaries` folder in **Files**, then press **Reinstall Server** under **Settings** and start it. Your world is in `Pal/Saved` and is not touched, but make a backup first anyway.
 
+**Console full of `sentry.io` and `HTTP/2 429` lines.** That is the game's own crash reporter. Our startup turns it off by adding `InitAutomatically=False` under `[/Script/Sentry.SentrySettings]` in `Pal/Saved/Config/LinuxServer/Engine.ini`, so the lines stop after the next restart. It doesn't change gameplay.
+
 **Stuck on "stopping".** Palworld sometimes ignores the stop signal. See [Server stuck starting, stopping or installing](/using_the_panel/stuck-server).
 
 ## Credits
