@@ -5,7 +5,8 @@ description: "Free help from ATBP staff to fix lag and tune your server settings
 
 - Optimisation help is **free** for all customers. There is no paid optimisation. Open a **Server Optimization** ticket and we look at your Spark report, tell you what is lagging and which settings to change.
 - Optimisation help and the Auto Optimizer are for **Minecraft** servers. On FiveM and other games you optimise your own scripts and resources; on FiveM, txAdmin's resource monitor shows which ones use the most.
-- Start with the **Auto Optimizer**: on the **Startup** page, turn on **Enable Auto Optimization**. It puts our tuned Paper, Purpur or Leaf config files on your server when the server is installed or reinstalled, so after turning it on, press **Reinstall Server** in **Settings**; make a backup first.
+- Start with the **Auto Optimizer**. It is on by default, so a new server gets our tuned Paper, Purpur or Leaf config files at its very first install. It is the **Enable Auto Optimization** switch on the **Startup** page. It acts when the server is installed or reinstalled, so if you turn it on later, press **Reinstall Server** in **Settings**; make a backup first.
+- New Minecraft Java servers start on **Leaf**, a Paper fork that runs Paper and Spigot plugins and moves mob spawning and mob pathfinding off the main game thread, so a server with many players keeps its TPS. Existing servers keep the software they run. You can switch between Leaf, Paper and Purpur under **Software**.
 - A reinstall with Auto Optimizer on keeps your `server.properties`: world name, seed, MOTD, whitelist, online mode and RCON stay as they are. It only sets view distance to 6, simulation distance to 3, `sync-chunk-writes=false` (to keep chunk saves off the main thread and reduce server load) and a few other performance values. A new server gets our full tuned file.
 - **Modded servers** (Fabric, Quilt, NeoForge and Forge, including modpacks) have the same **Enable Auto Optimization** switch on the **Startup** page, on by default. At install or reinstall it sets simulation distance 3 and view distance 6 and adds the performance mods **Lithium**, **FerriteCore** and **ModernFix** where a build exists for your Minecraft version. A mod is skipped when your server or pack already has it (or a port of it), or when one of your mods says it doesn't work with it. Lithium only joins NeoForge servers with fewer than 40 mods. To take the added mods out again, turn the switch off and reinstall. Your own mods stay either way.
 - We set simulation distance 3 and view distance 6 on every Java server (Paper, Purpur, Leaf and modded) that had the Auto Optimizer on and higher values, so existing servers run like new ones. Lower values were kept, and servers with the Auto Optimizer off were not touched. It takes effect at the next restart. You can raise them again on the **Properties** page, but each step up costs CPU and RAM for every online player.
@@ -30,12 +31,13 @@ These are the values we recommend for a lagging Paper, Purpur or Leaf server. Yo
 | `server.properties` | `simulation-distance` | `3` | `10` | How many chunks around each player are ticked (mobs, crops, redstone, furnaces). The biggest single change. |
 | `server.properties` | `view-distance` | `6` | `10` | How many chunks players see. Less to load, save and send. |
 | `server.properties` | `sync-chunk-writes` | `false` | `true` | Saves chunks off the main thread. |
-| `bukkit.yml` | `spawn-limits.monsters` / `animals` / `ambient` | `35` / `5` / `1` | `70` / `10` / `15` | Fewer natural mobs per player. Bats practically never spawn. |
-| `bukkit.yml` | `ticks-per.monster-spawns` | `2` | `1` | Tries to spawn monsters every other tick. |
+| `bukkit.yml` | `spawn-limits.monsters` / `animals` / `ambient` | `20` / `5` / `1` | `70` / `10` / `15` | Fewer natural mobs per player. Bats practically never spawn. Mob spawning is often the biggest share of a busy server's tick. |
+| `bukkit.yml` | `spawn-limits.water-animals` / `water-ambient` / `water-underground-creature` | `3` / `5` / `3` | `5` / `20` / `5` | Fewer squid, fish and glow squid, which can add up to hundreds of entities. |
+| `bukkit.yml` | `ticks-per.monster-spawns` | `5` | `1` | Tries to spawn monsters every 5 ticks (4 times a second). |
 | `spigot.yml` | `mob-spawn-range` | `3` | `8` | Spawns mobs within the ticked area, so none are wasted outside it. |
-| `spigot.yml` | `entity-activation-range` animals / monsters / villagers / misc | `12` / `24` / `24` / `8` | `32` / `32` / `32` / `16` | Mobs further away than this tick less often. |
+| `spigot.yml` | `entity-activation-range` animals / monsters / villagers / misc / raiders | `12` / `16` / `16` / `8` / `32` | `32` / `32` / `32` / `16` / `64` | Mobs further away than this tick less often. |
 | `spigot.yml` | `tick-inactive-villagers` | `false` | `true` | Villagers away from players stop working. |
-| `spigot.yml` | `entity-tracking-range` players / animals / monsters / misc | `64` / `64` / `64` / `32` | `128` / `96` / `96` / `96` | How far away other entities are sent to players. |
+| `spigot.yml` | `entity-tracking-range` players / animals / monsters / misc / display | `64` / `48` / `48` / `32` / `64` | `128` / `96` / `96` / `96` / `128` | How far away other entities are sent to players. Players stay at 64 for PvP. |
 | `spigot.yml` | `nerf-spawner-mobs` | `true` | `false` | Mobs from spawners have no AI. Water still pushes them, so spawner farms keep working. |
 | `spigot.yml` | `merge-radius` item / exp | `2.5` / `3.5` | `0.5` / off | Dropped items and experience orbs merge into fewer entities. |
 | `paper-world-defaults.yml` | `despawn-ranges` soft / hard (all mob kinds) | `30` / `56` | `32` / `128` | Far-away mobs despawn sooner. 56 is simulation distance 3 × 16 + 8. |
@@ -50,9 +52,13 @@ These are the values we recommend for a lagging Paper, Purpur or Leaf server. Yo
 | `paper-world-defaults.yml` | `tick-rates` villager sensors and behaviors, `mob-spawner`, `grass-spread` | `40` to `120`, `2`, `4` | `1` (every tick) | Villagers look for beds and job sites less often; spawners and grass checked less often. |
 | `paper-world-defaults.yml` | `nerf-pigmen-from-nether-portals` | `true` | `false` | Zombified piglins from portals have no AI. Portal-based gold farms give less. |
 | `paper-world-defaults.yml` | `treasure-maps.enabled` | `false` | `true` | Treasure and explorer maps no longer search for structures, which can freeze a server. Those maps then don't point anywhere. |
-| `leaf-global.yml` (Leaf only) | async pathfinding, DAB (far mobs think less often), biome cache, faster random, sleeping hoppers and other block entities, fewer entity packets, mob spawn throttling | on | off | Moves work off the main thread or skips work that changes nothing. Leaf's experimental options and async player data saving stay off. |
+| `paper-world-defaults.yml` | `alt-item-despawn-rate` | cobblestone, cobbled deepslate, netherrack, dirt, andesite, diorite, granite, tuff and gravel `300` ticks, rotten flesh `600` | off | Dropped junk from mining and mob farms vanishes after 15 seconds (rotten flesh 30), not 5 minutes. Other items keep the normal 5 minutes. |
+| `paper-world-defaults.yml` | `disable-chest-cat-detection` | `true` | `false` | Chests skip the check for a cat sitting on them. |
+| `paper-global.yml` | `chunk-loading-basic.player-max-chunk-load-rate` | `50` | `100` | Spreads the chunk loading after a teleport or login over more ticks, so fewer lag spikes. |
+| `leaf-global.yml` (Leaf only) | async mob spawning and pathfinding, DAB (mobs and villagers far from players think less often, `activation-dist-mod` `7`), biome cache, faster random, sleeping hoppers and other block entities, fewer entity packets, mob spawn throttling | on | off | Moves work off the main thread or skips work that changes nothing. Zombified piglins, axolotls, goats and hoglins are left out of DAB so their farms keep working. Leaf's experimental options and async player data saving stay off. |
+| `leaf-global.yml` (Leaf only) | `only-tick-items-in-hand` | `true` | `false` | Only the items in the main hand and off hand are updated each tick, not the whole inventory. |
 
-A few of these change gameplay a little: fewer mobs and bats, items merge from further away, spawner and portal mobs have no AI, redstone dust uses a different engine, and treasure maps are off. On Leaf, if you raise `hopper-amount` in `spigot.yml`, also set `sleeping-block-entity: false` in `config/leaf-global.yml`, or hoppers keep moving one item at a time. Change any value back if your server needs it.
+A few of these change gameplay a little: fewer mobs, bats and water mobs, items merge from further away, junk drops vanish sooner, spawner and portal mobs have no AI, redstone dust uses a different engine, and treasure maps are off. On Leaf, villagers far from players react a little slower, and a map in your inventory updates only while you hold it. On Leaf, if you raise `hopper-amount` in `spigot.yml`, also set `sleeping-block-entity: false` in `config/leaf-global.yml`, or hoppers keep moving one item at a time. Change any value back if your server needs it.
 
 <details>
 <summary>Questions this page answers</summary>
@@ -74,6 +80,9 @@ A few of these change gameplay a little: fewer mobs and bats, items merge from f
 - What does the Auto Optimizer change?
 - What spawn limits do you recommend?
 - Where do I turn on the Auto Optimizer?
+- Is the Auto Optimizer on by default?
+- Why is my new server running Leaf?
+- Why do dropped cobblestone and dirt disappear so fast?
 - Does the Auto Optimizer work on Fabric, Forge or NeoForge?
 - Why did Lithium, FerriteCore or ModernFix appear in my mods folder?
 - Does the Auto Optimizer run on every start?
