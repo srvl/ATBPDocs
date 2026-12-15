@@ -7,6 +7,7 @@ description: "Free help from ATBP staff to fix lag and tune your server settings
 - Optimisation help and the Auto Optimizer are for **Minecraft** servers. On FiveM and other games you optimise your own scripts and resources; on FiveM, txAdmin's resource monitor shows which ones use the most.
 - Start with the **Auto Optimizer**: on the **Startup** page, turn on **Enable Auto Optimization**. It puts our tuned Paper, Purpur or Leaf config files on your server when the server is installed or reinstalled, so after turning it on, press **Reinstall Server** in **Settings**; make a backup first.
 - A reinstall with Auto Optimizer on keeps your `server.properties`: world name, seed, MOTD, whitelist, online mode and RCON stay as they are. It only sets view distance to 6, simulation distance to 3, `sync-chunk-writes=false` (to keep chunk saves off the main thread and reduce server load) and a few other performance values. A new server gets our full tuned file.
+- **Modded servers** (Fabric, Quilt, NeoForge and Forge, including modpacks) have the same **Enable Auto Optimization** switch on the **Startup** page, on by default. At install or reinstall it sets simulation distance 3 and view distance 6 and adds the performance mods **Lithium**, **FerriteCore** and **ModernFix** where a build exists for your Minecraft version. A mod is skipped when your server or pack already has it (or a port of it), or when one of your mods says it doesn't work with it. Lithium only joins NeoForge servers with fewer than 40 mods. To take the added mods out again, turn the switch off and reinstall. Your own mods stay either way.
 
   ![Game panel Startup tab, Variables: the Enable Auto Optimization switch](/screenshots/panel-startup-auto-optimization.webp)
 
@@ -71,6 +72,8 @@ A few of these change gameplay a little: fewer mobs and bats, items merge from f
 - What does the Auto Optimizer change?
 - What spawn limits do you recommend?
 - Where do I turn on the Auto Optimizer?
+- Does the Auto Optimizer work on Fabric, Forge or NeoForge?
+- Why did Lithium, FerriteCore or ModernFix appear in my mods folder?
 - Does the Auto Optimizer run on every start?
 - Why did my MOTD reset after a reinstall?
 - Can I refund after you optimise my server?
