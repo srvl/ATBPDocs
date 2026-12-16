@@ -100,7 +100,7 @@ If your main port is in a Minecraft range, add a port from **Other games**, clic
 The server stops right after start with `java.net.ConnectException: Connection Startup Failed. Code: 5` and `UdpEngine` in the error. The game could not open its network port, almost always because the main port and the second port are set to the same number.
 
 1. Stop the server.
-2. On **Startup** (or in the settings file), set the main port and the second (Steam or UDP) port to two **different** ports from your **Network** tab.
+2. On **Startup** (or in the settings file), set the main port and the second (Steam or UDP) port to two **different** ports from your **Network** tab. On **Startup** the second port is **SteamPort** (`STEAM_PORT`); check it is not the same number as your main port.
 3. Start the server again.
 
 ## Everyone was disconnected at the same moment
