@@ -9,6 +9,7 @@ export default {
   "hytale": "Hytale",
   "minecraft-bedrock": "Minecraft Bedrock",
   "project-zomboid": "Project Zomboid",
+  "stardew-valley": "Stardew Valley",
   "valheim": "Valheim",
   "vintage-story": "Vintage Story"
 }

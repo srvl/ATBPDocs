@@ -1,0 +1,65 @@
+---
+title: "Start here: Stardew Valley from zero"
+description: "Every step from a new Stardew Valley server to farming on it with friends: the plan, the first farm, joining by IP and keeping progress safe."
+---
+
+Never run a server before? Follow this page from top to bottom.
+
+**You need:** Stardew Valley on PC (Steam or GOG, on Windows, Mac or Linux) for each player, on the same game version as the server. Phone and console players cannot join a PC server.
+
+Your server keeps the farm online all the time. The server plays the farm's host farmer by itself: it goes to bed when everyone else does, joins festivals and keeps the day moving, so your friends can play whenever they want without one person hosting.
+
+## 1. Get a plan that runs Stardew Valley
+
+Stardew Valley runs on the Premium+ Terraria plans of **2 GB or more** and on every Premium+ plan. 2 GB suits a farm with a few friends; take 3 or 4 GB for a full farm of 8 players or many mods.
+
+1. Order a plan from the store, for example a [Terraria Premium+](/plans/terraria-plans-and-prices) plan of 2, 3 or 4 GB.
+2. Open your server on the game panel at https://panel.atbphosting.com and press **Change game** in the sidebar.
+3. Pick **Stardew Valley**. The panel installs the game for you; you do not need your own Steam login for the server.
+
+Already have a Premium+ Terraria server of 2 GB or more? You can switch it the same way, at the same price. Back up your world first if you want to keep it.
+
+## 2. Choose your farm before the first start
+
+Open the **Startup** tab:
+
+- **Farm Name**: the name of a new farm (letters, numbers and spaces).
+- **Farm Type**: 0 Standard, 1 Riverland, 2 Forest, 3 Hill-top, 4 Wilderness, 5 Four Corners, 6 Beach, 7 Meadowlands.
+- **Cabins**: one per friend who will join, from 0 to 7.
+
+These only matter for a brand new farm. Want to bring your own farm instead? See [Farms, saves and mods](/games/stardew-valley/farms) before you press Start.
+
+## 3. Start the server
+
+Press **Start** on the **Console** tab. The first start makes the farm and takes about a minute. It is ready when the console says **Auto Mode On!** and then **Players join with IP:** followed by your port.
+
+## 4. Join
+
+1. Copy the **IP address** and port from the panel, for example `203.0.113.10:41002`.
+2. In Stardew Valley, open **Co-op**, then the **Join** tab, then **Join LAN Game**.
+3. Type the IP and port together, with the colon, and join.
+4. Pick an empty cabin and make your farmer.
+
+Invite codes and Steam friend joins do not work with a hosted server. Always join by IP and port.
+
+## 5. Your progress saves at night
+
+Stardew Valley only saves when a day ends and everyone has gone to bed. If you stop or restart the server during the day, that day is lost and the farm goes back to the last morning. Restart between days, or when nobody is playing.
+
+## Common problems
+
+| Problem | Fix |
+| --- | --- |
+| "No farm to load" or a brand new farm appeared | **Save Name** on the Startup tab does not match a folder in `data/StardewValley/Saves`, or the save was uploaded in the wrong place. See [Farms, saves and mods](/games/stardew-valley/farms). |
+| Cannot connect | Type the IP and the port together (`IP:port`). Check the server says **Players join with IP** in the console. |
+| "Version mismatch" or the server does not show up | Update Stardew Valley on your PC. After a new game update, stop the server and press **Reinstall Server** under **Settings**; your farms and mods stay. |
+| No cabin to pick | Every cabin is taken. A new farm gets the **Cabins** number; for more, build a cabin at Robin's from inside the game. |
+
+## Keep it safe
+
+- Set a backup schedule in the **Backups** tab, and make a backup before any big change. See [Backups](/using_the_panel/backups/guide).
+- Type `help` in the console for the server's commands. `server` turns the automatic host off and on; leave it on so the days keep moving.
+
+## Still stuck?
+
+Open a ticket on our [Discord](https://discord.atbphosting.com) with your panel link and the error from the **Console**. See [How to get support](/general/getting-support). Never post your password in a ticket.
