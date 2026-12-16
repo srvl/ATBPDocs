@@ -1,0 +1,45 @@
+---
+title: "Stardew Valley farms, saves and mods"
+description: "Upload your own Stardew Valley farm, pick which farm loads, start a new one, and add SMAPI mods to your server."
+---
+
+Farms live in `data/StardewValley/Saves` on your server. Each farm is a folder named like `MyFarm_123456789`, with a file of the same name inside it.
+
+## Which farm loads
+
+- **Save Name** on the Startup tab empty: the server loads the farm that was saved most recently.
+- **Save Name** set, for example `MyFarm_123456789`: the server loads exactly that farm. If the folder is not there, the server stops and says so instead of making a new farm.
+- No farm at all: the server makes a new one from **Farm Name**, **Farm Type** and **Cabins**.
+
+## Bring your own farm
+
+1. On your PC, open your saves folder:
+   - Windows: press Win + R, type `%AppData%\StardewValley\Saves` and press Enter.
+   - Mac and Linux: `~/.config/StardewValley/Saves`.
+2. Find your farm's folder, for example `MyFarm_123456789`.
+3. On the panel, stop the server and open **Files**. Go to `data/StardewValley/Saves` and upload the whole folder (or upload it as a zip and unzip it there).
+4. Set **Save Name** to the folder name, or leave it empty if it is your newest farm.
+5. Start the server.
+
+**Who plays the host farmer:** the server always plays the farm's main farmer, the one who created the farm. On a farm you played alone, that is your own character: you join as a new farmer in a cabin, and the main farmer's items and money stay with the host. On a co-op farm, the friend who hosted it on their PC becomes the server's host.
+
+Each friend needs an empty cabin. Build them in your own game before you upload the farm, or at Robin's after it is on the server.
+
+## Start a new farm
+
+1. Stop the server and make a backup in the **Backups** tab.
+2. Set **Farm Name**, **Farm Type** and **Cabins** on the Startup tab, and empty **Save Name**.
+3. Move the old farm's folder out of `data/StardewValley/Saves` (or delete it if you no longer want it).
+4. Start the server. It makes the new farm on the first start.
+
+## Mods
+
+The server runs SMAPI, the Stardew Valley mod loader, with two mods it needs: **Always On Server** (plays the host farmer) and **ATBP Stardew Host** (loads the farm and opens your port). Do not remove them.
+
+1. Stop the server.
+2. Upload each mod's folder into `Mods` (unzip it there if it came as a zip).
+3. Start the server and check the console for red errors.
+
+Mods that add items, maps or characters must be installed on every player's PC too, at the same version. Mods that only change the screen or menus are for players' PCs and do nothing on the server.
+
+**SMAPI updates:** **SMAPI Version** on the Startup tab is `latest`. Press **Reinstall Server** under **Settings** to update SMAPI and the game; your farms and mods stay.
