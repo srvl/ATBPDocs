@@ -9,6 +9,23 @@ The seed decides how your world is generated. It only applies when a world is fi
 
 Builds do not carry over to a world with a different seed. A new world is a fresh start; the old world and its builds stay only in the old folder. To keep both, use [Keep your old world](#keep-your-old-world) below. To copy a few builds across, save them as schematics with WorldEdit first.
 
+## The quick way: Worlds page
+
+On Java servers the panel does all of this for you.
+
+1. Open **Worlds** and press **New world**.
+2. Type a **Seed**, or leave it empty for a random world.
+3. Choose what happens to the world you have now:
+   - **Keep it:** type a new **Folder name** (for example `world2`). The old world stays on the server and you can switch back to it on the same page.
+   - **Replace it:** tick **Delete the current world** and leave the name empty. The world and its Nether and End are deleted for good, and the new one gets the same name.
+4. Press **Create**. If the server is running, the panel stops it, makes the change and starts it again. Otherwise the new world is made on the next start.
+
+Wiping the whole server instead? The **Reinstall Server** window in **Settings** (with **Delete server files** on) and the **Wipe server files** option on the **Software** page both have a seed box too. The panel puts the seed in place once the install has finished, so the first start uses it.
+
+On Bedrock, or if you'd rather not do it yourself, open a ticket on our [Discord](https://discord.atbphosting.com) and ask Mari for a new world with your seed. She asks before she deletes anything.
+
+The steps below do the same by hand.
+
 ## Find your current seed
 
 If `level-seed` in `server.properties` is blank, the server picked a random seed when it first made the world. To see it, run `seed` in the panel **Console** while the server is online (or `/seed` in-game as an operator). Use that number in seed map tools. You do not need to change anything or delete your world to find it.
