@@ -43,3 +43,16 @@ have all the necessary mods installed.
 
 In order to configure **server-side aspects** of your mods, you can upload the same files from your local `ModConfigs` directory into the server's `saves/ModConfigs/` folder.  
 You may need to manually create this directory via the 'File Manager' tab initially.
+
+## Mods with their own dimensions
+
+Some mods, such as The Stars Above, add places you travel to, like Celestia or the Observatory. They use **Subworld Library**.
+On a server, each of those places runs as a second copy of tModLoader inside your server, with every mod loaded again.
+
+- The first trip into a place takes a while, about 1 to 2 minutes with a large modpack such as Calamity and Thorium.
+  The screen shows **Backing up player file** during that time.
+- A place stays loaded for a while after players leave it, and each loaded place needs about as much RAM as the main world.
+- With several places loaded at once, the server can run out of RAM. Loading the next place then gets so slow that the trip
+  fails and players stay stuck on **Backing up player file**.
+- To clear it, restart the server from the **Console** tab. That stops every copy, and the next trip starts clean.
+- For a big modpack with several places, choose a plan with RAM for the main world plus one or two places.
