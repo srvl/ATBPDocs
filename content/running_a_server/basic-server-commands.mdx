@@ -37,6 +37,13 @@ A command aimed at a player only works while that player is online. **No player 
 
 Which Java your server runs is shown on the **Startup** tab under **Docker Image**. See [Changing Java Version](/running_a_server/java-version).
 
+## Find a structure or biome
+
+On Java 1.19 and newer, `locate structure minecraft:village_plains` prints the coordinates of the nearest one, and `locate biome minecraft:jungle` does the same for a biome. In the **Console** the search starts from the world spawn; in-game (with a `/`, as an operator) it starts from where you stand. For the Nether, run `execute in minecraft:the_nether run locate structure minecraft:fortress`.
+
+- One command looks for one kind of structure. A mod or datapack that adds many needs one `locate` for each. Its names look like `modname:structure_name`: type `/locate structure ` in-game and press Tab to see them all.
+- No answer in the in-game chat? The rule that shows command results may be off. Turn it on with `gamerule send_command_feedback true` on Java 1.21.11 and newer, or `gamerule sendCommandFeedback true` on older Java.
+
 ## Game rules
 
 Game rules switch things like keep inventory or mob griefing on and off. Run them the same way: in the **Console** without a `/`, or in-game as an operator with one. Java 1.21.11 and newer renamed the rules to lowercase words with underscores, so the old names no longer work there.
@@ -63,6 +70,10 @@ Game rules switch things like keep inventory or mob griefing on and off. Run the
 On a crossplay server (Java with Geyser), use the Java command; Bedrock players follow it too. Not sure of a rule's name? Type `gamerule ` in the in-game chat and press Tab to see the list. On Paper and its forks the Nether and the End keep their own game rules, so a rule run from the **Console** only changes the Overworld. Set it there too: `execute in minecraft:the_nether run gamerule keep_inventory true`, and the same with `minecraft:the_end`. If you use Multiverse or a similar world plugin, set the rule in each world.
 
 Run `gamerule NAME` without a value to see what a rule is set to now. If the console answers "Incorrect argument" or "Unknown game rule", you used the name for another version: try the other column.
+
+### Stop teammates hurting each other
+
+The `pvp` rule turns off damage between all players. To stop it only inside a team on Java, use the team's own friendly fire setting: `team modify TEAM friendlyFire false`, with your team's name in place of TEAM. Teams made by a plugin (clans, factions, parties) have their own setting in that plugin.
 
 ### The night does not skip when we sleep
 

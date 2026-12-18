@@ -39,6 +39,10 @@ A reinstall installs the newest stable Velocity, which needs **Java 25**. If the
 
 Every player's traffic passes through the proxy, so it needs CPU as well as RAM. Give the Velocity split at least 100% CPU (one full vCPU), and 150% to 200% for busy servers or many Geyser players. A proxy with too little CPU makes every player lag at once when it hits its limit, even when your game servers are fine. See [Ping issues](/extras/ping-issues#minecraft-everyone-behind-a-proxy-lags-at-once).
 
+### Servers on another host
+
+A proxy hosted with us may only send players to servers that are also hosted with us, so a lobby on another host cannot sit behind it. The other way round is fine: a proxy on another host may send players to your server here. See [Proxies](/general/terms-and-acceptable-use).
+
 ### The proxy on its own plan
 
 The proxy and a lobby don't have to share a plan with your game servers. They can run on a separate Budget+ plan, with the heavy game server (a big survival or economy world) on Premium+. In `velocity.toml`, list each game server by its own address and port, and use the same forwarding secret on every server, as below.
