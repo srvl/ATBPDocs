@@ -1,29 +1,46 @@
 ---
 title: "Enabling Crossplay"
-description: "Learn how you can enable mobile \u2194 PC crossplay on your TShock server!"
+description: "Terraria crossplay on an ATBP server: which devices can join a normal server, and why TShock servers are behind."
 ---
 
 import { Callout } from 'nextra/components'
 
-<Callout type="info">
+Since Terraria **1.4.6**, crossplay is built into the game. A normal (vanilla) Terraria server needs no plugin and no setting for it.
 
-This is not possible with the vanilla server software, so in order for this to work, you must
-install [TShock](/games/terraria/tshock/overview).
+## Who can join a normal Terraria server
+
+| Device | Can join? |
+| --- | --- |
+| PC and Mac | Yes |
+| Android and iPhone/iPad | Yes |
+| PlayStation and Xbox | Yes, with the console's paid online subscription |
+| Nintendo Switch | No. Nintendo does not allow joining dedicated servers |
+
+- Everyone needs the same Terraria version as the server.
+- On Xbox, turn on the **Crossplay** button in the multiplayer menu first. It may be off by default.
+- Server still on an older version? Make a [backup](/using_the_panel/backups/guide), then press **Reinstall Server** under **Settings**. Your worlds stay.
+
+To join, see [Connecting to a server](/games/terraria/connecting).
+
+## TShock servers
+
+<Callout type="warning">
+
+The newest TShock release (6.2.1) is for Terraria **1.4.5.8**, so it does not have the crossplay from 1.4.6 yet. Check the
+[TShock releases](https://github.com/Pryaxis/TShock/releases) page for the Terraria version each release supports.
 
 </Callout>
 
-By default the game only allows either PC, or mobile players to connect to a server. To work around this limitation, you
-can use the [Crossplay](https://github.com/Moneylover3246/Crossplay) TShock plugin.
+If your friends play on different devices, use the normal Terraria server type until TShock supports 1.4.6. You can switch on the **Change game** page. Make a [backup](/using_the_panel/backups/guide) first.
 
-To install it, first get the current version of your server by using the `/version` command in the 'Console' tab of
-the [ATBP panel](https://panel.atbphosting.com). The output lists both your Terraria version and your TShock version.
+The old [Crossplay plugin](https://github.com/Moneylover3246/Crossplay) for TShock only supports Terraria up to **1.4.4.9**, so it does not work on current TShock versions.
 
-Then, head over to the [releases](https://github.com/Pryaxis/TShock/releases) page of **TShock** and find the
-release that matches your server's **TShock version**. The release notes list the Terraria version each release supports.
+<details>
+<summary>Questions this page answers</summary>
 
-Now, using the Terraria version (`1.4.4.9` in our case), head over to the [releases](https://github.com/Moneylover3246/Crossplay/releases)
-page of the **Crossplay** plugin, and find the compatible version for your server.
+- Can mobile and PC players join the same Terraria server?
+- Can PlayStation, Xbox or Switch players join my Terraria server?
+- Do I need TShock for Terraria crossplay?
+- Pwede ba mag crossplay sa Terraria server?
 
-Once found, download the `Crossplay.dll` asset.
-
-Finally, please follow the steps to [install the Crossplay plugin](/games/terraria/tshock/plugins).
+</details>
