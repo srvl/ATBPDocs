@@ -25,6 +25,12 @@ The panel shows how much memory Java has reserved, not how much is truly needed.
 
 Spark may show a max heap well below your plan's RAM, for example 6 GB on a 20 GB plan, even with `-XX:MaxRAMPercentage=80.0` in your startup. That is not a wrong memory limit. Java takes more heap only when the server needs it, so if your server gets by with 6 GB, that is what you see, and it grows on its own when the server needs more. `-Xms` is fixed on our plans, so you cannot pin the heap at a set size, and you don't need to.
 
+## Why the panel shows more than Spark
+
+Spark's heap figure is only part of what Java uses. The panel counts the whole Java process: the heap plus the memory Java needs outside it, such as loaded classes, threads, network and chunk buffers, and the garbage collector's own bookkeeping. That outside part grows with plugins and players, so a panel figure well above Spark's heap, for example 3.3 GB on the panel with 1.6 GB of heap in Spark, is normal.
+
+Setting a lower `-Xmx` in your startup command does not bring the panel figure down. It only caps the heap, so the server runs short of heap sooner while the memory outside it stays the same. Our default startup lets the heap use 80% of your plan's RAM (`-XX:MaxRAMPercentage=80.0`) and leaves the rest for that outside memory. If you changed the memory flags, put them back: on the **Startup** page pick one of our Java flag sets under **Load a preset**, or press **Reset**, then restart. See [Basic Controls](/using_the_panel/basic-controls).
+
 ## When to worry
 
 If memory stays full and the server crashes, see [Out of Memory Errors](/running_a_server/troubleshooting/out-of-memory).

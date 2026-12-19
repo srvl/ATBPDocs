@@ -47,6 +47,17 @@ A proxy hosted with us may only send players to servers that are also hosted wit
 
 The proxy and a lobby don't have to share a plan with your game servers. They can run on a separate Budget+ plan, with the heavy game server (a big survival or economy world) on Premium+. In `velocity.toml`, list each game server by its own address and port, and use the same forwarding secret on every server, as below.
 
+One Budget+ plan with an extra split can hold both the proxy and the lobby. As a start, give the proxy 1 to 2 vCPU and 2 to 3 GB of RAM (more with many players, see [CPU for the proxy](#cpu-for-the-proxy)), and the lobby 2 vCPU and 4 GB.
+
+To move a proxy or lobby that runs today as a split on your Premium+ server:
+
+1. Order the Budget+ plan, or [reserve it](/plans/reserving-a-sold-out-plan) if it is sold out.
+2. Stop the old split, then copy its files to the new server. Either download them (in **Files**, select everything and download) and upload them to the new server, or copy them straight across with the [Server Importer](/using_the_panel/server-importer).
+3. On the new server, check that the main (primary) port of the proxy is a **Minecraft Java** port (25600 and up), as explained below.
+4. The proxy now has a new address and port. Update anything that points at it: your domain or subdomain (see [Custom domains and subdomains](/general/custom-domains-and-subdomains)), and, if you moved the lobby, its address in the `[servers]` section of `velocity.toml`.
+5. Start everything and join through the proxy's new address to test.
+6. Once it works, delete the old split on the Premium+ server (see [Delete a split](/using_the_panel/split-server#delete-a-split)). Its CPU, RAM and storage go back to your Premium+ server for your game servers.
+
 ## Creating a Velocity Server Split
 
 First you will need to head to your server split section via the server panel sidebar.
