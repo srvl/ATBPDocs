@@ -5,6 +5,25 @@ description: "The bukkit.yml, spigot.yml and Paper settings that reduce lag on a
 
 Some of the main files that you will want to modify to really optimize your server are Bukkit.yml, Paper-world-defaults.yml, and Spigot.yml. Below we have included which settings you will want to change to get the best performance possible with minimal effect on your gameplay.
 
+## Paper 26.4 and newer: where is spigot.yml?
+
+Paper 26.4 no longer uses `bukkit.yml` and `spigot.yml`. The first time the server starts on 26.4, your values move by themselves into two files in the `config` folder, and the old files are kept in `config/legacy-backup`. In the main folder only a short `spigot.yml-README.txt` and `bukkit.yml-README.txt` are left. Editing the files in `legacy-backup` changes nothing.
+
+| Old setting | Now in | New name |
+|---|---|---|
+| `spigot.yml`: `bungeecord` | `config/paper-global.yml` | `proxies` > `bungee-cord` > `enabled` |
+| `spigot.yml`: `moved-wrongly-threshold`, `moved-too-quickly-multiplier` | `config/paper-global.yml` | `anticheat` > same names |
+| `spigot.yml`: `mob-spawn-range` | `config/paper-world-defaults.yml` | `entities` > `spawning` > `mob-spawn-range` |
+| `spigot.yml`: `merge-radius` `item` / `exp` | `config/paper-world-defaults.yml` | `entities` > `behavior` > `merge-radius` > `item` / `experience` |
+| `spigot.yml`: `hopper-amount` | `config/paper-world-defaults.yml` | `hopper` > `amount` |
+| `spigot.yml`: structure seeds (`seed-village` and the others) | `config/paper-world-defaults.yml` | the `structure-sets` section, for example `minecraft:villages` |
+| `bukkit.yml`: `spawn-limits` | `config/paper-world-defaults.yml` | `entities` > `spawning` > `spawn-limits` (`monster`, `creature`, `ambient` and so on) |
+| `bukkit.yml`: `ticks-per` `monster-spawns` | `config/paper-world-defaults.yml` | `entities` > `spawning` > `ticks-per-spawn` > `monster` |
+
+On older versions, and on software that still has the two files, use them as described on this page.
+
+## Where the files are
+
 To use these settings, stop your server from your control panel then click on the tabs below to show the optimized settings for each file. These files can be found in the File Manager tab on your Control Panel. However, the paper files are located in the “config” directory. You can open them in the online web editor by clicking on the “edit” button to the far right of the file. Once you are done editing be sure to click the green “Save” button, then restart the server for the changes to take effect.
 
 **server.properties**
