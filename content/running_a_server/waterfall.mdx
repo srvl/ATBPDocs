@@ -186,7 +186,7 @@ Make sure `ip_forward` is set to `true` in the Waterfall `config.yml` and `bunge
 
 ## Configure backend servers
 
-On the backend server, you'll need to go into `server.properties` and set `online-mode` to `false` and afterwards go into `spigot.yml` and change `bungeecord` to `true`.
+On the backend server, you'll need to go into `server.properties` and set `online-mode` to `false` and afterwards go into `spigot.yml` and change `bungeecord` to `true`. On Paper 26.4 and newer there is no `spigot.yml`: set `enabled` to `true` under `proxies` > `bungee-cord` in `config/paper-global.yml`.
 
 When running your servers behind a proxy like Velocity or Waterfall, they need to be set to offline mode.
 Offline mode servers are normally not supported, but in this case it is required for the

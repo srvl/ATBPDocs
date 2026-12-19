@@ -77,9 +77,9 @@ Very frequent backup schedules (for example hourly on a big world) can cause lag
 
 ## Restoring backups
 
-A restore puts back every file in the backup and overwrites the same files on your server. To bring back only some files or folders, use [Restore files](#restoring-single-files-or-folders) instead. Make a fresh backup of the current state first if you might need it. Restored files count toward your disk like any others, so check that they fit.
+A restore puts back every file in the backup and overwrites the same files on your server, so changes made to those files after the backup are lost. Files that are not in the backup, such as a plugin or world you added later, stay where they are. The restore window also has a switch that deletes all files of the server first: turn it on only when you want the server exactly as it was in the backup. It is off by default and the deletion cannot be undone. To bring back only some files or folders, use [Restore files](#restoring-single-files-or-folders) instead. Make a fresh backup of the current state first if you might need it. Restored files count toward your disk like any others, so check that they fit.
 
-To restore a backup, stop your server, open the **Backups** tab, click the menu on the backup you want, and choose **Restore**. Confirm the prompt and wait for the restore to finish before starting the server again. Press **Restore** once: restores are queued, and pressing the button repeatedly causes a "too many attempts" error. If a backup is running on the node, the restore or download waits for that one to finish and then goes ahead of any queued backups. When the restore deletes your current files first, it reads the whole backup before it deletes anything, so if a restore fails your server is left exactly as it was.
+To restore a backup, stop your server, open the **Backups** tab, click the menu on the backup you want, and choose **Restore**. Confirm the prompt and wait for the restore to finish before starting the server again. Press **Restore** once: restores are queued, and pressing the button repeatedly causes a "too many attempts" error. If a backup is running on the node, the restore or download waits for that one to finish and then goes ahead of any queued backups. With the switch that deletes all files first turned on, the restore reads the whole backup before it deletes anything, so if a restore fails your server is left exactly as it was.
 
 A big backup can take 10 to 15 minutes or more to restore. If the page shows `Request failed with status code 504` or `timeout of 20000ms exceeded` while it runs, only the page stopped waiting. The restore keeps going on the server, and the **Activity** tab fills with files being written back. Do not press **Restore** again. Leave the server off and wait until the files stop changing.
 
@@ -180,6 +180,7 @@ Deleting is irreversible. Deleted backups cannot be recovered. Backups are also 
 <details>
 <summary>Questions this page answers</summary>
 
+- Does restoring a backup delete files I added later?
 - How do I make a backup?
 - How do I restore a backup?
 - Does deleting a backup free disk space?
