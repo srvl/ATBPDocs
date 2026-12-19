@@ -1,6 +1,6 @@
 ---
 title: "GeyserMC"
-description: "Let Bedrock players join your Java server with Geyser and Floodgate, including Auto-Crossplay and join fixes."
+description: "Let Bedrock players join your Java server with Geyser and Floodgate, including the one-click setup in the panel and join fixes."
 ---
 
 import { Callout } from 'nextra/components'
@@ -19,7 +19,9 @@ Geyser follows the newest Minecraft versions. Right after a new Minecraft releas
 
 ## Set up from the Properties page
 
-On a Paper, Spigot, Fabric or NeoForge server, the **Properties** page in the [panel](https://panel.atbphosting.com) has a **Bedrock and Java together** card.
+On a Paper, Spigot, Fabric or NeoForge server, the **Properties** page in the [panel](https://panel.atbphosting.com) has a **Bedrock and Java together** card. This is the quickest way to set up crossplay, and it does not need a reinstall.
+
+![Game panel Properties page: the Bedrock and Java together card with its Update button and the address Bedrock players join with](/screenshots/panel-properties-geyser-card.webp)
 
 1. Press **Install**. The panel downloads Geyser and Floodgate for your server software and Minecraft version, gives Bedrock a port of its own and points Geyser at it. It also turns off `enforce-secure-profile` in `server.properties`, which Bedrock players need to chat.
 2. Restart the server. Geyser loads on the next start.
@@ -29,24 +31,19 @@ The same button reads **Update** once Geyser is installed. Updating replaces the
 
 If no port can be added, the install stops and tells you; add a port in the **Network** tab (see [Adding Ports](/using_the_panel/adding-ports)) and press **Install** again. Geyser has no Forge build, so the card cannot install it on a Forge server. If the card says it cannot tell what your server runs, start the server once so it writes its files.
 
-## Auto-Crossplay
+After you change Minecraft version (for example with **Software**), press **Update** on the card and restart, so you have the newest Geyser.
 
-Auto-Crossplay is a switch on our Paper, Purpur and Leaf server type (**Paper/Purpur & Leaf by ATBP**, marked Recommended), not a separate server type. If your server runs something else, change to that server type in **Settings** first (make a backup).
+## Install Geyser on reinstall (Startup)
 
-1. Open the **Startup** tab and set **Minecraft Version** to the exact version you run.
+Our Paper, Purpur and Leaf server type (**Paper/Purpur & Leaf by ATBP**, marked Recommended) has an **Install Geyser on reinstall** switch in the **Startup** tab. It used to be called **Enable Auto-Crossplay**.
 
-   ![Game panel Startup tab, Variables: Minecraft Version and Software (Paper, Leaf or Purpur)](/screenshots/panel-startup-minecraft-version.webp)
+- It is on by default, so a new server of this type already has Geyser and Floodgate. It only still needs a Bedrock port: press **Update** on the card above, which adds one, then restart.
+- It only counts when the server is installed or reinstalled. Turning it on or off changes nothing on a server you already use, and turning it off does not remove Geyser.
+- A reinstall with the switch on downloads the newest Geyser and Floodgate and keeps the Geyser config you set.
 
-2. Turn on **Enable Auto-Crossplay** (and **Auto Update ViaVersion** if you want it).
+![Game panel Startup tab, Variables: the Install Geyser on reinstall switch](/screenshots/panel-startup-install-geyser.webp)
 
-   ![Game panel Startup tab, Variables: the Enable Auto-Crossplay switch that sets up Geyser and Floodgate](/screenshots/panel-startup-auto-crossplay.webp)
-
-3. Go to **Settings** and press **Reinstall Server**. Geyser and Floodgate are installed for you. Reinstalling keeps your worlds and plugins, but make a backup first anyway.
-4. Add one Bedrock port as described below (one is enough for every Bedrock player).
-
-Turn the switch on before you press **Reinstall Server**; the reinstall is what installs Geyser.
-
-After you change Minecraft version (for example with **Software**), Geyser is not set up again by itself: set the new version in **Startup**, check Auto-Crossplay is still on, and press **Reinstall Server** again.
+You do not need to reinstall to get crossplay. Use the card instead.
 
 ## Manual install
 
@@ -61,8 +58,6 @@ Once you've installed it, open the **Network** tab in the panel and add a port f
 ![Game panel Network tab: the extra Bedrock port for Geyser, labelled Minecraft Bedrock / Geyser](/screenshots/panel-network-geyser-port.webp)
 
 **Fabric:** crossplay works on Fabric with the mod builds of Geyser and Floodgate. Use the mod server type and pick Fabric in the **Startup** tab, then add Geyser, Floodgate and Fabric API with the mod installer in the game panel (or upload the Fabric jars to the `mods` folder yourself). The config is `config/Geyser-Fabric/config.yml` in the **Files** tab (not inside the mod jar). It is created the first time the server starts with Geyser installed, so if the folder is missing, start the server once, stop it, then edit the file. Add a **Minecraft Bedrock / Geyser** port exactly as above and the panel points Geyser at it.
-
-With **Enable Auto-Crossplay** on in the server's **Startup** tab, the Geyser config starts with `clone-remote-port: false`, and reinstalling the server keeps the Geyser config you set.
 
 After that, restart the server. Bedrock players join with your server's IP address and that port.
 
@@ -141,10 +136,11 @@ If something only goes wrong for Bedrock players, such as blocks that cannot be 
 - Paano para makasali both Java and Bedrock?
 - I cannot find "Paper - Auto Crossplay" in the eggs or server types
 - Where is the Auto-Crossplay switch?
+- What does "Install Geyser on reinstall" in Startup do?
 - Is crossplay possible on Fabric or NeoForge?
 - What IP and port do Bedrock players use?
 - Do I type the colon and port in the Bedrock server address?
-- Will reinstalling for Auto-Crossplay reset my world?
+- Do I need to reinstall my server for crossplay?
 - Geyser broke after I reloaded plugins with PlugMan
 - Bedrock cannot join after I added Geyser extensions or a pack
 - Bakit yung iba nakaka join sa Bedrock pero yung iba hindi?
