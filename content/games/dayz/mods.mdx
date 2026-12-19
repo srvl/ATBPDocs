@@ -1,25 +1,56 @@
 ---
 title: "Install mods on DayZ"
-description: "Upload Workshop mods, copy their keys, and set the load order."
+description: "Add Workshop mods from the DayZ Mods page, set the load order, and fix missing keys."
 ---
 
-DayZ servers do not download Workshop mods by themselves, so you add them yourself. Stop the server in the [panel](https://panel.atbphosting.com) before uploading.
+The **DayZ Mods** page in the [panel](https://panel.atbphosting.com) keeps your server's mod lists. You add a Workshop mod there, and the server downloads it, and copies its keys, the next time it starts.
 
-## Steps
+## Add a Workshop mod
 
-1. Subscribe to the mods in the DayZ Launcher or Steam Workshop and launch the game once so they download as `@ModName` folders.
-2. In **Files**, upload each `@ModName` folder to the server root.
-3. In each mod folder, copy every `.bikey` from its `keys` folder into the server's `keys` folder.
-4. Add the mods to the server's mod launch parameter, separated by semicolons. If your panel has an **Additional Mods** or startup field, use that.
-5. Start the server.
+1. Open your server and go to **DayZ Mods**.
+2. Under **Add from the Workshop**, paste the mod's Steam Workshop link or ID and press **Look up**. If search is set up, you can search for it instead. A collection link adds every mod in the collection.
+3. Choose **Add as a mod** for a mod players need too, or **Add as a server-side mod** for one that only runs on the server (admin tools and the like).
+4. Restart the server. It downloads the new mods, updates ones that changed on the Workshop, and copies their keys into `keys`.
 
-## Load order and keys
+Mods a mod needs are added with it, ahead of it in the load order.
 
-- Put dependencies first. Community Framework (`@CF`) usually goes at the top.
-- A missing `.bikey` makes the server reject every player using that mod, or drop out of the public list.
-- Some mods need extra server-side files, so read each mod's page.
-- If a mod adds items, you may need to merge its entries into `types.xml`, see [loot](/games/dayz/loot).
+## Mods and server-side mods
+
+The page has two lists; pick one from the menu next to **Loaded mods**.
+
+- **Mods** load with `-mod=`. Players download these too.
+- **Server-side** mods load with `-serverMod=` and run on the server only.
+
+The swap button on a mod moves it to the other list. **Unload** takes a mod off its list; its files stay on the server, so loading it again is instant.
+
+## Load order
+
+Put dependencies first. Community Framework (`@CF`) usually goes at the top. Use the arrows to move a mod earlier or later.
+
+If the page says the mods load by name, your server's start command sorts the `-mod=` list by folder name, so that order can't be changed there. Server-side mods always load in the order shown.
+
+## Upload a mod yourself
+
+For a mod that isn't on the Workshop, or when Workshop downloads are off:
+
+1. Stop the server.
+2. In **Files**, upload the `@ModName` folder to the server root. Use a folder name without spaces.
+3. On **DayZ Mods**, the folder shows under **Uploaded, not loaded**. Press **Load as mod** or **Load server-side**.
+4. If a mod shows **Key missing**, press **Copy missing keys**, then start the server.
+
+A missing `.bikey` makes the server reject every player using that mod.
+
+## Badges on a mod
+
+- **Downloads on next start**: added, not downloaded yet.
+- **Updates on next start**: the Workshop has a newer version.
+- **Not on the server**: the folder is missing and won't be downloaded. Upload it, or unload it.
+- **Has a space**: a folder name with a space breaks the mod list. Rename the folder and load it again.
+
+## A DayZ Launcher mod list
+
+If the server's **Mod file** setting on the Startup page names a DayZ Launcher preset (`.html`) that you uploaded, its mods load with `-mod=` too. They show under that file's name on the page. Change them by uploading a new file.
 
 ## Players
 
-Everyone needs the same mods and versions. The DayZ Launcher prompts players to subscribe to missing ones. DayZ does not update Workshop mods automatically, so after a mod update, re-download and re-upload it.
+Everyone needs the same mods and versions. The DayZ Launcher prompts players to subscribe to missing ones. Some mods need extra server-side files, so read each mod's page. If a mod adds items, you may need to merge its entries into `types.xml`, see [loot](/games/dayz/loot).
